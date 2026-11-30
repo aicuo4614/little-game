@@ -14,8 +14,11 @@ namespace LittleGame.Client
         {
             foreach (Transform child in dynamic) { child.gameObject.SetActive(false); Destroy(child.gameObject); }
             targets.Clear();
+            recruitmentPanel = null; recruitmentGroup = null; recruitmentShade = null;
+            Array.Clear(recruitmentCards, 0, recruitmentCards.Length);
             statusPanel.RegisterTargets();
-            footer.anchorMax = new Vector2(1, app.Session.Phase == RunPhase.Fighting ? .115f : .325f);
+            footer.anchorMax = new Vector2(1, .20f);
+            footer.gameObject.SetActive(true);
             Array.Clear(reelCardImages, 0, 9);
             Array.Clear(reelIconImages, 0, 9);
             Array.Clear(reelTileRects, 0, 9);
@@ -24,67 +27,13 @@ namespace LittleGame.Client
             var s = app.Session;
             Button("restart", "重开", new Rect(.82f, .944f, .145f, .046f), () => { confirmRestart = true; Refresh(); });
 
+            BuildPreparationTiles(s);
             if (s.Phase == RunPhase.Preparation)
             {
-                var reelPanel = Panel(dynamic, "Reels", new Rect(.03f, .11f, .435f, .18f), Color.white);
-                CombatUiSkin.Decorate(reelPanel, "Panel", Color.white, true, 5);
-
-                Panel(reelPanel, "CrossRowTrack", new Rect(.015f, .345f, .97f, .31f), new Color(1f, 0.82f, 0.28f, 0.16f));
-                Panel(reelPanel, "CrossColTrack", new Rect(.34f, .015f, .32f, .97f), new Color(1f, 0.82f, 0.28f, 0.16f));
-
-                for (int row = 0; row < 3; row++)
-                {
-                    for (int col = 0; col < 3; col++)
-                    {
-                        int idx = row * 3 + col;
-                        var kind = s.Reels[idx];
-                        bool onCross = row == 1 || col == 1;
-                        bool wonCell = (s.LastWinRowMid && row == 1) || (s.LastWinColMid && col == 1);
-                        var tile = Panel(reelPanel, "Symbol_" + idx, new Rect(col / 3f + .02f, (2 - row) / 3f + .025f, .295f, .29f), Color.white);
-                        Color cardTint = wonCell
-                            ? new Color(1f, 0.90f, 0.45f)
-                            : onCross
-                                ? new Color(0.95f, 0.90f, 0.72f)
-                                : new Color(0.55f, 0.56f, 0.68f);
-                        CombatUiSkin.Decorate(tile, "Card", cardTint);
-                        var iconImg = Icon(tile, CombatUiSkin.TroopIcon((int)kind), new Rect(.15f, .12f, .7f, .76f),
-                            kind == TroopKind.Frost ? new Color(.55f, .9f, 1f) : (Color?)null);
-
-                        reelTileRects[idx] = tile;
-                        reelCardImages[idx] = tile.GetComponent<Image>();
-                        reelIconImages[idx] = iconImg;
-                    }
-                }
-
-                // 仅显示已落地揭晓的候补单位（飞行途中隐藏，抵达后立即显现）
-                var reserve = s.Troops.Where(t => !t.Deployed && !hiddenReserveIds.Contains(t.Id)).ToArray();
-                for (int i = 0; i < 6; i++)
-                {
-                    var rect = new Rect(.51f + (i % 3) * .158f, .205f - (i / 3) * .09f, .148f, .082f);
-                    if (i >= reserve.Length)
-                    {
-                        var empty = Panel(dynamic, "EmptyReserve", rect, Color.white);
-                        CombatUiSkin.Decorate(empty, "Card", new Color(.55f, .55f, .67f));
-                        Text(empty, "+", new Rect(0, .1f, 1, .8f), 24, TextAnchor.MiddleCenter, new Color(.4f, .39f, .49f));
-                        reserveSlotRects[i] = empty;
-                        continue;
-                    }
-                    var t = reserve[i];
-                    var btnRect = Button("unit_" + t.Id, t.Definition.Name + "\n" + new string('★', t.Star), rect,
-                        () => ShowTip("拖动或双击" + t.Definition.Name + "上阵", isError: false), t.Id, t.Star >= 2);
-                    reserveSlotRects[i] = btnRect;
-                }
-
-                Button("spin", "招募  ·  " + s.Spins + " 次", new Rect(.03f, .027f, .435f, .065f), () => Submit(new BattleCommand { Kind = CommandKind.Spin }));
-                Button("start_wave", "开始战斗", new Rect(.51f, .027f, .46f, .065f), () => { if (s.Spins > 0) { confirmStart = true; Refresh(); } else Submit(new BattleCommand { Kind = CommandKind.StartWave }); });
-                Text(dynamic, "十字三同出兵 · 拖动或双击候补上阵 · 拖回候补区召回", new Rect(.04f, .004f, .92f, .02f), 10, TextAnchor.MiddleCenter, new Color(.6f, .57f, .67f));
-
-                if (s.Pending.Count > 0) ShowTip("暂存" + s.Pending.Count + "兵：先部署或遣散候补再继续", isError: true);
             }
             else if (s.Phase == RunPhase.Fighting)
             {
-                Button("pause", s.Paused ? "继续" : "暂停", new Rect(.05f, .035f, .27f, .06f), () => Submit(new BattleCommand { Kind = CommandKind.Pause, Flag = !s.Paused }));
-                Button("speed", s.Speed + "倍速", new Rect(.68f, .035f, .27f, .06f), () => Submit(new BattleCommand { Kind = CommandKind.SetSpeed, Speed = s.Speed == 1 ? 2 : 1 }));
+                // 自动交战阶段不显示旧暂停/倍速操作底板。
             }
             else if (s.Phase == RunPhase.Reward)
             {
@@ -92,14 +41,13 @@ namespace LittleGame.Client
                 for (int i = 0; i < options.Length; i++)
                 {
                     var r = options[i]; float x = .03f + i * .32f;
-                    Button("reward_" + r, BattleDefinitions.Name(r) + "\n" + BattleDefinitions.RewardDescription(r), new Rect(x, .06f, .30f, .23f), () => Submit(new BattleCommand { Kind = CommandKind.ChooseReward, Reward = r }));
+                    Button("reward_" + r, BattleDefinitions.Name(r) + "\n" + BattleDefinitions.RewardDescription(r), new Rect(x, .36f, .30f, .22f), () => Submit(new BattleCommand { Kind = CommandKind.ChooseReward, Reward = r }));
                 }
             }
             else
             {
-                Text(dynamic, s.Phase == RunPhase.Won ? "大捷！第一关远征全胜" : s.Phase == RunPhase.Lost ? "全军覆没 · 调整阵容再战" : "本波告捷 · 全员满血恢复，人口经验 +2", new Rect(.05f, .17f, .9f, .09f), 20, TextAnchor.MiddleCenter);
-                if (s.Phase == RunPhase.WaveResult) Button("next_wave", "继续推进", new Rect(.15f, .05f, .7f, .085f), () => { ClearSelection(); Submit(new BattleCommand { Kind = CommandKind.NextWave }); });
-                else Button("new_run", "重新远征", new Rect(.15f, .05f, .7f, .085f), () => Submit(new BattleCommand { Kind = CommandKind.NewRun, Seed = BattleApplication.FreshSeed() }));
+                Text(dynamic, s.Phase == RunPhase.Won ? "大捷！第一关远征全胜" : s.Phase == RunPhase.Lost ? "全军覆没 · 调整阵容再战" : "本波告捷 · 不回血，状态与冷却重置\n阵亡不复活 · 人口经验 +2", new Rect(.05f, .36f, .9f, .09f), 20, TextAnchor.MiddleCenter);
+
             }
             if (confirmStart || confirmRestart || confirmRecycle) ConfirmPanel();
             if (fxLayer != null) fxLayer.SetAsLastSibling();
@@ -114,7 +62,7 @@ namespace LittleGame.Client
             Text(confirm, confirmRestart ? "重新远征" : confirmStart ? "准备迎战" : "遣散候补", new Rect(.08f, .78f, .84f, .14f), 23, TextAnchor.MiddleCenter, CombatUiSkin.Gold).fontStyle = FontStyle.Bold;
             var s = app.Session;
             var host = s.Troops.FirstOrDefault(t => t.Id == Selected);
-            string text = confirmRestart ? "重开会清空本局军团与奖励，确定？" : confirmStart ? "还有" + s.Spins + "次未转，提前开战会放弃这些次数。确定？" : "遣散这名候补，本局不可找回。确定？";
+            string text = confirmRestart ? "重开会清空本局军团与奖励，确定？" : confirmStart ? "确定以当前阵容开始战斗？" : "遣散这名候补，本局不可找回。确定？";
             Text(dynamic, text, new Rect(.12f, .455f, .76f, .12f), 18, TextAnchor.MiddleCenter);
             Button("confirm_cancel", "取消", new Rect(.12f, .375f, .33f, .063f), CancelUi);
             Button("confirm_accept", "确认", new Rect(.55f, .375f, .33f, .063f), () =>

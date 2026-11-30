@@ -46,6 +46,62 @@ public sealed class TimelineBulletPlayback
     }
 
     public GameObject Instance => effect.Instance;
+    public string ClipKey => config.ClipKey;
+    public string EffectPath => config.Path;
+    public bool IndependentWorldScale => config.StartData.UseOriginalScale;
+    public Vector3 ConfiguredScale => config.StartData.OffsetScale;
+    public Vector3 LaunchPosition => start;
+    public Vector3 Destination => TargetPoint();
+    public float FlightDuration => flyDuration;
+    public Vector3 CurrentSourcePoint => sourceActor.GetPoint(config.StartData, sourceActor.Root.position);
+
+    public bool TryGetRenderBounds(out Bounds bounds)
+    {
+        bounds = new Bounds();
+        bool found = false;
+        foreach (var renderer in Instance.GetComponentsInChildren<Renderer>())
+        {
+            if (!renderer.enabled || !renderer.gameObject.activeInHierarchy) continue;
+            if (!found) { bounds = renderer.bounds; found = true; }
+            else bounds.Encapsulate(renderer.bounds);
+        }
+        return found;
+    }
+
+    public Vector2 ProjectedBoundsSize(Camera camera, int width, int height)
+    {
+        if (!camera || !TryGetRenderBounds(out var bounds)) return Vector2.zero;
+        var min = Vector2.one * float.PositiveInfinity;
+        var max = Vector2.one * float.NegativeInfinity;
+        for (int i = 0; i < 8; i++)
+        {
+            var point = bounds.center + Vector3.Scale(bounds.extents,
+                new Vector3((i & 1) == 0 ? -1 : 1, (i & 2) == 0 ? -1 : 1, (i & 4) == 0 ? -1 : 1));
+            var viewport = camera.WorldToViewportPoint(point);
+            min = Vector2.Min(min, viewport); max = Vector2.Max(max, viewport);
+        }
+        return Vector2.Scale(max - min, new Vector2(width, height));
+    }
+
+    public object Diagnostics(Camera camera, int width, int height)
+    {
+        bool hasBounds = TryGetRenderBounds(out var bounds);
+        var pixels = ProjectedBoundsSize(camera, width, height);
+        Transform visual = null;
+        foreach (Transform child in Instance.transform)
+            if (child.gameObject.activeInHierarchy) { visual = child; break; }
+        return new { clipKey = ClipKey, effectPath = EffectPath, active = Instance.activeInHierarchy,
+            independentWorldScale = IndependentWorldScale, configuredScale = V(ConfiguredScale),
+            rootWorldScale = V(Instance.transform.lossyScale),
+            visualLocalScale = visual ? V(visual.localScale) : null,
+            visualWorldScale = visual ? V(visual.lossyScale) : null,
+            launchPosition = V(LaunchPosition), currentSourcePoint = V(CurrentSourcePoint),
+            destination = V(Destination), position = V(Instance.transform.position), flightDuration = FlightDuration,
+            worldBoundsSize = hasBounds ? V(bounds.size) : null,
+            projectedBoundsPixels = new[] { pixels.x, pixels.y }, referenceWidth = width, referenceHeight = height,
+            measurement = "renderer AABB including trails; not luminous-core diameter" };
+    }
+    private static float[] V(Vector3 value) => new[] { value.x, value.y, value.z };
 
     public void Release()
     {

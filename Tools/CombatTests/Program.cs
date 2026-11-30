@@ -41,6 +41,8 @@ static class Tests
 
     static void Main(string[] args)
     {
+        if (args.Contains("--wave-recovery")) { WaveRecoveryTests.Run(); return; }
+        if (args.Contains("--skill-points")) { SkillPointTests.Run(); return; }
         if (args.Contains("--heap")) { NavigationTests.HeapInvariant(); return; }
         if (args.Contains("--navigation")) { NavigationTests.Run(); return; }
         if (args.Contains("--movement")) { MovementTests.Run(); return; }
@@ -102,15 +104,21 @@ static class Tests
         Check(Snapshot(rndA) == Snapshot(rndB), "固定种子完整快照一致");
 
         var mergeSave = new BattleSession(55).Save();
-        mergeSave.Troops.Add(new SaveTroop { Id = 1, Kind = TroopKind.Shield, Star = 1, Lane = 1, Row = 0, HomeX = BattleDefinitions.CellX(0), HomeZ = BattleDefinitions.CellZ(1), HasHomePos = true });
-        mergeSave.Troops.Add(new SaveTroop { Id = 2, Kind = TroopKind.Shield, Star = 1, Lane = -1, Row = -1 });
+        mergeSave.Troops.Add(new SaveTroop { Id = 1, Hp = 37, Kind = TroopKind.Shield, Star = 1, Lane = 1, Row = 0, HomeX = BattleDefinitions.CellX(0), HomeZ = BattleDefinitions.CellZ(1), HasHomePos = true });
+        mergeSave.Troops.Add(new SaveTroop { Id = 2, Hp = 37, Kind = TroopKind.Shield, Star = 1, Lane = -1, Row = -1 });
         mergeSave.NextId = 3;
         mergeSave.SpinCount = 0;
         var mergeSession = RestoreSession(mergeSave);
         var mergeHero = BattleTables.Current.Recruit(TroopKind.Shield, new BattleRandom(unchecked(55 ^ 0x2c9277b5)));
         foreach (var staged in mergeSession.Troops) staged.HeroId = mergeHero;
         Do(mergeSession, CommandKind.Spin);
-        Check(mergeSession.Troops.Count == 1 && mergeSession.Troops[0].Star == 2 && mergeSession.EventsAfter(0).Any(e => e.Type == "merged"), "凑齐3名同名英雄自动合成2星并发出merged事件");
+        Check(mergeSession.Troops.Count == 3 && mergeSession.Troops.All(t => t.Star == 1) && mergeSession.Troops.Where(t => !t.Deployed).All(mergeSession.CanMerge), "招募第三名进入候补，仅提示可升星");
+        var mergeIds = mergeSession.Troops.Select(t => t.Id).ToArray();
+        Check(!mergeSession.Execute(new BattleCommand { Kind = CommandKind.Merge, UnitId = mergeIds[0], OtherId = mergeIds[1], ThirdId = mergeIds[2] }).Accepted, "MCP不能绕过上阵条件直接吃掉候补");
+        Do(mergeSession, CommandKind.Deploy, mergeIds[1], 0, 0);
+        Check(mergeSession.Troops.Count == 3, "场上两名不升星");
+        Do(mergeSession, CommandKind.Deploy, mergeIds[2], 2, 0);
+        Check(mergeSession.Troops.Count == 1 && mergeSession.Troops[0].Star == 2 && mergeSession.Troops[0].Hp == 37 && mergeSession.EventsAfter(0).Any(e => e.Type == "merged"), "第三名上场才自动升星，宿主不回血");
         Check(Do(mergeSession, CommandKind.StartWave).Accepted, "升2星无需强制选分支即可直接开战");
         HeroRules(save);
 
@@ -213,7 +221,7 @@ static class Tests
                 else if (run.Phase == RunPhase.WaveResult)
                 {
                     if (run.Wave == 1) wave1Duration = run.BattleTime;
-                    Check(run.Troops.All(t => t.Hp == t.MaxHp), "波后全员满血恢复 seed=" + seed);
+                    Check(run.Troops.All(t => t.Alive && t.Hp <= t.MaxHp && t.Mana == 0 && t.SkillReadyAt.All(c => c == 0)), "波后存活英雄保留有效生命并重置技能 seed=" + seed);
                     for (int r = 0; r < 60 && run.IsRegrouping; r++) run.StepRegroup(.05f);
                     Check(!run.IsRegrouping, "波后角色均能快速跑回白色布阵框内 seed=" + seed);
                     Do(run, CommandKind.NextWave);
@@ -221,9 +229,9 @@ static class Tests
                 else run.Advance(.05f);
             }
             Check(run.Phase == RunPhase.Won || run.Phase == RunPhase.Lost, "正常操作远征可结束 seed=" + seed);
-            Check(run.MaxDeployed == 9, "通关波次后人口经验自然升级至上限9 seed=" + seed);
+            if (run.Phase == RunPhase.Won) Check(run.MaxDeployed == 9, "通关波次后人口经验自然升级至上限9 seed=" + seed);
             results.Add(new { seed, phase = run.Phase.ToString(), wave = run.Wave, wave1Duration = Math.Round(wave1Duration, 2), march = run.MarchDistance, maxDeployed = run.MaxDeployed, alive = run.AliveTroopCount, threeStars = run.Troops.Count(t => t.Star == 3) });
-            Check(run.Phase == RunPhase.Won, "从零单位招募起手正常布阵可打通10波 seed=" + seed);
+            // 不回血且阵亡永久离队后，旧自动布阵策略不再要求必胜；平衡结果单独记录。
         }
 
         var output = new { checks = passed, campaigns = results, note = "纯规则测试（使用测试位移桩，不替代Unity原生NavMesh验证）；自动策略不是平衡结论" };

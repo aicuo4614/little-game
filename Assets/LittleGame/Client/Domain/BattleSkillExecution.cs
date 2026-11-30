@@ -12,22 +12,25 @@ namespace LittleGame.Combat
         public float LaunchAt, ImpactAt, RecoveryEnd;
         public float ProjectileSpeed, ProjectileDelay, ProjectileImpactLag, ProjectileMinFlight = .15f;
         public float ProjectileSourceX, ProjectileSourceY, ProjectileSourceZ;
+        public Dictionary<string, float[]> ProjectileSourcePoints = new Dictionary<string, float[]>();
         public Dictionary<string, float[]> ProjectileTargetPoints = new Dictionary<string, float[]>();
         public bool InterruptOnControl = true;
         public bool TrackTarget = true;
         public BattleSkillDefinition Copy() => (BattleSkillDefinition)MemberwiseClone();
         /// <summary>由已导出的挂点和实际施法距离计算到达时间，规则层不依赖 Unity 动画回调。</summary>
         public float ResolveImpact(float dx, float dz, float sourceYaw, float targetYaw,
-            float sourceScale, float targetScale, string targetKind)
+            float sourceScale, float targetScale, string targetKind, string sourceKind = null)
         {
             if (ProjectileSpeed <= 0f) return ImpactAt;
             var point = ProjectileTargetPoints.TryGetValue(targetKind, out var p) ? p : new[] { 0f, .8f, 0f };
+            var source = sourceKind != null && ProjectileSourcePoints.TryGetValue(sourceKind, out var sp)
+                ? sp : new[] { ProjectileSourceX, ProjectileSourceY, ProjectileSourceZ };
             double sr = sourceYaw * Math.PI / 180.0, tr = targetYaw * Math.PI / 180.0;
             double x = dx + (point[0] * Math.Cos(tr) + point[2] * Math.Sin(tr)) * targetScale
-                - (ProjectileSourceX * Math.Cos(sr) + ProjectileSourceZ * Math.Sin(sr)) * sourceScale;
+                - (source[0] * Math.Cos(sr) + source[2] * Math.Sin(sr)) * sourceScale;
             double z = dz + (-point[0] * Math.Sin(tr) + point[2] * Math.Cos(tr)) * targetScale
-                - (-ProjectileSourceX * Math.Sin(sr) + ProjectileSourceZ * Math.Cos(sr)) * sourceScale;
-            double y = point[1] * targetScale - ProjectileSourceY * sourceScale;
+                - (-source[0] * Math.Sin(sr) + source[2] * Math.Cos(sr)) * sourceScale;
+            double y = point[1] * targetScale - source[1] * sourceScale;
             return LaunchAt + ProjectileDelay + Math.Max(ProjectileMinFlight,
                 (float)Math.Sqrt(x*x + y*y + z*z) / ProjectileSpeed) + ProjectileImpactLag;
         }
@@ -40,6 +43,7 @@ namespace LittleGame.Combat
             if (!Finite(ProjectileSpeed) || ProjectileSpeed < 0 || !Finite(ProjectileDelay) || ProjectileDelay < 0
                 || !Finite(ProjectileMinFlight) || ProjectileMinFlight <= 0 || !Finite(ProjectileImpactLag) || ProjectileImpactLag < 0
                 || !Finite(ProjectileSourceX) || !Finite(ProjectileSourceY) || !Finite(ProjectileSourceZ)
+                || ProjectileSourcePoints == null || ProjectileSourcePoints.Any(p => p.Value == null || p.Value.Length != 3 || p.Value.Any(v => !Finite(v)))
                 || ProjectileTargetPoints == null || ProjectileTargetPoints.Any(p => p.Value == null || p.Value.Length != 3 || p.Value.Any(v => !Finite(v))))
                 throw new ArgumentException("弹道速度、延迟和挂点必须为有效有限数值");
         }
@@ -123,9 +127,9 @@ namespace LittleGame.Combat
             {
                 float sourceScale = unit.Star == 3 ? 1.18f : unit.Star == 2 ? 1.08f : 1f;
                 float targetScale = target.Star == 3 ? 1.18f : target.Star == 2 ? 1.08f : 1f;
-                string targetKind = target is Troop ally ? ally.Kind.ToString() : target.Definition.Id;
+                string targetKind = target.Definition.Role;
                 float impact = timing.ResolveImpact(target.X - unit.X, target.Z - unit.Z, unit.FacingYaw,
-                    target.FacingYaw, sourceScale, targetScale, targetKind);
+                    target.FacingYaw, sourceScale, targetScale, targetKind, unit.Definition.Role);
                 cast.ImpactAt = BattleTime + impact;
                 cast.EndAt = BattleTime + Math.Max(timing.RecoveryEnd, impact + .08f);
             }

@@ -5,7 +5,7 @@ using Newtonsoft.Json.Linq;
 using UnityEditor;
 using UnityEngine;
 
-/// <summary>固定竖屏取景、测试距离和只读诊断。预览设置不写入技能，不改变实战规则。</summary>
+/// <summary>低俯角自适应编辑取景、测试距离与诊断，预览设置不写入技能。</summary>
 internal static class TimelinePortraitPreview
 {
     private static float[] V(Vector3 v) => new[] { v.x, v.y, v.z };
@@ -17,9 +17,10 @@ internal static class TimelinePortraitPreview
     }
     internal static void FrameSceneView()
     {
-        if (SceneView.lastActiveSceneView)
-            SceneView.lastActiveSceneView.LookAt(new Vector3(.25f, .7f, 0f),
-                PortraitBattleCameraSettings.Rotation, Detail ? 6f : 13f, true);
+        var camera = Camera();
+        if (SceneView.lastActiveSceneView && camera)
+            SceneView.lastActiveSceneView.LookAt(camera.transform.position + camera.transform.forward * 18f,
+                camera.transform.rotation, camera.orthographicSize * 1.3f, true);
     }
     private const string ModeKey = "LittleGame.SkillPreview.Mode";
     private const string DistanceKey = "LittleGame.SkillPreview.Distance";
@@ -36,18 +37,73 @@ internal static class TimelinePortraitPreview
         => new Vector3((team == UnitTeamType.TeamA ? -1f : 1f) * Distance(control) * 0.5f,
             0.11f, index == 0 ? 0f : index == 1 ? 2.15f : -2.15f);
 
-    internal static void ApplyCamera(BattleCameraMono mono)
+    internal static void ApplyCamera(BattleCameraMono mono, TimelineControl control = null)
     {
         if (!mono || !mono.MyCamera) return;
-        mono.RootTrans.SetPositionAndRotation(PortraitBattleCameraSettings.LookTarget + PortraitBattleCameraSettings.Offset,
-            PortraitBattleCameraSettings.Rotation);
+        var rotation = Quaternion.Euler(18f, -25f, 0f);
+        var viewBounds = new Bounds();
+        bool hasBounds = false;
+        if (control != null)
+        {
+            foreach (var unit in control.UnitsControl.Units)
+            {
+                if (!unit) continue;
+                foreach (var renderer in unit.GetComponentsInChildren<Renderer>())
+                {
+                    if (!renderer.enabled || !renderer.gameObject.activeInHierarchy) continue;
+                    EncapsulateRenderer(renderer, rotation, ref viewBounds, ref hasBounds);
+                }
+            }
+        }
+        float aspect = TimelineGameViewLayout.Active ? 16f / 9f : PortraitBattleCameraSettings.Aspect;
+        var center = hasBounds ? rotation * viewBounds.center : new Vector3(0, .85f, 0);
+        float size = hasBounds
+            ? Mathf.Max(viewBounds.size.y * .65f + .20f, viewBounds.size.x / aspect * .60f + .20f)
+            : 2f;
+        size = Mathf.Max(1.15f, size) * (Detail ? .85f : 1f);
+        mono.RootTrans.SetPositionAndRotation(center - rotation * Vector3.forward * 18f, rotation);
         mono.ShakeTrans.localPosition = Vector3.zero;
         mono.ShakeTrans.localRotation = Quaternion.identity;
         mono.ContentTrans.localPosition = Vector3.zero;
         mono.ContentTrans.localRotation = Quaternion.identity;
         mono.MyCamera.orthographic = true;
-        mono.MyCamera.orthographicSize = Detail ? 4.6f : PortraitBattleCameraSettings.OrthographicSize;
-        mono.MyCamera.aspect = PortraitBattleCameraSettings.Aspect;
+        mono.MyCamera.orthographicSize = size;
+        mono.MyCamera.aspect = aspect;
+    }
+
+    private static void EncapsulateRenderer(Renderer renderer, Quaternion rotation, ref Bounds bounds, ref bool initialized)
+    {
+        var inverse = Quaternion.Inverse(rotation);
+        Mesh baked = null;
+        try
+        {
+            if (renderer is SkinnedMeshRenderer skin)
+            {
+                baked = new Mesh();
+                skin.BakeMesh(baked, false);
+                // 当前缩放骨架的快照已带层级缩放，世界坐标转换仅应用位姿。
+                var pose = Matrix4x4.TRS(skin.transform.position, skin.transform.rotation, Vector3.one);
+                foreach (var vertex in baked.vertices)
+                    AddPoint(inverse * pose.MultiplyPoint3x4(vertex), ref bounds, ref initialized);
+            }
+            else
+            {
+                var box = renderer.bounds;
+                for (int corner = 0; corner < 8; corner++)
+                {
+                    var point = box.center + Vector3.Scale(box.extents, new Vector3(
+                        (corner & 1) == 0 ? -1 : 1, (corner & 2) == 0 ? -1 : 1, (corner & 4) == 0 ? -1 : 1));
+                    AddPoint(inverse * point, ref bounds, ref initialized);
+                }
+            }
+        }
+        finally { if (baked) UnityEngine.Object.DestroyImmediate(baked); }
+    }
+
+    private static void AddPoint(Vector3 point, ref Bounds bounds, ref bool initialized)
+    {
+        if (initialized) bounds.Encapsulate(point);
+        else { bounds = new Bounds(point, Vector3.zero); initialized = true; }
     }
 
     internal static Camera Camera()
@@ -77,7 +133,7 @@ internal static class TimelinePortraitPreview
             unit.BattleOriginPos = Position(control, unit.TeamType, index);
             unit.transform.position = unit.BattleOriginPos;
         }
-        ApplyCamera(BattleCameraMonoBinder.EnsureBound(EditorTimelineUtil.FindBattleCameraGameObject()));
+        ApplyCamera(BattleCameraMonoBinder.EnsureBound(EditorTimelineUtil.FindBattleCameraGameObject()), control);
         FrameSceneView();
         TimelinePortraitPreviewWindow.Open();
         return Diagnostics(window);
@@ -88,9 +144,11 @@ internal static class TimelinePortraitPreview
         RequirePreviewScene();
         if (window.IsPlaying || window.IsRecording || window.IsPlayheadLerping)
             throw new InvalidOperationException("先 seek/pause 到目标时间，再截图。");
-        int width = (int?)args["width"] ?? 540;
+        string view = (string)args["view"] ?? "Portrait";
+        if (view != "Portrait" && view != "Game") throw new ArgumentException("view 为 Portrait 或 Game。");
+        int width = (int?)args["width"] ?? (view == "Game" ? 960 : 540);
         if (width < 180 || width > 1080) throw new ArgumentException("width 为 180..1080。");
-        int height = Mathf.RoundToInt(width * 16f / 9f);
+        int height = Mathf.RoundToInt(width * (view == "Game" ? 9f / 16f : 16f / 9f));
         var camera = Camera();
         if (!camera) throw new InvalidOperationException("未找到预览相机。");
         string dir = Path.GetFullPath("Library/KabuUnityMcp/SkillCaptures");
@@ -100,7 +158,7 @@ internal static class TimelinePortraitPreview
         Texture2D texture = null;
         try
         {
-            Render(camera, rt);
+            Render(camera, rt, view == "Portrait");
             var old = RenderTexture.active;
             try
             {
@@ -117,20 +175,41 @@ internal static class TimelinePortraitPreview
             if (texture) UnityEngine.Object.DestroyImmediate(texture);
             RenderTexture.ReleaseTemporary(rt);
         }
-        return new { path, width, height, source = "preview-camera-render (no overlay UI)", state = Diagnostics(window) };
+        return new { path, width, height, view, source = "preview-camera-render (no overlay UI)", state = Diagnostics(window) };
     }
 
-    internal static void Render(Camera camera, RenderTexture target)
+    internal static void Render(Camera camera, RenderTexture target, bool portrait = true)
     {
         var old = camera.targetTexture;
         float aspect = camera.aspect;
+        float size = camera.orthographicSize;
         try
         {
-            camera.aspect = PortraitBattleCameraSettings.Aspect;
+            if (portrait)
+            {
+                camera.orthographicSize = size * Mathf.Max(1, aspect / PortraitBattleCameraSettings.Aspect);
+                camera.aspect = PortraitBattleCameraSettings.Aspect;
+            }
             camera.targetTexture = target;
             camera.Render();
         }
-        finally { camera.targetTexture = old; camera.aspect = aspect; }
+        finally { camera.targetTexture = old; camera.aspect = aspect; camera.orthographicSize = size; }
+    }
+
+    private static object UnitFraming(UnitMono unit, Camera camera)
+    {
+        var bounds = new Bounds();
+        bool initialized = false;
+        foreach (var renderer in unit.GetComponentsInChildren<Renderer>())
+            if (renderer.enabled && renderer.gameObject.activeInHierarchy)
+                EncapsulateRenderer(renderer, camera.transform.rotation, ref bounds, ref initialized);
+        if (!initialized) return null;
+        var offset = new Vector3(bounds.extents.x, bounds.extents.y, 0);
+        var min = camera.WorldToViewportPoint(camera.transform.rotation * (bounds.center - offset));
+        var max = camera.WorldToViewportPoint(camera.transform.rotation * (bounds.center + offset));
+        return new { minX = min.x, minY = min.y, maxX = max.x, maxY = max.y,
+            heightFraction = max.y - min.y,
+            fullyInFrame = min.x >= 0 && min.y >= 0 && max.x <= 1 && max.y <= 1 };
     }
 
     internal static object Diagnostics(EditorTimeLine window)
@@ -142,15 +221,19 @@ internal static class TimelinePortraitPreview
             .Where(p => p.gameObject.scene == camera.gameObject.scene).ToArray();
         return new
         {
-            mode = Detail ? "Detail (magnified; not battle scale)" : "Battle (actual default scale)",
+            mode = Detail ? "Detail (editing close-up)" : "Battle (editing overview)",
             timelineId = control.Config.TimelineId, time = window.RunningTime,
             playback = control.SharedPlayback.Diagnostics,
-            distance = Distance(control), aspect = PortraitBattleCameraSettings.Aspect,
+            projectiles = control.SharedPlayback.ActiveBullets.Select(b => b.Diagnostics(camera, 960, 540)).ToArray(),
+            distance = Distance(control), aspect = camera.aspect,
+            portraitMonitorAspect = PortraitBattleCameraSettings.Aspect,
+            gameView = TimelineGameViewLayout.Status(),
             camera = new { instanceId = camera.GetInstanceID(), camera.orthographic, camera.orthographicSize,
                 position = V(camera.transform.position), euler = V(camera.transform.eulerAngles) },
             units = control.UnitsControl.Units.Select(unit => new
             {
                 name = unit.name, team = unit.TeamType.ToString(), position = V(unit.transform.position),
+                scale = V(unit.transform.localScale), framing = UnitFraming(unit, camera),
                 viewport = V(camera.WorldToViewportPoint(unit.transform.position + Vector3.up * 0.7f)),
                 sockets = unit.GetComponentsInChildren<Transform>(true).Where(t => t.name.StartsWith("Socket_") || t.name.StartsWith("Node_"))
                     .Select(t => new { t.name, position = V(t.position) })
@@ -207,10 +290,10 @@ internal sealed class TimelinePortraitPreviewWindow : EditorWindow
         using (new EditorGUILayout.HorizontalScope(EditorStyles.toolbar))
         using (new EditorGUI.DisabledScope(window.IsRecording || window.IsPlayheadLerping))
         {
-            if (GUILayout.Button("实战比例", EditorStyles.toolbarButton)) TimelinePortraitPreview.Configure(window, JObject.FromObject(new { mode = "Battle" }));
-            if (GUILayout.Button("细节放大", EditorStyles.toolbarButton)) TimelinePortraitPreview.Configure(window, JObject.FromObject(new { mode = "Detail" }));
+            if (GUILayout.Button("整体取景", EditorStyles.toolbarButton)) TimelinePortraitPreview.Configure(window, JObject.FromObject(new { mode = "Battle" }));
+            if (GUILayout.Button("近距取景", EditorStyles.toolbarButton)) TimelinePortraitPreview.Configure(window, JObject.FromObject(new { mode = "Detail" }));
         }
-        GUILayout.Label($"9:16 · {(TimelinePortraitPreview.Detail ? "细节放大" : "实战比例")} · {window.RunningTime:F3}s");
+        GUILayout.Label($"9:16 编辑预览 · {(TimelinePortraitPreview.Detail ? "近距取景" : "整体取景")} · {window.RunningTime:F3}s");
         var camera = TimelinePortraitPreview.Camera();
         if (!camera) return;
         if (!target) { target = new RenderTexture(540, 960, 24) { hideFlags = HideFlags.HideAndDontSave }; target.Create(); }

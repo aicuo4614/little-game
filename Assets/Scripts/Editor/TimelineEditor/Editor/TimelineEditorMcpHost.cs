@@ -50,7 +50,8 @@ public sealed class TimelineEditorMcpHost : IMcpSkillEditorHost
             return McpHostResult.Success(new
             {
                 windowOpen = false,
-                hasHost = true
+                hasHost = true,
+                gameView = TimelineGameViewLayout.Status()
             });
         }
 
@@ -68,6 +69,8 @@ public sealed class TimelineEditorMcpHost : IMcpSkillEditorHost
             previewQuality = EditorTimelineAssetPathUtil.PreviewQuality.ToString(),
             previewLayout = TimelinePortraitPreview.Detail ? "Detail" : "Battle",
             previewAspect = PortraitBattleCameraSettings.Aspect,
+            previewCameraMode = "EditingLowAngleAutoFit",
+            gameView = TimelineGameViewLayout.Status(),
             runningTime = window.RunningTime,
             cutoffTime = window.CutOffTime,
             contentEnd,

@@ -16,7 +16,7 @@ namespace LittleGame.Client.Editor
         private static readonly CombatMcp instance = new CombatMcp();
         static CombatMcp() { McpExtensionRegistry.Register(instance); AssemblyReloadEvents.beforeAssemblyReload += () => McpExtensionRegistry.Unregister(instance); }
         public string Id => "little-game.combat";
-        public string Version => "2.4.0";
+        public string Version => "3.0.0";
         public string Description => "符阵军团英雄配表、羁绊、法力技能、NavMeshAgent战斗和第一关十波；所有操作调用玩家共用规则。";
         public string UnavailableReason => !Application.isPlaying || ClientBootstrap.Current == null ? "打开 Little Game/Combat/Open Combat 并进入Play" : null;
         private static JObject Schema(string properties = "", string required = "") => JObject.Parse("{'type':'object','properties':{" + properties + "},'required':[" + required + "],'additionalProperties':false}");
@@ -25,21 +25,24 @@ namespace LittleGame.Client.Editor
         public McpExtensionOperation[] Operations => new[]
         {
             new McpExtensionOperation("get_state", "读取横向远征阶段、白色布阵框边界、归队状态、推进里程、存活军团、狂暴状态、人口上限与经验、招募次数/保底/十字中奖线、军团/敌人(含homeX/homeZ/facingYaw/turnSpeed/moveSpeed/canMerge)、技能实例(impactAt/timingMode/projectileSpeed)、每单位法力/星级技能/独立冷却/状态/属性、羁绊、出怪小波、伤害统计（按英雄归属、本波及整局实际扣血）、首领预警、胜负与事件", true, Schema()),
-            new McpExtensionOperation("get_view", "读取UI主题/缺失素材、全局悬浮Tip(红/金)、候补拖回热区、按钮坐标与宽高、单位/阵位坐标、固定朝向机位模式、实际基础偏航(cameraYaw)、相机X及前移边界、道路入口、单位模型与动作/播放时间、技能时间轴统计与active.visualImpactAt、材质Shader支持及无限横向滚动场景状态；坐标左下原点0到1", true, Schema()),
+            new McpExtensionOperation("get_view", "读取UI主题/缺失素材、招募底衬样式/透明度/位置与常驻底栏、全局悬浮Tip(红/金)、候补拖回热区、按钮坐标与宽高、单位/阵位坐标、固定朝向机位模式、实际基础偏航(cameraYaw)、相机X及前移边界、道路入口、单位模型与动作/播放时间、技能时间轴统计与active.visualImpactAt、材质Shader支持及无限横向滚动场景状态；坐标左下原点0到1", true, Schema()),
             new McpExtensionOperation("get_navigation", "只读查询原生NavMesh路径、阻挡原因、FSM目标、实际速度和导航适配层累计CPU耗时；unitId可选，不推进时间", true, Schema(Unit)),
             new McpExtensionOperation("get_events", "读取sequence之后的实际规则事件；重复轮询不推进时间。缓存保留最近600条，返回oldestSequence供识别缺口", true, Schema("'after':{'type':'integer','minimum':0}")),
             new McpExtensionOperation("get_definitions", "查看英雄、怪物、招募池、羁绊、波次表和规则版本；不改变状态", true, Schema()),
             new McpExtensionOperation("restart", "玩家重开同样调用，清空本局；seed为可复现随机种子，默认173", false, Schema("'seed':{'type':'integer'}")),
-            new McpExtensionOperation("spin", "正常转盘：每波3次，援军令后4次，十字中线（中横排与中竖排）三同出兵，十字双连出2兵；两次空转后下次保底；从中奖职业随机发放英雄；凑齐三名同名同星英雄自动合成升星", false, Schema()),
-            new McpExtensionOperation("deploy", "在整体白色布阵框内自由部署或替换单位；传世界坐标 x/z 时超出白框自动夹紧到最近合法点 A；也支持参考 lane/row(0..2)；准备阶段限定，受人口上限(6→9)约束", false, Schema(Unit + "," + Lane + ",'row':{'type':'integer','minimum':0,'maximum':2},'x':{'type':'number'},'z':{'type':'number'}", "'unitId'")),
+            new McpExtensionOperation("refresh_recruitment", "准备阶段花金币刷新3张独立英雄卡；每格都有英雄、没有三同/空转。揭晓期间拒绝重复刷新和购买，援军令每波额外1次免费刷新", false, Schema()),
+            new McpExtensionOperation("buy_recruit", "按slot(0..2)卡面价格购买，直接进入候补；场上和候补都空时首名自动上场。拒绝售出、金币不足、候补满、揭晓中和战斗中；不直接合成", false, Schema("'slot':{'type':'integer','minimum':0,'maximum':2}", "'slot'")),
+            new McpExtensionOperation("buy_population_experience", "准备阶段花4金币买4人口经验（实际按配表）；自然经验与购买共用升级逻辑，圆环返回进度，本关封顶", false, Schema()),
+            new McpExtensionOperation("set_recruitment_open", "显示或收起招募弹窗，仅表现操作，开关不扣钱、不重抽、不推进波次；准备阶段自动首次弹出，遮罩和动画状态见get_view.recruitment", false, Schema("'open':{'type':'boolean'}", "'open'")),
+            new McpExtensionOperation("deploy", "在整体白色布阵框内自由部署或替换单位；传世界坐标 x/z 时超出白框自动夹紧到最近合法点 A；也支持参考 lane/row(0..2)；准备阶段限定，受配表人口上限和人口经验约束", false, Schema(Unit + "," + Lane + ",'row':{'type':'integer','minimum':0,'maximum':2},'x':{'type':'number'},'z':{'type':'number'}", "'unitId'")),
             new McpExtensionOperation("recall", "召回候补（玩家通过将场上单位拖入候补区触发）；至少保留一名上阵、候补容量6", false, Schema(Unit, "'unitId'")),
             new McpExtensionOperation("recycle", "遣散候补，不能直接删除上阵兵；仅用于处理容量，无材料收益", false, Schema(Unit, "'unitId'")),
-            new McpExtensionOperation("merge", "手动请求合成三个同名同星英雄（正常招募会自动合成）；最高3星", false, Schema(Unit + ",'otherId':{'type':'integer','minimum':1},'thirdId':{'type':'integer','minimum':1}", "'unitId','otherId','thirdId'")),
-            new McpExtensionOperation("start_wave", "正常开战，未用次数放弃；暂存未处理会拒绝。双方以0法力开始，小波按表中时间入场。全军原生NavMeshAgent导航、攻击落点预占与阻挡等待，规则状态机驱动交锋", false, Schema()),
-            new McpExtensionOperation("next_wave", "仅波后进入下一波，全员满血恢复推进下一段、刷新次数，不能跳过奖励或战斗", false, Schema()),
+            new McpExtensionOperation("merge", "兼容合成请求：仅允许场上三个存活同名同星英雄；正常部署即自动触发，禁止消耗候补绕过部署，最高3星", false, Schema(Unit + ",'otherId':{'type':'integer','minimum':1},'thirdId':{'type':'integer','minimum':1}", "'unitId','otherId','thirdId'")),
+            new McpExtensionOperation("start_wave", "正常开战，招募弹窗关闭后开战；暂存未处理会拒绝。双方以0法力开始，小波按表中时间入场。全军原生NavMeshAgent导航、攻击落点预占与阻挡等待，规则状态机驱动交锋", false, Schema()),
+            new McpExtensionOperation("next_wave", "仅波后进入下一波：不回血、阵亡英雄离队不复活；清临时状态/增益/护盾、重置普攻和技能冷却、法力归零、准备本波独立英雄卡，不能跳过奖励或战斗", false, Schema()),
             new McpExtensionOperation("choose_reward", "第4/8波后选择尚未持有的局内强化；援军令不可叠加", false, Schema("'reward':{'type':'string','enum':['Reinforcements','WideStorm','LongFreeze']}", "'reward'")),
-            new McpExtensionOperation("pause", "正常暂停或继续，仅战斗阶段", false, Schema("'paused':{'type':'boolean'}", "'paused'")),
-            new McpExtensionOperation("set_speed", "玩家同款1/2倍速度；不是调试跳帧或直接结算", false, Schema("'speed':{'type':'integer','enum':[1,2]}", "'speed'")),
+            new McpExtensionOperation("pause", "编辑器验收诊断：暂停/恢复实际战斗便于采帧；已移除玩家战斗底板。不是跳波或改伤害", false, Schema("'paused':{'type':'boolean'}", "'paused'")),
+            new McpExtensionOperation("set_speed", "验收诊断：实际战斗1/2倍推进；已移除玩家倍速按钮，不跳步或直接结算", false, Schema("'speed':{'type':'integer','enum':[1,2]}", "'speed'")),
             new McpExtensionOperation("pointer", "共用触屏/鼠标入口：begin/move/end/cancel；用于验证tap即选中、点布阵框外空地取消选中、滑空地不改变机位、拖拽吸附最近点A、拖回候补召回、双击候补上场与取消；坐标左下0到1", false, Schema("'phase':{'type':'string','enum':['begin','move','end','cancel']},'x':{'type':'number','minimum':0,'maximum':1},'y':{'type':'number','minimum':0,'maximum':1}", "'phase','x','y'")),
             new McpExtensionOperation("capture_view", "保存实际场景和HUD合成渲染，540x960；编辑器截图不是手机截图", true, Schema()),
             new McpExtensionOperation("profile_capture", "编辑器诊断：start 解除限帧和垂直同步并记录逐帧 CPU/GC，stop 保存并恢复，status 只读状态；不修改战斗规则", false, Schema("'action':{'type':'string','enum':['start','stop','status']}", "'action'")),
@@ -52,6 +55,7 @@ namespace LittleGame.Client.Editor
             {
                 case "profile_capture":
                     return McpHostResult.Success((string)args["action"] == "start" ? CombatPerformanceCapture.Start() : (string)args["action"] == "stop" ? CombatPerformanceCapture.Stop() : CombatPerformanceCapture.Status());
+                case "set_recruitment_open": boot.Hud.SetRecruitmentOpen((bool)args["open"]); return McpHostResult.Success(boot.Hud.Snapshot());
                 case "get_state": return McpHostResult.Success(session.Snapshot());
                 case "get_view": return McpHostResult.Success(boot.Hud.Snapshot());
                 case "get_events": var events = session.EventsAfter(0).ToArray(); return McpHostResult.Success(new { oldestSequence = events.FirstOrDefault()?.Sequence ?? 0, lastSequence = session.LastSequence, events = session.EventsAfter((long?)args["after"] ?? 0) });
@@ -74,8 +78,9 @@ namespace LittleGame.Client.Editor
                 case "get_definitions":
                     return McpHostResult.Success(new
                     {
-                        rulesVersion = "current-20261127-hero-tables",
-                        skillTiming = "弹道按实际施法距离与资源挂点计算到达时间；get_state.skills 返回 timingMode/projectileSpeed/impactAt，get_view.presentation.skillTimeline.active 返回 visualImpactAt。预览仍不结算伤害。",
+                        rulesVersion = "current-20261130-independent-recruitment",
+                        recruitment = new { values = BattleTables.Current.Economy.Values, heroes = BattleTables.Current.Economy.Heroes.Values, population = BattleTables.Current.Economy.Population.Values },
+                        skillTiming = "弹道按实际角色及外观高度归一化后的源/目标挂点估算到达时刻；实战表现按规则排程到达，get_state.skills 返回 timingMode/projectileSpeed/impactAt，get_view.presentation.skillTimeline.active 返回 visualImpactAt 与 projectiles（出手点、世界倍率、投影包围盒）。预览仍不结算伤害。",
                         sameRuleEntry = "BattleApplication.Submit -> BattleSession.Execute",
                         deployBox = new { minX = BattleDefinitions.DeployMinX, maxX = BattleDefinitions.DeployMaxX, minZ = BattleDefinitions.DeployMinZ, maxZ = BattleDefinitions.DeployMaxZ },
                         professions = Enum.GetValues(typeof(UnitJob)).Cast<UnitJob>().Select(job => new
@@ -108,6 +113,11 @@ namespace LittleGame.Client.Editor
                             blockedWait = true,
                             actualDisplacementVelocity = true,
                             autoMerge = true,
+                            autoMergeScope = "three_alive_deployed_same_hero_and_star",
+                            reserveUpgradeHint = "owned_alive_same_hero_and_star_count_at_least_three",
+                            postWaveHeal = false,
+                            reviveFallen = false,
+                            enemyHitAnimation = false,
                             manaMax = BattleCombatant.MaxMana,
                             castPriority = new[] { 3, 2, 1 },
                             mergeIdentity = "heroId_and_star",
@@ -122,17 +132,16 @@ namespace LittleGame.Client.Editor
                             failureCondition = "all_deployed_troops_dead",
                             waveTimeoutEnrage = BattleDefinitions.WaveTimeout,
                             turnSpeedGatedAttack = BattleDefinitions.AttackAngleTolerance,
-                            spinLine = "cross_center_row_and_col",
-                            popStart = 6,
-                            popMax = 9,
+                            recruitment = "independent_hero_cards",
+                            startup = "fresh_run_empty_field_and_reserve_auto_open_recruitment",
+                            initialGold = BattleTables.Current.Economy["InitialGold"],
+                            popStart = BattleTables.Current.Economy["InitialPopulation"],
+                            popMax = BattleTables.Current.Economy["PopulationLimit"],
                             popExpPerWave = 2,
-                            spins = 3,
-                            reinforcedSpins = 4,
-                            pity = 3,
                             mergeCount = 3,
                             reserveCapacity = 6,
                             waves = BattleDefinitions.TotalWaves,
-                            firstTwoSpins = "explicit_teaching_presets"
+                            firstRecruit = "empty_field_and_reserve_auto_deploy"
                         }
                     });
                 case "capture_view": return McpHostResult.Success(CombatCapture.Capture(boot));
@@ -143,12 +152,14 @@ namespace LittleGame.Client.Editor
                     boot.Input.Pointer((string)args["phase"], new Vector2(x * Screen.width, y * Screen.height));
                     return McpHostResult.Success(new { inputDispatched = true, state = session.Snapshot() });
             }
-            var c = new BattleCommand { UnitId = (int?)args["unitId"] ?? 0, OtherId = (int?)args["otherId"] ?? 0, ThirdId = (int?)args["thirdId"] ?? 0, Lane = (int?)args["lane"] ?? 0, Row = (int?)args["row"] ?? 0 };
+            var c = new BattleCommand { UnitId = (int?)args["unitId"] ?? 0, OtherId = (int?)args["otherId"] ?? 0, ThirdId = (int?)args["thirdId"] ?? 0, Lane = (int?)args["lane"] ?? 0, Row = (int?)args["row"] ?? 0, Slot = (int?)args["slot"] ?? -1 };
             if (args["x"] != null && args["z"] != null) { c.UseWorldPos = true; c.TargetX = (float)args["x"]; c.TargetZ = (float)args["z"]; }
             switch (operation)
             {
                 case "restart": c.Kind = CommandKind.NewRun; c.Seed = (int?)args["seed"] ?? 173; boot.Hud.ClearSelection(); break;
-                case "spin": c.Kind = CommandKind.Spin; break;
+                case "refresh_recruitment": c.Kind = CommandKind.RefreshRecruitment; break;
+                case "buy_recruit": c.Kind = CommandKind.BuyRecruit; break;
+                case "buy_population_experience": c.Kind = CommandKind.BuyPopulationExperience; break;
                 case "deploy": c.Kind = CommandKind.Deploy; break;
                 case "recall": c.Kind = CommandKind.Recall; break;
                 case "recycle": c.Kind = CommandKind.Recycle; break;

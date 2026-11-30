@@ -276,6 +276,11 @@ internal static class TimelineEditorMcpAuthoring
         var before = Capture(control);
         switch (id)
         {
+            case "game_view":
+                return TimelineGameViewLayout.Status();
+            case "close":
+                window.CloseForMcp((bool?)args["keepDraft"] ?? false);
+                return new { closed = true, gameView = TimelineGameViewLayout.Status() };
             case "preview_stage":
                 return TimelinePortraitPreview.Configure(window, args);
             case "capture":

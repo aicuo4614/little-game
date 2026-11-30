@@ -73,7 +73,7 @@ namespace LittleGame.Client
                 hud.Icon(Root, "Population", new Rect(.64f, .864f, .045f, .026f));
                 for (int i = 0; i < 9; i++) populationSlots.Add(hud.Panel(Root, "Population_" + i, new Rect(.70f + i * .013f, .869f, .007f, .014f), Dim).GetComponent<Image>());
                 popText = hud.Text(Root, "", new Rect(.83f, .861f, .13f, .032f), 14, TextAnchor.MiddleRight, CombatUiSkin.Gold);
-                instructionRoot = hud.Panel(Root, "PreparationHint", new Rect(.04f, .335f, .92f, .031f), CombatUiSkin.Ink);
+                instructionRoot = hud.Panel(Root, "PreparationHint", new Rect(.04f, .302f, .92f, .025f), CombatUiSkin.Ink);
                 instruction = hud.Text(instructionRoot, "", new Rect(.02f, 0, .96f, 1), 11, TextAnchor.MiddleCenter, CombatUiSkin.Paper);
                 phaseLabel = hud.Text(Root, "", new Rect(.06f, .296f, .44f, .026f), 14, TextAnchor.MiddleLeft, CombatUiSkin.Gold);
                 reserveTitle = hud.Text(Root, "", new Rect(.51f, .296f, .43f, .026f), 14, TextAnchor.MiddleLeft, CombatUiSkin.Gold);
@@ -144,9 +144,9 @@ namespace LittleGame.Client
                 instructionRoot.gameObject.SetActive(preparation);
                 var selected = session.Troops.FirstOrDefault(t => t.Id == hud.Selected);
                 if (preparation && Time.unscaledTime >= nextRefresh)
-                    instruction.text = selected != null ? selected.Definition.Name + " · " + string.Join(" / ", selected.Definition.Skills.Take(selected.Star).Where(s => s != null).Select(s => s.Name)) : "拖动或双击候补上阵 · 同名同星自动合成";
-                phaseLabel.text = preparation ? "十字法阵" : session.Phase == RunPhase.Reward ? "远征奖励" : "";
-                reserveTitle.gameObject.SetActive(preparation);
+                    instruction.text = selected != null ? selected.Definition.Name + " · " + string.Join(" / ", selected.Definition.Skills.Take(selected.Star).Where(s => s != null).Select(s => s.Name)) : "拖动或双击候补上阵 · 场上三名同名同星自动升星";
+                phaseLabel.text = preparation ? "" : session.Phase == RunPhase.Reward ? "远征奖励" : "";
+                reserveTitle.gameObject.SetActive(false);
                 if (preparation && Time.unscaledTime >= nextRefresh)
                     reserveTitle.text = hud.reserveDropHighlighted ? "松手召回至候补" : "候补军团 " + session.Troops.Count(t => !t.Deployed && !hud.hiddenReserveIds.Contains(t.Id)) + "/6";
                 int cleared = session.Wave - 1;

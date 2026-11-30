@@ -64,6 +64,7 @@ namespace LittleGame.Combat
         public IReadOnlyList<SynergyDefinition> Synergies { get; }
         public int TotalWaves => caps.Count;
         public IEnumerable<UnitDefinition> Units => units.Values;
+        public BattleEconomyRules Economy { get; }
 
         private static BattleTables current;
         public static BattleTables Current
@@ -100,6 +101,7 @@ namespace LittleGame.Combat
                 Turn = Positive(r[14]), Magic = Integer(r[15], 0, 1) == 1,
                 BasicTiming = r[16], Skills = r.Skip(17).Select(id => id.Length == 0 ? null : skills[id]).ToArray()
             }).ToDictionary(u => u.Id, StringComparer.Ordinal);
+            Economy = new BattleEconomyRules(read, units.Values);
             if (units.Values.Any(u => u.Grade == UnitGrade.Hero && u.Skills.Any(s => s == null)))
                 throw new InvalidDataException("英雄需要三个固定技能");
 

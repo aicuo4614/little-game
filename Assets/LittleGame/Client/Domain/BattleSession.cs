@@ -46,7 +46,7 @@ namespace LittleGame.Combat
         public int AliveTroopCount => troops.Count(t => t.Deployed && t.Alive);
         public bool IsRegrouping => Phase != RunPhase.Fighting && troops.Any(t => t.NeedsRegroup);
         public int PopExp => popExp;
-        public int PopExpNeeded => maxDeployed >= 9 ? 0 : (maxDeployed == 6 ? 4 : maxDeployed == 7 ? 6 : 8);
+        public int PopExpNeeded => maxDeployed >= PopulationLimit ? 0 : Economy.Population[maxDeployed].Experience;
         public bool LastWinRowMid => lastWinRowMid;
         public bool LastWinColMid => lastWinColMid;
         public bool Enraged => enraged;
@@ -71,8 +71,8 @@ namespace LittleGame.Combat
 
         public bool CanMerge(Troop host)
         {
-            if (host == null || host.Star >= 3) return false;
-            return troops.Count(t => t.Identity == host.Identity && t.Star == host.Star) >= 3;
+            if (host == null || !host.Alive || host.Star >= 3) return false;
+            return troops.Count(t => t.Alive && t.Identity == host.Identity && t.Star == host.Star) >= 3;
         }
 
         /// <summary>
@@ -152,7 +152,7 @@ namespace LittleGame.Combat
         {
             navigation?.Reset();
             Seed = seed; random = new BattleRandom(seed); nextId = 1; Wave = 1; MarchDistance = 0f; Spins = 3;
-            maxDeployed = 6; popExp = 0; lastWinRowMid = lastWinColMid = enraged = false;
+            maxDeployed = Economy["InitialPopulation"]; popExp = 0; Gold = Economy["InitialGold"]; ShopRevision = 0; FreeRecruitRefreshes = 0; lastWinRowMid = lastWinColMid = enraged = false;
             misses = spinCount = spawnCursor = 0; LastSpinSequence = 0; Phase = RunPhase.Preparation; Paused = false; Speed = 1; BattleTime = accumulator = 0;
             damageStatistics.Clear();
             slamAt = -1; slamLane = -1;
@@ -162,8 +162,9 @@ namespace LittleGame.Combat
             skillInstances.Clear(); nextSkillId = 0; resolvingSkill = null;
             Reels = new[] { TroopKind.Shield, TroopKind.Archer, TroopKind.Storm, TroopKind.Archer, TroopKind.Storm, TroopKind.Frost, TroopKind.Storm, TroopKind.Frost, TroopKind.Shield };
 
-            // 开局不提前放置我方单位，全部通过老虎机招募获得并上阵
-            Emit("run_started", "军团集结：转动十字法阵招募单位并部署上阵");
+            // 空场开局，只生成独立英雄卡，购买后才获得英雄。
+            Emit("run_started", "军团集结：选择英雄组建军团");
+            RefreshOffers(true);
         }
 
         private void AddTroop(string heroId, int lane = -1, int row = -1)
@@ -174,12 +175,13 @@ namespace LittleGame.Combat
                 t.HomeX = BattleDefinitions.CellX(row);
                 t.HomeZ = BattleDefinitions.CellZ(lane);
             }
-            ResetTroop(t, snapToHome: true);
+            ResetTroop(t, snapToHome: true, restoreHealth: true);
             troops.Add(t);
         }
 
-        private void ResetTroop(Troop t, bool snapToHome = true)
+        private void ResetTroop(Troop t, bool snapToHome = true, bool restoreHealth = false)
         {
+            float hp = t.Hp;
             if (t.Deployed)
             {
                 if (!BattleDefinitions.IsInsideDeployBox(t.HomeX, t.HomeZ))
@@ -209,7 +211,20 @@ namespace LittleGame.Combat
             t.AiState = CombatAiState.Idle;
             t.Navigation.Reset();
             ResetUnit(t);
-            t.Cooldown = .25f;
+            if (!restoreHealth) t.Hp = hp; // 全军羁绊重算后再统一限制到最终生命上限。
+            t.AiState = t.Alive ? CombatAiState.Idle : CombatAiState.Dead;
+            t.Cooldown = 0f;
+        }
+
+        // 重新计算羁绊和生命上限不补血，避免招募、布阵或升星成为免费治疗入口。
+        private void RefreshTroopProperties()
+        {
+            Buffs.Apply(troops);
+            foreach (var troop in troops)
+            {
+                troop.MaxHp = troop.Properties.Health;
+                troop.Hp = Math.Min(troop.Hp, troop.MaxHp);
+            }
         }
 
         /// <summary>
@@ -263,12 +278,14 @@ namespace LittleGame.Combat
             if (c.Kind == CommandKind.NextWave)
             {
                 if (Phase != RunPhase.WaveResult) return Reject("请先完成本波与奖励选择");
-                Wave++; spawns = null; spawnCursor = 0; Phase = RunPhase.Preparation; Spins = SpinsPerWave; BattleTime = 0; Paused = false;
+                Wave++; FreeRecruitRefreshes = rewards.Contains(RewardKind.Reinforcements) ? 1 : 0; spawns = null; spawnCursor = 0; Phase = RunPhase.Preparation; Spins = SpinsPerWave; BattleTime = 0; Paused = false;
                 lastWinRowMid = lastWinColMid = enraged = false;
                 MarchDistance += 25f;
                 enemies.Clear(); zones.Clear();
                 foreach (var t in troops) ResetTroop(t, snapToHome: false);
-                Emit("wave_prepared", BattleDefinitions.IsBoss(Wave) ? "前方巨像拦路，全军准备迎战" : "军团满血推进至下一战区");
+                RefreshTroopProperties();
+                RefreshOffers(true);
+                Emit("wave_prepared", BattleDefinitions.IsBoss(Wave) ? "前方巨像拦路，全军准备迎战" : "军团保留剩余生命，推进至下一战区");
                 return new CommandResult(true, "进入下一波");
             }
             if (c.Kind == CommandKind.ChooseReward)
@@ -279,7 +296,11 @@ namespace LittleGame.Combat
             }
             if (Phase == RunPhase.Fighting) return CombatCommand(c);
             if (Phase != RunPhase.Preparation) return Reject("当前阶段不能操作军团");
-            if (c.Kind == CommandKind.Spin) return Spin();
+            if (RecruitBusy) return Reject("英雄正在揭晓，请稍候");
+            if (c.Kind == CommandKind.Spin) return Reject("转盘已移除，请使用刷新招募");
+            if (c.Kind == CommandKind.RefreshRecruitment) return RefreshRecruitment();
+            if (c.Kind == CommandKind.BuyRecruit) return BuyRecruit(c.Slot);
+            if (c.Kind == CommandKind.BuyPopulationExperience) return BuyPopulationExperience();
             if (c.Kind == CommandKind.StartWave) return StartWave();
             var unit = troops.Find(t => t.Id == c.UnitId);
             if (unit == null) return Reject("单位不存在");
@@ -396,6 +417,7 @@ namespace LittleGame.Combat
         {
             var a = troops.Find(t => t.Id == aId); var b = troops.Find(t => t.Id == bId);
             if (a == null || b == null || a == b || a == host || b == host) return Reject("合成需要三个不同单位");
+            if (!host.Deployed || !a.Deployed || !b.Deployed || !host.Alive || !a.Alive || !b.Alive) return Reject("仅场上三名存活的同名同星英雄可以升星，请先部署候补");
             if (host.Star >= 3 || a.Star != host.Star || b.Star != host.Star || a.Identity != host.Identity || b.Identity != host.Identity) return Reject("需要三个同名同星单位，最高三星");
             Promote(host, a, b);
             DrainPendingAndAutoMerge();
@@ -412,8 +434,7 @@ namespace LittleGame.Combat
         }
 
         /// <summary>
-        /// 自动三兵合成：凑齐三个同名同星（最高升至3星）时自动合成，
-        /// 优先保留已上阵单位的位置作为宿主，并释放候补空间接收暂存单位。
+        /// 自动三兵合成：仅场上三个存活的同名同星英雄合成，候补只提示、不消耗。
         /// </summary>
         private void TryAutoMerge()
         {
@@ -423,7 +444,7 @@ namespace LittleGame.Combat
             {
                 mergedAny = false;
                 var group = troops
-                    .Where(t => t.Star < 3)
+                    .Where(t => t.Deployed && t.Alive && t.Star < 3)
                     .GroupBy(t => new { t.Identity, t.Star })
                     .FirstOrDefault(g => g.Count() >= 3);
 
@@ -459,8 +480,7 @@ namespace LittleGame.Combat
                 if (troops.Count != beforeCount) changed = true;
             }
             while (changed);
-            Buffs.Apply(troops);
-            foreach (var troop in troops) troop.Hp = troop.MaxHp = troop.Properties.Health;
+            RefreshTroopProperties();
         }
 
         private bool TryAcceptPending()
@@ -472,76 +492,20 @@ namespace LittleGame.Combat
                 return true;
             }
 
-            var pair = troops.Where(t => t.Star == 1 && t.Identity == hero)
-                .OrderByDescending(t => t.Deployed).ThenBy(t => t.Id).Take(2).ToArray();
-            if (pair.Length < 2) return false;
-            Promote(pair[0], pair[1]);
-            return true;
-        }
-
-        private CommandResult Spin()
-        {
-            if (Spins <= 0) return Reject("本波招募次数已用完");
-            if (pending.Count > 0) return Reject("请先处理暂存单位：部署或遣散候补");
-            Spins--; spinCount++;
-            for (int i = 0; i < 9; i++) Reels[i] = (TroopKind)random.Next(4);
-            var table = BattleTables.Current;
-            // 中后期提高已有升星进度的职业与英雄权重，转数、中奖线和保底条件沿用原规则。
-            var growthCandidates = Wave < table.Tune(BattleTuning.RecruitGrowthWave)
-                ? Array.Empty<Troop>()
-                : troops.GroupBy(t => t.Identity).Select(g => new
-                    {
-                        Unit = g.First(),
-                        Copies = g.Sum(t => t.Star == 3 ? 9 : t.Star == 2 ? 3 : 1)
-                    })
-                    .Where(g => g.Copies >= 3 && g.Copies < 9)
-                    .OrderByDescending(g => g.Copies).ThenBy(g => g.Unit.Id).Select(g => g.Unit).ToArray();
-            var growthRandom = new BattleRandom(unchecked(Seed ^ (spinCount * 0x3f532ea5)));
-            if (growthCandidates.Length > 0 && growthRandom.Next(100) < table.Tune(BattleTuning.RecruitProfessionBias))
-                Reels[4] = growthCandidates[0].Kind;
-            bool tutorial = spinCount <= 3;
-            if (tutorial)
-            {
-                if (spinCount == 1) { Reels[3] = Reels[4] = Reels[5] = TroopKind.Shield; }
-                else if (spinCount == 2) { Reels[1] = Reels[4] = Reels[7] = TroopKind.Archer; }
-                else { Reels[3] = Reels[4] = Reels[5] = TroopKind.Storm; }
-            }
-            bool guarantee = misses >= 2;
-            if (guarantee)
-            {
-                bool vertical = random.Next(2) == 1;
-                var kind = Reels[4];
-                if (vertical) Reels[1] = Reels[7] = kind;
-                else Reels[3] = Reels[5] = kind;
-            }
-            lastWinRowMid = Reels[3] == Reels[4] && Reels[4] == Reels[5];
-            lastWinColMid = Reels[1] == Reels[4] && Reels[4] == Reels[7];
-            var recruited = new List<string>(2);
-            var recruitRandom = new BattleRandom(unchecked(Seed ^ (spinCount * 0x2c9277b5)));
-            string preferred = growthCandidates.FirstOrDefault(t => t.Kind == Reels[4])?.Identity;
-            if (lastWinRowMid) recruited.Add(table.Recruit(Reels[4], recruitRandom, preferred));
-            if (lastWinColMid) recruited.Add(table.Recruit(Reels[4], recruitRandom, preferred));
-            pending.AddRange(recruited);
-            int won = recruited.Count;
-            misses = won == 0 ? misses + 1 : 0;
-            DrainPendingAndAutoMerge();
-            string lineText = lastWinRowMid && lastWinColMid ? "十字双连！" : lastWinRowMid ? "中横三同！" : lastWinColMid ? "中竖三同！" : "";
-            Emit("spin", (tutorial ? "教学预设 · " : guarantee ? "保底触发 · " : "随机招募 · ") + lineText + "出兵" + won + "名", 0, 0, -1, won);
-            LastSpinSequence = eventSequence;
-            return new CommandResult(true, won > 0 ? lineText + "获得" + string.Join("、", recruited.Select(id => BattleTables.Current.Unit(id).Name)) : "未连成十字三同");
+            return false; // 候补满时暂存，不能借直接升星绕过玩家部署。
         }
 
         internal void GrantWavePopExp(int amount)
         {
-            if (maxDeployed >= 9 || amount <= 0) return;
+            if (maxDeployed >= PopulationLimit || amount <= 0) return;
             popExp += amount;
-            while (maxDeployed < 9 && popExp >= PopExpNeeded)
+            while (maxDeployed < PopulationLimit && popExp >= PopExpNeeded)
             {
                 popExp -= PopExpNeeded;
                 maxDeployed++;
-                Emit("pop_up", $"人口上限提升至 {maxDeployed}");
+                Emit("pop_up", $"军团人口提升至 {maxDeployed}");
             }
-            if (maxDeployed >= 9) popExp = 0;
+            if (maxDeployed >= PopulationLimit) popExp = 0;
         }
 
         private void Emit(string type, string message, int source = 0, int target = 0, int lane = -1, float amount = 0)
@@ -562,7 +526,9 @@ namespace LittleGame.Combat
 
         public object Snapshot() => new
         {
-            schemaVersion = 8,
+            schemaVersion = 9,
+            economy = EconomySnapshot(),
+            waveRecovery = new { restoreHealth = false, reviveFallen = false, clearTemporaryEffects = true, resetSkillCooldowns = true, startingMana = 0, fallenLeaveAfterWave = true },
             skills = skillInstances.Select(a => new { id = a.Id, source = a.Source, target = a.Target, skill = a.Skill?.Id, trigger = a.Trigger, timelineId = a.TimelineId, phase = a.Phase.ToString(), startedAt = a.StartedAt, launchAt = a.LaunchAt, impactAt = a.ImpactAt, endAt = a.EndAt, targetX = a.TargetX, targetZ = a.TargetZ, facingYaw = a.FacingYaw, cancelReason = a.CancelReason,
                 timingMode = a.Definition.ProjectileSpeed > 0 ? "distance-at-cast" : "timeline", projectileSpeed = a.Definition.ProjectileSpeed }),
             layout = "horizontal-free-deploy-navmesh",
@@ -575,16 +541,10 @@ namespace LittleGame.Combat
             regrouping = IsRegrouping,
             enraged = enraged,
             deployBox = new { minX = BattleDefinitions.DeployMinX, maxX = BattleDefinitions.DeployMaxX, minZ = BattleDefinitions.DeployMinZ, maxZ = BattleDefinitions.DeployMaxZ },
-            spins = Spins,
-            spinsPerWave = SpinsPerWave,
-            consecutiveMisses = misses,
-            teaching = spinCount < 3,
             deployedCount = DeployedCount,
             maxDeployed = MaxDeployed,
             popExp = popExp,
             popExpNeeded = PopExpNeeded,
-            winRowMid = lastWinRowMid,
-            winColMid = lastWinColMid,
             damageStatistics = DamageStatistics.Select(r => new { heroId = r.HeroId, star = r.Star, waveDamage = r.WaveDamage, totalDamage = r.TotalDamage }),
             paused = Paused,
             speed = Speed,
@@ -618,6 +578,7 @@ namespace LittleGame.Combat
                 moveSpeed = t.MoveSpeed,
                 canMerge = CanMerge(t),
                 hp = t.Hp,
+                alive = t.Alive,
                 maxHp = t.MaxHp,
                 shield = t.Shield,
                 cooldown = t.Cooldown,
@@ -650,7 +611,6 @@ namespace LittleGame.Combat
             }),
             pending = pending.Select(id => new { id, name = BattleTables.Current.Unit(id).Name }),
             rewards = rewards.Select(r => r.ToString()),
-            reels = Reels.Select(k => ((UnitJob)k).ToString()),
             rewardOptions = Phase == RunPhase.Reward ? Enum.GetValues(typeof(RewardKind)).Cast<RewardKind>().Where(r => !rewards.Contains(r)).Select(r => r.ToString()).ToArray() : Array.Empty<string>(),
             bossTelegraph = new { lane = slamLane, impactAt = slamAt },
             lastEventSequence = eventSequence,
@@ -675,11 +635,10 @@ namespace LittleGame.Combat
             if (Phase == RunPhase.Preparation)
             {
                 var actions = new List<string> { "deploy", "restart" };
-                if (Spins > 0 && pending.Count == 0) actions.Add("spin");
+                if (!RecruitBusy) { if (Gold >= RecruitRefreshCost) actions.Add("refresh_recruitment"); if (recruitOffers.Any(h => h != null && Gold >= Economy.Heroes[h].Price)) actions.Add("buy_recruit"); if (MaxDeployed < PopulationLimit && Gold >= Economy["ExperienceCost"]) actions.Add("buy_population_experience"); }
                 if (troops.Count(t => t.Deployed) > 1 && troops.Count(t => !t.Deployed) < BattleDefinitions.ReserveCapacity) actions.Add("recall");
                 if (troops.Any(t => !t.Deployed)) actions.Add("recycle");
-                if (troops.GroupBy(t => new { t.Identity, t.Star }).Any(g => g.Key.Star < 3 && g.Count() >= 3)) actions.Add("merge");
-                if (pending.Count == 0 && troops.Any(t => t.Deployed)) actions.Add("start_wave");
+                if (!RecruitBusy && pending.Count == 0 && troops.Any(t => t.Deployed && t.Alive)) actions.Add("start_wave");
                 return actions.ToArray();
             }
             if (Phase == RunPhase.Fighting) return new[] { "pause", "set_speed", "restart" };

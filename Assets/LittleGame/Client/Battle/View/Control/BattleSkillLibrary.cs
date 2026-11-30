@@ -110,6 +110,7 @@ namespace LittleGame.Client.Battle
         public BattleSkillDefinition[] BuildDefinitions()
         {
             var list = new List<BattleSkillDefinition>();
+            pointCache.Clear();
             if (bindings?.Bindings == null) return list.ToArray();
 
             foreach (var b in bindings.Bindings)
@@ -125,7 +126,7 @@ namespace LittleGame.Client.Battle
             return list.ToArray();
         }
 
-        private static BattleSkillDefinition ExtractDefinition(TimelineConfig cfg, UnitSkillBindingItem binding)
+        private BattleSkillDefinition ExtractDefinition(TimelineConfig cfg, UnitSkillBindingItem binding)
         {
             float launchAt = 0.14f;
             float impactAt = 0.24f;
@@ -203,8 +204,11 @@ namespace LittleGame.Client.Battle
                 definition.ProjectileSourceZ = source.z;
                 var hit = cfg.Clips.OfType<TimelineClipPlayHitConfig>().FirstOrDefault();
                 if (hit != null && hit.PreKey == projectile.ClipKey) definition.ProjectileImpactLag = hit.DelayTime;
-                foreach (string role in new[] { "Grunt", "Runner", "Armored", "Healer", "Giant", "Shield", "Archer", "Storm", "Frost" })
+                foreach (string role in BattleTables.Current.Units.Select(u => u.Role)
+                    .Concat(new[] { "Grunt", "Runner", "Armored", "Healer", "Giant", "Shield", "Archer", "Storm", "Frost" }).Distinct())
                 {
+                    var sourcePoint = ReadPoint(role + "/" + role, projectile.StartData);
+                    definition.ProjectileSourcePoints[role] = new[] { sourcePoint.x, sourcePoint.y, sourcePoint.z };
                     var targetPoint = ReadPoint(role + "/" + role, projectile.EndData);
                     definition.ProjectileTargetPoints[role] = new[] { targetPoint.x, targetPoint.y, targetPoint.z };
                 }
@@ -212,8 +216,12 @@ namespace LittleGame.Client.Battle
             return definition;
         }
 
-        private static Vector3 ReadPoint(string role, TimelineClipPointData point)
+        private readonly Dictionary<string, Vector3> pointCache = new Dictionary<string, Vector3>();
+
+        private Vector3 ReadPoint(string role, TimelineClipPointData point)
         {
+            string key = role + ":" + point.OffsetNodeType + ":" + point.OffsetPos.ToString("R");
+            if (pointCache.TryGetValue(key, out var cached)) return cached;
             string address = "Unit/Low/" + role;
             var service = MVC.ResourceService;
             var prefab = service.LoadAsset<GameObject>(address, ResourcePackageName.UnitPackage);
@@ -223,7 +231,24 @@ namespace LittleGame.Client.Battle
                 var mono = prefab.GetComponent<UnitMono>();
                 var node = mono ? mono.FindNodeTransform(point.OffsetNodeType) : null;
                 if (!node) node = prefab.transform;
-                return prefab.transform.InverseTransformPoint(node.TransformPoint(point.OffsetPos));
+                var localPoint = prefab.transform.InverseTransformPoint(node.TransformPoint(point.OffsetPos));
+                string roleKey = role.Split('/')[0];
+                var appearance = UnitAppearance.Load(roleKey);
+                try
+                {
+                    var renderers = prefab.GetComponentsInChildren<Renderer>(true);
+                    if (appearance && renderers.Length > 0)
+                    {
+                        var bounds = renderers[0].bounds;
+                        foreach (var renderer in renderers) bounds.Encapsulate(renderer.bounds);
+                        float factor = appearance.Height / Mathf.Max(.05f, bounds.size.y);
+                        if (Mathf.Abs(factor - 1f) > .08f)
+                            localPoint = localPoint * factor - Vector3.up * (bounds.min.y - prefab.transform.position.y) * factor;
+                    }
+                    pointCache[key] = localPoint;
+                    return localPoint;
+                }
+                finally { UnitAppearance.Release(roleKey); }
             }
             finally { service.Release(address, ResourcePackageName.UnitPackage); }
         }

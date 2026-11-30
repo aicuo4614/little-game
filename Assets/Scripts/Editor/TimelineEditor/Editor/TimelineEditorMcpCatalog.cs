@@ -23,14 +23,15 @@ internal static class TimelineEditorMcpCatalog
         "new(timelineId, revision, discardChanges?)", "load(path, discardChanges?)",
         "save(revision, path?, overwrite?)", "save_as(revision, path, overwrite?)",
         "undo(revision)", "redo(revision)", "validate()", "copy_clip(key, path?)",
+        "game_view() [temporary landscape state and restore target]", "close(keepDraft?=false) [restores previous GameView size; keepDraft stores unsaved document in this Editor session for next open]",
         "select(target=clip|head|tail|event, key?|query?)", "step(frames=1)",
         "assets(type=Prefab|AnimationClip|Material|TextAsset, query?, offset?, limit?, scope=runtime|all; default runtime only Package_* assets)",
         "animations(clipKey?)", "preview_unit(revision, address?)", "preview_units()",
         "timeline_view(frameRate?, displayFrames?, frameSnap?, edgeSnap?, cutoffSeconds?)",
         "select_next(query)", "locate_clip(key)",
         "preview_stage(mode=Battle|Detail, distance? [0.8..12 metres]; editor-only, resets playback; opens fixed 9:16 monitor)",
-        "capture(width?=540 [180..1080]; height=width*16/9; paused only; PNG camera render, excludes overlay UI)",
-        "diagnostics() [current camera, unit/socket viewport positions, active effect particles/materials; no runtime acceptance]"
+        "capture(view=Portrait|Game, width? [180..1080]; Portrait default 540x960, Game default 960x540; paused only; PNG camera render, excludes overlay UI)",
+        "diagnostics() [current camera, unit/socket viewport positions, active projectiles (launch/source/destination, independentWorldScale, rootWorldScale, renderer bounds and projected AABB at 960x540), particles/materials; no runtime acceptance]"
     };
 
     internal static object Describe(TimelineControl factory, TimelineClipType type)
@@ -229,7 +230,7 @@ internal static class TimelineEditorMcpCatalog
             "NeedSetParent" => "将对象挂到参考节点下。",
             "DontFollow" => "未挂载时仅首帧应用位姿，随后停在世界落点。",
             "UseOriginalRotation" => "Inspector 的重置旋转。忽略 prefab 原旋转，再应用配置偏移。",
-            "UseOriginalScale" => "Inspector 的重置缩放。忽略 prefab 原缩放，从单位缩放起算。",
+            "UseOriginalScale" => "独立世界缩放：true 时 OffsetScale 为特效根的世界倍率，不乘角色/挂点缩放；false 时乘挂点世界缩放。特效内部子节点倍率仍然保留。",
             "OverlayCharacterFacing" => "重置旋转时叠加作用角色的水平朝向。",
             "StartData" or "EndData" => "弹道起点或终点的参考节点和位姿偏移。",
             "MoveSpeed" => "弹道飞行速度。",

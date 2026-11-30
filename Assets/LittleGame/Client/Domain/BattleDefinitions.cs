@@ -55,7 +55,7 @@ namespace LittleGame.Combat
         }
 
         public static string RewardDescription(RewardKind reward) =>
-            reward == RewardKind.Reinforcements ? "后续每波4转，上限4，不重复出现"
+            reward == RewardKind.Reinforcements ? "后续每波额外1次免费刷新，不重复出现"
             : reward == RewardKind.WideStorm ? "我方法术范围伤害的半径增加35%"
             : "普通敌人冻结延长0.5秒；首领减速不延长";
 

@@ -41,11 +41,11 @@ namespace LittleGame.Client
                     lastCheckedSelected = hud.Selected;
                     lastCheckedHidden = hud.hiddenReserveIds.Count;
                     string hiddenSig = hud.hiddenReserveIds.Count > 0 ? string.Join(",", hud.hiddenReserveIds.OrderBy(id => id)) : "";
-                    string next = s.Phase + "/" + s.Spins + "/" + hud.Selected + "/" + s.Paused + "/" + s.Speed
+                    string next = s.Phase + "/" + s.ShopRevision + "/" + s.Gold + "/" + s.RecruitBusy + "/" + hud.recruitmentOpen + "/" + (hud.recruitmentVisibility > 0) + "/" + hud.Selected + "/" + s.Paused + "/" + s.Speed
                     + "/" + s.MaxDeployed + "/" + s.PopExp + "/" + hud.confirmStart + hud.confirmRestart + hud.confirmRecycle
                     + "/" + hiddenSig
                     + "/" + string.Join(",", s.Troops.Select(t => $"{t.Id}:{t.Star}:{t.Lane}:{t.Row}"))
-                    + "/" + string.Join(",", s.Rewards) + "/" + string.Join("", s.Reels.Select(r => (int)r));
+                    + "/" + string.Join(",", s.Rewards) + "/" + string.Join(",", s.RecruitOffers);
                     if (next != signature) { signature = next; hud.Rebuild(); }
                 }
 

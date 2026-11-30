@@ -1,0 +1,1704 @@
+{
+  "before": {
+    "schemaVersion": 8,
+    "waveRecovery": {
+      "restoreHealth": false,
+      "reviveFallen": false,
+      "clearTemporaryEffects": true,
+      "resetSkillCooldowns": true,
+      "startingMana": 0,
+      "fallenLeaveAfterWave": true
+    },
+    "skills": [],
+    "layout": "horizontal-free-deploy-navmesh",
+    "phase": "Preparation",
+    "seed": 173,
+    "wave": 6,
+    "totalWaves": 10,
+    "marchDistance": 125.0,
+    "aliveTroops": 7,
+    "regrouping": false,
+    "enraged": false,
+    "deployBox": {
+      "minX": -5.2,
+      "maxX": -0.35,
+      "minZ": -2.65,
+      "maxZ": 2.65
+    },
+    "spins": 3,
+    "spinsPerWave": 4,
+    "consecutiveMisses": 0,
+    "teaching": false,
+    "deployedCount": 7,
+    "maxDeployed": 8,
+    "popExp": 0,
+    "popExpNeeded": 8,
+    "winRowMid": false,
+    "winColMid": false,
+    "damageStatistics": [
+      {
+        "heroId": "Skeleton_Minion",
+        "star": 1,
+        "waveDamage": 314.0,
+        "totalDamage": 893.25
+      },
+      {
+        "heroId": "Mage",
+        "star": 1,
+        "waveDamage": 186.0,
+        "totalDamage": 384.0
+      },
+      {
+        "heroId": "Knight",
+        "star": 1,
+        "waveDamage": 178.0,
+        "totalDamage": 372.0
+      },
+      {
+        "heroId": "Rogue",
+        "star": 1,
+        "waveDamage": 170.0,
+        "totalDamage": 295.0
+      },
+      {
+        "heroId": "Skeleton_Warrior",
+        "star": 1,
+        "waveDamage": 52.0,
+        "totalDamage": 95.0
+      }
+    ],
+    "paused": false,
+    "speed": 2,
+    "battleTime": 0.0,
+    "forecast": [
+      {
+        "kind": "Grunt",
+        "name": "狼人",
+        "batch": 1,
+        "star": 1,
+        "lane": 1,
+        "at": 0.0
+      },
+      {
+        "kind": "Grunt",
+        "name": "狼人",
+        "batch": 1,
+        "star": 1,
+        "lane": 1,
+        "at": 0.0
+      },
+      {
+        "kind": "Grunt",
+        "name": "狼人",
+        "batch": 1,
+        "star": 1,
+        "lane": 1,
+        "at": 0.0
+      },
+      {
+        "kind": "Runner",
+        "name": "疾行狼",
+        "batch": 2,
+        "star": 1,
+        "lane": 2,
+        "at": 3.6064
+      },
+      {
+        "kind": "Runner",
+        "name": "疾行狼",
+        "batch": 2,
+        "star": 1,
+        "lane": 2,
+        "at": 3.6064
+      },
+      {
+        "kind": "Armored",
+        "name": "重甲寄居蟹",
+        "batch": 3,
+        "star": 2,
+        "lane": 0,
+        "at": 6.8034
+      }
+    ],
+    "spawned": 0,
+    "synergies": [
+      {
+        "race": "Human",
+        "job": null,
+        "threshold": 2,
+        "stat": "Attack",
+        "amount": 0.09
+      },
+      {
+        "race": "Undead",
+        "job": null,
+        "threshold": 2,
+        "stat": "Health",
+        "amount": 0.11
+      },
+      {
+        "race": null,
+        "job": "Warrior",
+        "threshold": 2,
+        "stat": "Armor",
+        "amount": 19.0
+      }
+    ],
+    "enemySynergies": [],
+    "units": [
+      {
+        "id": 1,
+        "kind": "Warrior",
+        "name": "骑士",
+        "heroId": "Knight",
+        "race": "Human",
+        "job": "Warrior",
+        "star": 1,
+        "lane": 0,
+        "row": 0,
+        "homeX": -1.15,
+        "homeZ": 2.15,
+        "x": -1.15,
+        "z": 2.15,
+        "vx": 0.0,
+        "vz": 0.0,
+        "targetId": 0,
+        "aiState": "Idle",
+        "navigation": {
+          "status": "Holding",
+          "blockReason": "",
+          "blockedFor": 0.0,
+          "goalX": 0.0,
+          "goalZ": 0.0,
+          "revision": 0,
+          "remainingCorners": 0,
+          "corners": []
+        },
+        "facingYaw": 90.0,
+        "turnSpeed": 1080.0,
+        "moveSpeed": 2.4,
+        "canMerge": true,
+        "hp": 258.0,
+        "alive": true,
+        "maxHp": 360.0,
+        "shield": 0.0,
+        "cooldown": 0.0,
+        "combat": {
+          "mana": 0.0,
+          "maxMana": 100.0,
+          "jumped": false,
+          "jumping": false,
+          "properties": {
+            "health": 360.0,
+            "attack": 25.07,
+            "armor": 49.0,
+            "magicResist": 15.0,
+            "attackSpeed": 0.92,
+            "moveSpeed": 2.4,
+            "range": 1.2
+          },
+          "statuses": [],
+          "buffs": [
+            {
+              "stat": "Attack",
+              "source": "synergy",
+              "amount": 0.09,
+              "until": null
+            },
+            {
+              "stat": "Armor",
+              "source": "synergy",
+              "amount": 19.0,
+              "until": null
+            }
+          ],
+          "skills": [
+            {
+              "slot": 1,
+              "id": "ShieldStrike",
+              "name": "盾锋",
+              "passive": false,
+              "unlocked": true,
+              "readyIn": 0.0
+            },
+            {
+              "slot": 2,
+              "id": "Resolve",
+              "name": "坚韧",
+              "passive": true,
+              "unlocked": false,
+              "readyIn": 0.0
+            },
+            {
+              "slot": 3,
+              "id": "Rally",
+              "name": "军旗号令",
+              "passive": false,
+              "unlocked": false,
+              "readyIn": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "kind": "Archer",
+        "name": "持弩骷髅小兵",
+        "heroId": "Skeleton_Minion",
+        "race": "Undead",
+        "job": "Archer",
+        "star": 1,
+        "lane": 1,
+        "row": 0,
+        "homeX": -1.15,
+        "homeZ": 0.0,
+        "x": -1.15,
+        "z": 0.0,
+        "vx": 0.0,
+        "vz": 0.0,
+        "targetId": 0,
+        "aiState": "Idle",
+        "navigation": {
+          "status": "Holding",
+          "blockReason": "",
+          "blockedFor": 0.0,
+          "goalX": 0.0,
+          "goalZ": 0.0,
+          "revision": 0,
+          "remainingCorners": 0,
+          "corners": []
+        },
+        "facingYaw": 90.0,
+        "turnSpeed": 1260.0,
+        "moveSpeed": 2.4,
+        "canMerge": false,
+        "hp": 159.0,
+        "alive": true,
+        "maxHp": 227.55,
+        "shield": 0.0,
+        "cooldown": 0.0,
+        "combat": {
+          "mana": 0.0,
+          "maxMana": 100.0,
+          "jumped": false,
+          "jumping": false,
+          "properties": {
+            "health": 227.55,
+            "attack": 30.0,
+            "armor": 10.0,
+            "magicResist": 11.0,
+            "attackSpeed": 0.95,
+            "moveSpeed": 2.4,
+            "range": 4.45
+          },
+          "statuses": [],
+          "buffs": [
+            {
+              "stat": "Health",
+              "source": "synergy",
+              "amount": 0.11,
+              "until": null
+            }
+          ],
+          "skills": [
+            {
+              "slot": 1,
+              "id": "Bolt",
+              "name": "穿甲弩矢",
+              "passive": false,
+              "unlocked": true,
+              "readyIn": 0.0
+            },
+            {
+              "slot": 2,
+              "id": "QuickDraw",
+              "name": "连击",
+              "passive": true,
+              "unlocked": false,
+              "readyIn": 0.0
+            },
+            {
+              "slot": 3,
+              "id": "Volley",
+              "name": "齐射",
+              "passive": false,
+              "unlocked": false,
+              "readyIn": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "kind": "Mage",
+        "name": "法师",
+        "heroId": "Mage",
+        "race": "Human",
+        "job": "Mage",
+        "star": 1,
+        "lane": 2,
+        "row": 0,
+        "homeX": -1.15,
+        "homeZ": -2.15,
+        "x": -1.15,
+        "z": -2.15,
+        "vx": 0.0,
+        "vz": 0.0,
+        "targetId": 0,
+        "aiState": "Idle",
+        "navigation": {
+          "status": "Holding",
+          "blockReason": "",
+          "blockedFor": 0.0,
+          "goalX": 0.0,
+          "goalZ": 0.0,
+          "revision": 0,
+          "remainingCorners": 0,
+          "corners": []
+        },
+        "facingYaw": 90.0,
+        "turnSpeed": 1140.0,
+        "moveSpeed": 2.4,
+        "canMerge": false,
+        "hp": 220.0,
+        "alive": true,
+        "maxHp": 220.0,
+        "shield": 0.0,
+        "cooldown": 0.0,
+        "combat": {
+          "mana": 0.0,
+          "maxMana": 100.0,
+          "jumped": false,
+          "jumping": false,
+          "properties": {
+            "health": 220.0,
+            "attack": 27.25,
+            "armor": 8.0,
+            "magicResist": 22.0,
+            "attackSpeed": 0.9,
+            "moveSpeed": 2.4,
+            "range": 4.2
+          },
+          "statuses": [],
+          "buffs": [
+            {
+              "stat": "Attack",
+              "source": "synergy",
+              "amount": 0.09,
+              "until": null
+            }
+          ],
+          "skills": [
+            {
+              "slot": 1,
+              "id": "StormBolt",
+              "name": "雷击",
+              "passive": false,
+              "unlocked": true,
+              "readyIn": 0.0
+            },
+            {
+              "slot": 2,
+              "id": "FocusMind",
+              "name": "专注",
+              "passive": true,
+              "unlocked": false,
+              "readyIn": 0.0
+            },
+            {
+              "slot": 3,
+              "id": "StormBurst",
+              "name": "雷暴",
+              "passive": false,
+              "unlocked": false,
+              "readyIn": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "id": 6,
+        "kind": "Archer",
+        "name": "持弩骷髅小兵",
+        "heroId": "Skeleton_Minion",
+        "race": "Undead",
+        "job": "Archer",
+        "star": 1,
+        "lane": 0,
+        "row": 1,
+        "homeX": -2.8,
+        "homeZ": 2.15,
+        "x": -2.8,
+        "z": 2.15,
+        "vx": 0.0,
+        "vz": 0.0,
+        "targetId": 0,
+        "aiState": "Idle",
+        "navigation": {
+          "status": "Holding",
+          "blockReason": "",
+          "blockedFor": 0.0,
+          "goalX": 0.0,
+          "goalZ": 0.0,
+          "revision": 0,
+          "remainingCorners": 0,
+          "corners": []
+        },
+        "facingYaw": 90.0,
+        "turnSpeed": 1260.0,
+        "moveSpeed": 2.4,
+        "canMerge": false,
+        "hp": 205.0,
+        "alive": true,
+        "maxHp": 227.55,
+        "shield": 0.0,
+        "cooldown": 0.0,
+        "combat": {
+          "mana": 0.0,
+          "maxMana": 100.0,
+          "jumped": false,
+          "jumping": false,
+          "properties": {
+            "health": 227.55,
+            "attack": 30.0,
+            "armor": 10.0,
+            "magicResist": 11.0,
+            "attackSpeed": 0.95,
+            "moveSpeed": 2.4,
+            "range": 4.45
+          },
+          "statuses": [],
+          "buffs": [
+            {
+              "stat": "Health",
+              "source": "synergy",
+              "amount": 0.11,
+              "until": null
+            }
+          ],
+          "skills": [
+            {
+              "slot": 1,
+              "id": "Bolt",
+              "name": "穿甲弩矢",
+              "passive": false,
+              "unlocked": true,
+              "readyIn": 0.0
+            },
+            {
+              "slot": 2,
+              "id": "QuickDraw",
+              "name": "连击",
+              "passive": true,
+              "unlocked": false,
+              "readyIn": 0.0
+            },
+            {
+              "slot": 3,
+              "id": "Volley",
+              "name": "齐射",
+              "passive": false,
+              "unlocked": false,
+              "readyIn": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "id": 10,
+        "kind": "Assassin",
+        "name": "盗贼",
+        "heroId": "Rogue",
+        "race": "Human",
+        "job": "Assassin",
+        "star": 1,
+        "lane": 1,
+        "row": 1,
+        "homeX": -2.8,
+        "homeZ": 0.0,
+        "x": -2.8,
+        "z": 0.0,
+        "vx": 0.0,
+        "vz": 0.0,
+        "targetId": 0,
+        "aiState": "Idle",
+        "navigation": {
+          "status": "Holding",
+          "blockReason": "",
+          "blockedFor": 0.0,
+          "goalX": 0.0,
+          "goalZ": 0.0,
+          "revision": 0,
+          "remainingCorners": 0,
+          "corners": []
+        },
+        "facingYaw": 90.0,
+        "turnSpeed": 1260.0,
+        "moveSpeed": 2.75,
+        "canMerge": false,
+        "hp": 86.0,
+        "alive": true,
+        "maxHp": 245.0,
+        "shield": 0.0,
+        "cooldown": 0.0,
+        "combat": {
+          "mana": 0.0,
+          "maxMana": 100.0,
+          "jumped": false,
+          "jumping": false,
+          "properties": {
+            "health": 245.0,
+            "attack": 30.52,
+            "armor": 14.0,
+            "magicResist": 10.0,
+            "attackSpeed": 1.2,
+            "moveSpeed": 2.75,
+            "range": 1.16
+          },
+          "statuses": [],
+          "buffs": [
+            {
+              "stat": "Attack",
+              "source": "synergy",
+              "amount": 0.09,
+              "until": null
+            }
+          ],
+          "skills": [
+            {
+              "slot": 1,
+              "id": "Ambush",
+              "name": "伏击",
+              "passive": false,
+              "unlocked": true,
+              "readyIn": 0.0
+            },
+            {
+              "slot": 2,
+              "id": "QuickDraw",
+              "name": "连击",
+              "passive": true,
+              "unlocked": false,
+              "readyIn": 0.0
+            },
+            {
+              "slot": 3,
+              "id": "Flurry",
+              "name": "乱刃",
+              "passive": false,
+              "unlocked": false,
+              "readyIn": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "id": 15,
+        "kind": "Warrior",
+        "name": "骷髅战士",
+        "heroId": "Skeleton_Warrior",
+        "race": "Undead",
+        "job": "Warrior",
+        "star": 1,
+        "lane": 2,
+        "row": 1,
+        "homeX": -2.8,
+        "homeZ": -2.15,
+        "x": -2.8,
+        "z": -2.15,
+        "vx": 0.0,
+        "vz": 0.0,
+        "targetId": 0,
+        "aiState": "Idle",
+        "navigation": {
+          "status": "Holding",
+          "blockReason": "",
+          "blockedFor": 0.0,
+          "goalX": 0.0,
+          "goalZ": 0.0,
+          "revision": 0,
+          "remainingCorners": 0,
+          "corners": []
+        },
+        "facingYaw": 90.0,
+        "turnSpeed": 1080.0,
+        "moveSpeed": 2.32,
+        "canMerge": false,
+        "hp": 395.0,
+        "alive": true,
+        "maxHp": 438.45,
+        "shield": 0.0,
+        "cooldown": 0.0,
+        "combat": {
+          "mana": 0.0,
+          "maxMana": 100.0,
+          "jumped": false,
+          "jumping": false,
+          "properties": {
+            "health": 438.45,
+            "attack": 20.0,
+            "armor": 52.0,
+            "magicResist": 13.0,
+            "attackSpeed": 0.85,
+            "moveSpeed": 2.32,
+            "range": 1.23
+          },
+          "statuses": [],
+          "buffs": [
+            {
+              "stat": "Health",
+              "source": "synergy",
+              "amount": 0.11,
+              "until": null
+            },
+            {
+              "stat": "Armor",
+              "source": "synergy",
+              "amount": 19.0,
+              "until": null
+            }
+          ],
+          "skills": [
+            {
+              "slot": 1,
+              "id": "BoneStrike",
+              "name": "骨盾重击",
+              "passive": false,
+              "unlocked": true,
+              "readyIn": 0.0
+            },
+            {
+              "slot": 2,
+              "id": "Resolve",
+              "name": "坚韧",
+              "passive": true,
+              "unlocked": false,
+              "readyIn": 0.0
+            },
+            {
+              "slot": 3,
+              "id": "BoneGuard",
+              "name": "骨壁",
+              "passive": false,
+              "unlocked": false,
+              "readyIn": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "id": 21,
+        "kind": "Warrior",
+        "name": "骑士",
+        "heroId": "Knight",
+        "race": "Human",
+        "job": "Warrior",
+        "star": 1,
+        "lane": 0,
+        "row": 2,
+        "homeX": -4.45,
+        "homeZ": 2.15,
+        "x": -4.45,
+        "z": 2.15,
+        "vx": 0.0,
+        "vz": 0.0,
+        "targetId": 0,
+        "aiState": "Idle",
+        "navigation": {
+          "status": "Holding",
+          "blockReason": "",
+          "blockedFor": 0.0,
+          "goalX": 0.0,
+          "goalZ": 0.0,
+          "revision": 0,
+          "remainingCorners": 0,
+          "corners": []
+        },
+        "facingYaw": 90.0,
+        "turnSpeed": 1080.0,
+        "moveSpeed": 2.4,
+        "canMerge": true,
+        "hp": 360.0,
+        "alive": true,
+        "maxHp": 360.0,
+        "shield": 0.0,
+        "cooldown": 0.0,
+        "combat": {
+          "mana": 0.0,
+          "maxMana": 100.0,
+          "jumped": false,
+          "jumping": false,
+          "properties": {
+            "health": 360.0,
+            "attack": 25.07,
+            "armor": 49.0,
+            "magicResist": 15.0,
+            "attackSpeed": 0.92,
+            "moveSpeed": 2.4,
+            "range": 1.2
+          },
+          "statuses": [],
+          "buffs": [
+            {
+              "stat": "Attack",
+              "source": "synergy",
+              "amount": 0.09,
+              "until": null
+            },
+            {
+              "stat": "Armor",
+              "source": "synergy",
+              "amount": 19.0,
+              "until": null
+            }
+          ],
+          "skills": [
+            {
+              "slot": 1,
+              "id": "ShieldStrike",
+              "name": "盾锋",
+              "passive": false,
+              "unlocked": true,
+              "readyIn": 0.0
+            },
+            {
+              "slot": 2,
+              "id": "Resolve",
+              "name": "坚韧",
+              "passive": true,
+              "unlocked": false,
+              "readyIn": 0.0
+            },
+            {
+              "slot": 3,
+              "id": "Rally",
+              "name": "军旗号令",
+              "passive": false,
+              "unlocked": false,
+              "readyIn": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "id": 23,
+        "kind": "Warrior",
+        "name": "骑士",
+        "heroId": "Knight",
+        "race": "Human",
+        "job": "Warrior",
+        "star": 1,
+        "lane": -1,
+        "row": -1,
+        "homeX": 0.0,
+        "homeZ": 0.0,
+        "x": 0.0,
+        "z": 0.0,
+        "vx": 0.0,
+        "vz": 0.0,
+        "targetId": 0,
+        "aiState": "Idle",
+        "navigation": {
+          "status": "Holding",
+          "blockReason": "",
+          "blockedFor": 0.0,
+          "goalX": 0.0,
+          "goalZ": 0.0,
+          "revision": 0,
+          "remainingCorners": 0,
+          "corners": []
+        },
+        "facingYaw": 90.0,
+        "turnSpeed": 1080.0,
+        "moveSpeed": 2.4,
+        "canMerge": true,
+        "hp": 360.0,
+        "alive": true,
+        "maxHp": 360.0,
+        "shield": 0.0,
+        "cooldown": 0.0,
+        "combat": {
+          "mana": 0.0,
+          "maxMana": 100.0,
+          "jumped": false,
+          "jumping": false,
+          "properties": {
+            "health": 360.0,
+            "attack": 23.0,
+            "armor": 30.0,
+            "magicResist": 15.0,
+            "attackSpeed": 0.92,
+            "moveSpeed": 2.4,
+            "range": 1.2
+          },
+          "statuses": [],
+          "buffs": [],
+          "skills": [
+            {
+              "slot": 1,
+              "id": "ShieldStrike",
+              "name": "盾锋",
+              "passive": false,
+              "unlocked": true,
+              "readyIn": 0.0
+            },
+            {
+              "slot": 2,
+              "id": "Resolve",
+              "name": "坚韧",
+              "passive": true,
+              "unlocked": false,
+              "readyIn": 0.0
+            },
+            {
+              "slot": 3,
+              "id": "Rally",
+              "name": "军旗号令",
+              "passive": false,
+              "unlocked": false,
+              "readyIn": 0.0
+            }
+          ]
+        }
+      }
+    ],
+    "enemies": [],
+    "pending": [],
+    "rewards": [
+      "Reinforcements"
+    ],
+    "reels": [
+      "Archer",
+      "Warrior",
+      "Mage",
+      "Mage",
+      "Warrior",
+      "Assassin",
+      "Warrior",
+      "Warrior",
+      "Mage"
+    ],
+    "rewardOptions": [],
+    "bossTelegraph": {
+      "lane": -1,
+      "impactAt": -1.0
+    },
+    "lastEventSequence": 1,
+    "events": [
+      {
+        "Sequence": 1,
+        "Type": "run_restored",
+        "Message": "已恢复最近准备或波后检查点；战中退出重打本波，随机结果不重抽",
+        "Source": 0,
+        "Target": 0,
+        "Lane": -1,
+        "Amount": 0.0,
+        "Time": 0.0,
+        "SkillInstanceId": 0,
+        "TimelineId": null,
+        "Trigger": null,
+        "CasterX": 0.0,
+        "CasterZ": 0.0,
+        "TargetX": 0.0,
+        "TargetZ": 0.0,
+        "FacingYaw": 0.0
+      }
+    ],
+    "availableActions": [
+      "deploy",
+      "restart",
+      "spin",
+      "recall",
+      "recycle",
+      "start_wave"
+    ]
+  },
+  "pointer": {
+    "id": "unit_23",
+    "unitId": 23,
+    "x": 0.584,
+    "y": 0.245999977,
+    "width": 0.148000032,
+    "height": 0.08200003
+  },
+  "after": {
+    "schemaVersion": 8,
+    "waveRecovery": {
+      "restoreHealth": false,
+      "reviveFallen": false,
+      "clearTemporaryEffects": true,
+      "resetSkillCooldowns": true,
+      "startingMana": 0,
+      "fallenLeaveAfterWave": true
+    },
+    "skills": [],
+    "layout": "horizontal-free-deploy-navmesh",
+    "phase": "Preparation",
+    "seed": 173,
+    "wave": 6,
+    "totalWaves": 10,
+    "marchDistance": 125.0,
+    "aliveTroops": 6,
+    "regrouping": false,
+    "enraged": false,
+    "deployBox": {
+      "minX": -5.2,
+      "maxX": -0.35,
+      "minZ": -2.65,
+      "maxZ": 2.65
+    },
+    "spins": 3,
+    "spinsPerWave": 4,
+    "consecutiveMisses": 0,
+    "teaching": false,
+    "deployedCount": 6,
+    "maxDeployed": 8,
+    "popExp": 0,
+    "popExpNeeded": 8,
+    "winRowMid": false,
+    "winColMid": false,
+    "damageStatistics": [
+      {
+        "heroId": "Skeleton_Minion",
+        "star": 1,
+        "waveDamage": 314.0,
+        "totalDamage": 893.25
+      },
+      {
+        "heroId": "Mage",
+        "star": 1,
+        "waveDamage": 186.0,
+        "totalDamage": 384.0
+      },
+      {
+        "heroId": "Knight",
+        "star": 1,
+        "waveDamage": 178.0,
+        "totalDamage": 372.0
+      },
+      {
+        "heroId": "Rogue",
+        "star": 1,
+        "waveDamage": 170.0,
+        "totalDamage": 295.0
+      },
+      {
+        "heroId": "Skeleton_Warrior",
+        "star": 1,
+        "waveDamage": 52.0,
+        "totalDamage": 95.0
+      }
+    ],
+    "paused": false,
+    "speed": 2,
+    "battleTime": 0.0,
+    "forecast": [
+      {
+        "kind": "Grunt",
+        "name": "狼人",
+        "batch": 1,
+        "star": 1,
+        "lane": 1,
+        "at": 0.0
+      },
+      {
+        "kind": "Grunt",
+        "name": "狼人",
+        "batch": 1,
+        "star": 1,
+        "lane": 1,
+        "at": 0.0
+      },
+      {
+        "kind": "Grunt",
+        "name": "狼人",
+        "batch": 1,
+        "star": 1,
+        "lane": 1,
+        "at": 0.0
+      },
+      {
+        "kind": "Runner",
+        "name": "疾行狼",
+        "batch": 2,
+        "star": 1,
+        "lane": 2,
+        "at": 3.6064
+      },
+      {
+        "kind": "Runner",
+        "name": "疾行狼",
+        "batch": 2,
+        "star": 1,
+        "lane": 2,
+        "at": 3.6064
+      },
+      {
+        "kind": "Armored",
+        "name": "重甲寄居蟹",
+        "batch": 3,
+        "star": 2,
+        "lane": 0,
+        "at": 6.8034
+      }
+    ],
+    "spawned": 0,
+    "synergies": [
+      {
+        "race": "Human",
+        "job": null,
+        "threshold": 2,
+        "stat": "Attack",
+        "amount": 0.09
+      },
+      {
+        "race": "Undead",
+        "job": null,
+        "threshold": 2,
+        "stat": "Health",
+        "amount": 0.11
+      },
+      {
+        "race": null,
+        "job": "Warrior",
+        "threshold": 2,
+        "stat": "Armor",
+        "amount": 19.0
+      }
+    ],
+    "enemySynergies": [],
+    "units": [
+      {
+        "id": 1,
+        "kind": "Warrior",
+        "name": "骑士",
+        "heroId": "Knight",
+        "race": "Human",
+        "job": "Warrior",
+        "star": 2,
+        "lane": 0,
+        "row": 0,
+        "homeX": -1.15,
+        "homeZ": 2.15,
+        "x": -1.15,
+        "z": 2.15,
+        "vx": 0.0,
+        "vz": 0.0,
+        "targetId": 0,
+        "aiState": "Idle",
+        "navigation": {
+          "status": "Holding",
+          "blockReason": "",
+          "blockedFor": 0.0,
+          "goalX": 0.0,
+          "goalZ": 0.0,
+          "revision": 0,
+          "remainingCorners": 0,
+          "corners": []
+        },
+        "facingYaw": 90.0,
+        "turnSpeed": 1080.0,
+        "moveSpeed": 2.4,
+        "canMerge": false,
+        "hp": 258.0,
+        "alive": true,
+        "maxHp": 630.0,
+        "shield": 0.0,
+        "cooldown": 0.0,
+        "combat": {
+          "mana": 0.0,
+          "maxMana": 100.0,
+          "jumped": false,
+          "jumping": false,
+          "properties": {
+            "health": 630.0,
+            "attack": 43.8725,
+            "armor": 64.0,
+            "magicResist": 15.0,
+            "attackSpeed": 0.92,
+            "moveSpeed": 2.4,
+            "range": 1.2
+          },
+          "statuses": [],
+          "buffs": [
+            {
+              "stat": "Armor",
+              "source": "Resolve/1",
+              "amount": 15.0,
+              "until": null
+            },
+            {
+              "stat": "Attack",
+              "source": "synergy",
+              "amount": 0.09,
+              "until": null
+            },
+            {
+              "stat": "Armor",
+              "source": "synergy",
+              "amount": 19.0,
+              "until": null
+            }
+          ],
+          "skills": [
+            {
+              "slot": 1,
+              "id": "ShieldStrike",
+              "name": "盾锋",
+              "passive": false,
+              "unlocked": true,
+              "readyIn": 0.0
+            },
+            {
+              "slot": 2,
+              "id": "Resolve",
+              "name": "坚韧",
+              "passive": true,
+              "unlocked": true,
+              "readyIn": 0.0
+            },
+            {
+              "slot": 3,
+              "id": "Rally",
+              "name": "军旗号令",
+              "passive": false,
+              "unlocked": false,
+              "readyIn": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "kind": "Archer",
+        "name": "持弩骷髅小兵",
+        "heroId": "Skeleton_Minion",
+        "race": "Undead",
+        "job": "Archer",
+        "star": 1,
+        "lane": 1,
+        "row": 0,
+        "homeX": -1.15,
+        "homeZ": 0.0,
+        "x": -1.15,
+        "z": 0.0,
+        "vx": 0.0,
+        "vz": 0.0,
+        "targetId": 0,
+        "aiState": "Idle",
+        "navigation": {
+          "status": "Holding",
+          "blockReason": "",
+          "blockedFor": 0.0,
+          "goalX": 0.0,
+          "goalZ": 0.0,
+          "revision": 0,
+          "remainingCorners": 0,
+          "corners": []
+        },
+        "facingYaw": 90.0,
+        "turnSpeed": 1260.0,
+        "moveSpeed": 2.4,
+        "canMerge": false,
+        "hp": 159.0,
+        "alive": true,
+        "maxHp": 227.55,
+        "shield": 0.0,
+        "cooldown": 0.0,
+        "combat": {
+          "mana": 0.0,
+          "maxMana": 100.0,
+          "jumped": false,
+          "jumping": false,
+          "properties": {
+            "health": 227.55,
+            "attack": 30.0,
+            "armor": 10.0,
+            "magicResist": 11.0,
+            "attackSpeed": 0.95,
+            "moveSpeed": 2.4,
+            "range": 4.45
+          },
+          "statuses": [],
+          "buffs": [
+            {
+              "stat": "Health",
+              "source": "synergy",
+              "amount": 0.11,
+              "until": null
+            }
+          ],
+          "skills": [
+            {
+              "slot": 1,
+              "id": "Bolt",
+              "name": "穿甲弩矢",
+              "passive": false,
+              "unlocked": true,
+              "readyIn": 0.0
+            },
+            {
+              "slot": 2,
+              "id": "QuickDraw",
+              "name": "连击",
+              "passive": true,
+              "unlocked": false,
+              "readyIn": 0.0
+            },
+            {
+              "slot": 3,
+              "id": "Volley",
+              "name": "齐射",
+              "passive": false,
+              "unlocked": false,
+              "readyIn": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "kind": "Mage",
+        "name": "法师",
+        "heroId": "Mage",
+        "race": "Human",
+        "job": "Mage",
+        "star": 1,
+        "lane": 2,
+        "row": 0,
+        "homeX": -1.15,
+        "homeZ": -2.15,
+        "x": -1.15,
+        "z": -2.15,
+        "vx": 0.0,
+        "vz": 0.0,
+        "targetId": 0,
+        "aiState": "Idle",
+        "navigation": {
+          "status": "Holding",
+          "blockReason": "",
+          "blockedFor": 0.0,
+          "goalX": 0.0,
+          "goalZ": 0.0,
+          "revision": 0,
+          "remainingCorners": 0,
+          "corners": []
+        },
+        "facingYaw": 90.0,
+        "turnSpeed": 1140.0,
+        "moveSpeed": 2.4,
+        "canMerge": false,
+        "hp": 220.0,
+        "alive": true,
+        "maxHp": 220.0,
+        "shield": 0.0,
+        "cooldown": 0.0,
+        "combat": {
+          "mana": 0.0,
+          "maxMana": 100.0,
+          "jumped": false,
+          "jumping": false,
+          "properties": {
+            "health": 220.0,
+            "attack": 27.25,
+            "armor": 8.0,
+            "magicResist": 22.0,
+            "attackSpeed": 0.9,
+            "moveSpeed": 2.4,
+            "range": 4.2
+          },
+          "statuses": [],
+          "buffs": [
+            {
+              "stat": "Attack",
+              "source": "synergy",
+              "amount": 0.09,
+              "until": null
+            }
+          ],
+          "skills": [
+            {
+              "slot": 1,
+              "id": "StormBolt",
+              "name": "雷击",
+              "passive": false,
+              "unlocked": true,
+              "readyIn": 0.0
+            },
+            {
+              "slot": 2,
+              "id": "FocusMind",
+              "name": "专注",
+              "passive": true,
+              "unlocked": false,
+              "readyIn": 0.0
+            },
+            {
+              "slot": 3,
+              "id": "StormBurst",
+              "name": "雷暴",
+              "passive": false,
+              "unlocked": false,
+              "readyIn": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "id": 6,
+        "kind": "Archer",
+        "name": "持弩骷髅小兵",
+        "heroId": "Skeleton_Minion",
+        "race": "Undead",
+        "job": "Archer",
+        "star": 1,
+        "lane": 0,
+        "row": 1,
+        "homeX": -2.8,
+        "homeZ": 2.15,
+        "x": -2.8,
+        "z": 2.15,
+        "vx": 0.0,
+        "vz": 0.0,
+        "targetId": 0,
+        "aiState": "Idle",
+        "navigation": {
+          "status": "Holding",
+          "blockReason": "",
+          "blockedFor": 0.0,
+          "goalX": 0.0,
+          "goalZ": 0.0,
+          "revision": 0,
+          "remainingCorners": 0,
+          "corners": []
+        },
+        "facingYaw": 90.0,
+        "turnSpeed": 1260.0,
+        "moveSpeed": 2.4,
+        "canMerge": false,
+        "hp": 205.0,
+        "alive": true,
+        "maxHp": 227.55,
+        "shield": 0.0,
+        "cooldown": 0.0,
+        "combat": {
+          "mana": 0.0,
+          "maxMana": 100.0,
+          "jumped": false,
+          "jumping": false,
+          "properties": {
+            "health": 227.55,
+            "attack": 30.0,
+            "armor": 10.0,
+            "magicResist": 11.0,
+            "attackSpeed": 0.95,
+            "moveSpeed": 2.4,
+            "range": 4.45
+          },
+          "statuses": [],
+          "buffs": [
+            {
+              "stat": "Health",
+              "source": "synergy",
+              "amount": 0.11,
+              "until": null
+            }
+          ],
+          "skills": [
+            {
+              "slot": 1,
+              "id": "Bolt",
+              "name": "穿甲弩矢",
+              "passive": false,
+              "unlocked": true,
+              "readyIn": 0.0
+            },
+            {
+              "slot": 2,
+              "id": "QuickDraw",
+              "name": "连击",
+              "passive": true,
+              "unlocked": false,
+              "readyIn": 0.0
+            },
+            {
+              "slot": 3,
+              "id": "Volley",
+              "name": "齐射",
+              "passive": false,
+              "unlocked": false,
+              "readyIn": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "id": 10,
+        "kind": "Assassin",
+        "name": "盗贼",
+        "heroId": "Rogue",
+        "race": "Human",
+        "job": "Assassin",
+        "star": 1,
+        "lane": 1,
+        "row": 1,
+        "homeX": -2.8,
+        "homeZ": 0.0,
+        "x": -2.8,
+        "z": 0.0,
+        "vx": 0.0,
+        "vz": 0.0,
+        "targetId": 0,
+        "aiState": "Idle",
+        "navigation": {
+          "status": "Holding",
+          "blockReason": "",
+          "blockedFor": 0.0,
+          "goalX": 0.0,
+          "goalZ": 0.0,
+          "revision": 0,
+          "remainingCorners": 0,
+          "corners": []
+        },
+        "facingYaw": 90.0,
+        "turnSpeed": 1260.0,
+        "moveSpeed": 2.75,
+        "canMerge": false,
+        "hp": 86.0,
+        "alive": true,
+        "maxHp": 245.0,
+        "shield": 0.0,
+        "cooldown": 0.0,
+        "combat": {
+          "mana": 0.0,
+          "maxMana": 100.0,
+          "jumped": false,
+          "jumping": false,
+          "properties": {
+            "health": 245.0,
+            "attack": 30.52,
+            "armor": 14.0,
+            "magicResist": 10.0,
+            "attackSpeed": 1.2,
+            "moveSpeed": 2.75,
+            "range": 1.16
+          },
+          "statuses": [],
+          "buffs": [
+            {
+              "stat": "Attack",
+              "source": "synergy",
+              "amount": 0.09,
+              "until": null
+            }
+          ],
+          "skills": [
+            {
+              "slot": 1,
+              "id": "Ambush",
+              "name": "伏击",
+              "passive": false,
+              "unlocked": true,
+              "readyIn": 0.0
+            },
+            {
+              "slot": 2,
+              "id": "QuickDraw",
+              "name": "连击",
+              "passive": true,
+              "unlocked": false,
+              "readyIn": 0.0
+            },
+            {
+              "slot": 3,
+              "id": "Flurry",
+              "name": "乱刃",
+              "passive": false,
+              "unlocked": false,
+              "readyIn": 0.0
+            }
+          ]
+        }
+      },
+      {
+        "id": 15,
+        "kind": "Warrior",
+        "name": "骷髅战士",
+        "heroId": "Skeleton_Warrior",
+        "race": "Undead",
+        "job": "Warrior",
+        "star": 1,
+        "lane": 2,
+        "row": 1,
+        "homeX": -2.8,
+        "homeZ": -2.15,
+        "x": -2.8,
+        "z": -2.15,
+        "vx": 0.0,
+        "vz": 0.0,
+        "targetId": 0,
+        "aiState": "Idle",
+        "navigation": {
+          "status": "Holding",
+          "blockReason": "",
+          "blockedFor": 0.0,
+          "goalX": 0.0,
+          "goalZ": 0.0,
+          "revision": 0,
+          "remainingCorners": 0,
+          "corners": []
+        },
+        "facingYaw": 90.0,
+        "turnSpeed": 1080.0,
+        "moveSpeed": 2.32,
+        "canMerge": false,
+        "hp": 395.0,
+        "alive": true,
+        "maxHp": 438.45,
+        "shield": 0.0,
+        "cooldown": 0.0,
+        "combat": {
+          "mana": 0.0,
+          "maxMana": 100.0,
+          "jumped": false,
+          "jumping": false,
+          "properties": {
+            "health": 438.45,
+            "attack": 20.0,
+            "armor": 52.0,
+            "magicResist": 13.0,
+            "attackSpeed": 0.85,
+            "moveSpeed": 2.32,
+            "range": 1.23
+          },
+          "statuses": [],
+          "buffs": [
+            {
+              "stat": "Health",
+              "source": "synergy",
+              "amount": 0.11,
+              "until": null
+            },
+            {
+              "stat": "Armor",
+              "source": "synergy",
+              "amount": 19.0,
+              "until": null
+            }
+          ],
+          "skills": [
+            {
+              "slot": 1,
+              "id": "BoneStrike",
+              "name": "骨盾重击",
+              "passive": false,
+              "unlocked": true,
+              "readyIn": 0.0
+            },
+            {
+              "slot": 2,
+              "id": "Resolve",
+              "name": "坚韧",
+              "passive": true,
+              "unlocked": false,
+              "readyIn": 0.0
+            },
+            {
+              "slot": 3,
+              "id": "BoneGuard",
+              "name": "骨壁",
+              "passive": false,
+              "unlocked": false,
+              "readyIn": 0.0
+            }
+          ]
+        }
+      }
+    ],
+    "enemies": [],
+    "pending": [],
+    "rewards": [
+      "Reinforcements"
+    ],
+    "reels": [
+      "Archer",
+      "Warrior",
+      "Mage",
+      "Mage",
+      "Warrior",
+      "Assassin",
+      "Warrior",
+      "Warrior",
+      "Mage"
+    ],
+    "rewardOptions": [],
+    "bossTelegraph": {
+      "lane": -1,
+      "impactAt": -1.0
+    },
+    "lastEventSequence": 3,
+    "events": [
+      {
+        "Sequence": 1,
+        "Type": "run_restored",
+        "Message": "已恢复最近准备或波后检查点；战中退出重打本波，随机结果不重抽",
+        "Source": 0,
+        "Target": 0,
+        "Lane": -1,
+        "Amount": 0.0,
+        "Time": 0.0,
+        "SkillInstanceId": 0,
+        "TimelineId": null,
+        "Trigger": null,
+        "CasterX": 0.0,
+        "CasterZ": 0.0,
+        "TargetX": 0.0,
+        "TargetZ": 0.0,
+        "FacingYaw": 0.0
+      },
+      {
+        "Sequence": 2,
+        "Type": "deployed",
+        "Message": "已部署骑士",
+        "Source": 23,
+        "Target": 0,
+        "Lane": 1,
+        "Amount": 0.0,
+        "Time": 0.0,
+        "SkillInstanceId": 0,
+        "TimelineId": null,
+        "Trigger": null,
+        "CasterX": 0.0,
+        "CasterZ": 0.0,
+        "TargetX": 0.0,
+        "TargetZ": 0.0,
+        "FacingYaw": 0.0
+      },
+      {
+        "Sequence": 3,
+        "Type": "merged",
+        "Message": "骑士升为2星！",
+        "Source": 1,
+        "Target": 0,
+        "Lane": 0,
+        "Amount": 2.0,
+        "Time": 0.0,
+        "SkillInstanceId": 0,
+        "TimelineId": null,
+        "Trigger": null,
+        "CasterX": 0.0,
+        "CasterZ": 0.0,
+        "TargetX": 0.0,
+        "TargetZ": 0.0,
+        "FacingYaw": 0.0
+      }
+    ],
+    "availableActions": [
+      "deploy",
+      "restart",
+      "spin",
+      "recall",
+      "start_wave"
+    ]
+  }
+}

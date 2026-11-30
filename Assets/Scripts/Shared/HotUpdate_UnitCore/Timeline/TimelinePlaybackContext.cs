@@ -7,6 +7,8 @@ public sealed class TimelinePlaybackContext
 {
     /// <summary>实战顺播增量推进粒子；预览仍使用绝对时间重采样。</summary>
     public bool IncrementalEffects;
+    /// <summary>实战提供规则排定的弹道总时长（含起点延迟），缺省按距离/速度。</summary>
+    public Func<TimelineClipPlayBulletConfig, float?> ProjectileDuration;
     /// <summary>隐藏选中的战斗 UI 层并返回恢复句柄；预览宿主可提供空恢复句柄。</summary>
     public Func<TimelineHideBattleUILayerType, Action> HideBattleUI;
     /// <summary>按配置路径取得已预加载的天空盒材质；宿主负责工程路径与资源地址转换。</summary>

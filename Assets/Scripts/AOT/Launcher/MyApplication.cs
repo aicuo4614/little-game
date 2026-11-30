@@ -12,6 +12,15 @@ public class MyApplication : MonoBehaviour
 
     public static MyApplication Instance => instance;
 
+    // 热更 DLL 不参与主包静态依赖分析，显式引用以保留 AI 引擎模块。
+    // Preserve 只保留编译入口，不在启动时创建导航数据。
+    [UnityEngine.Scripting.Preserve]
+    private static void PreserveNavigationModule()
+    {
+        var data = new UnityEngine.AI.NavMeshData();
+        Destroy(data);
+    }
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics()
     {

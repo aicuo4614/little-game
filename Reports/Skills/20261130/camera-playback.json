@@ -1,0 +1,456 @@
+{
+  "schema": "kabu.timeline.preview-record",
+  "version": 1,
+  "meta": {
+    "timelineId": "storm_pool",
+    "skillPath": "E:/Project/little-game/Assets/Package_Unit/Timeline/Base/storm_pool.json",
+    "previewQuality": "Low",
+    "casterTeam": "TeamA",
+    "sampleHz": 10,
+    "t0": 0,
+    "tEnd": 1.106,
+    "cutoff": 15,
+    "contentEnd": 1.049,
+    "autoStop": 1.099,
+    "stopReason": "contentAuto"
+  },
+  "catalog": {
+    "clips": [
+      {
+        "key": "storm_pool_cast_targets",
+        "type": 31,
+        "typeName": "SetCastTargets",
+        "label": "配置施法对象",
+        "start": 0,
+        "delay": 0,
+        "duration": 0
+      },
+      {
+        "key": "storm_pool_hit_targets",
+        "type": 32,
+        "typeName": "SetHitTargets",
+        "label": "配置效果来源和目标",
+        "start": 0,
+        "delay": 0,
+        "duration": 0
+      },
+      {
+        "key": "storm_pool_anim",
+        "type": 2,
+        "typeName": "PlayAnimator",
+        "label": "单位 播放动画",
+        "start": 0,
+        "delay": 0,
+        "duration": 0.356
+      },
+      {
+        "key": "storm_pool_cast_fx",
+        "type": 8,
+        "typeName": "PlayEffect",
+        "label": "播放普通特效",
+        "start": 0.382,
+        "delay": 0,
+        "duration": 0.55
+      },
+      {
+        "key": "storm_pool_bullet",
+        "type": 7,
+        "typeName": "PlayBullet",
+        "label": "播放子弹",
+        "start": 0.18,
+        "delay": 0,
+        "duration": 0.202
+      },
+      {
+        "key": "storm_pool_hit",
+        "type": 10,
+        "typeName": "PlayHit",
+        "label": "播放受击",
+        "start": 0.382,
+        "delay": 0,
+        "duration": 0.667
+      },
+      {
+        "key": "storm_pool_shake",
+        "type": 15,
+        "typeName": "CameraShake",
+        "label": "相机 震动",
+        "start": 0.382,
+        "delay": 0,
+        "duration": 0.12
+      }
+    ],
+    "entities": [
+      {
+        "id": "unit:caster",
+        "kind": "unit",
+        "role": "caster",
+        "prefab": "Storm/Storm",
+        "team": "TeamA",
+        "origin": {
+          "pos": [
+            -1.8,
+            0.11,
+            0
+          ],
+          "euler": [
+            0,
+            90,
+            0
+          ],
+          "scale": [
+            0.729,
+            0.729,
+            0.729
+          ]
+        }
+      },
+      {
+        "id": "unit:opp:0",
+        "kind": "unit",
+        "role": "opponent",
+        "prefab": "Grunt/Grunt",
+        "team": "TeamB",
+        "origin": {
+          "pos": [
+            1.8,
+            0.11,
+            0
+          ],
+          "euler": [
+            0,
+            270,
+            0
+          ],
+          "scale": [
+            0.372,
+            0.372,
+            0.372
+          ]
+        }
+      },
+      {
+        "id": "unit:opp:1",
+        "kind": "unit",
+        "role": "opponent",
+        "prefab": "Grunt/Grunt",
+        "team": "TeamB",
+        "origin": {
+          "pos": [
+            1.8,
+            0.11,
+            2.15
+          ],
+          "euler": [
+            0,
+            270,
+            0
+          ],
+          "scale": [
+            0.372,
+            0.372,
+            0.372
+          ]
+        }
+      },
+      {
+        "id": "unit:opp:2",
+        "kind": "unit",
+        "role": "opponent",
+        "prefab": "Grunt/Grunt",
+        "team": "TeamB",
+        "origin": {
+          "pos": [
+            1.8,
+            0.11,
+            -2.15
+          ],
+          "euler": [
+            0,
+            270,
+            0
+          ],
+          "scale": [
+            0.372,
+            0.372,
+            0.372
+          ]
+        }
+      },
+      {
+        "id": "camera:battle",
+        "kind": "camera",
+        "origin": {
+          "pos": [
+            7.924,
+            6.188,
+            -15.995
+          ],
+          "euler": [
+            18,
+            335,
+            0
+          ],
+          "fov": 36,
+          "orthographic": true,
+          "orthographicSize": 1.6013552,
+          "aspect": 1.77777779
+        }
+      }
+    ]
+  },
+  "samples": [
+    {
+      "t": 0,
+      "e": {
+        "unit:caster": {
+          "pos": [
+            -1.8,
+            0.11,
+            0
+          ],
+          "euler": [
+            0,
+            90,
+            0
+          ],
+          "scale": [
+            0.729,
+            0.729,
+            0.729
+          ],
+          "active": true
+        },
+        "unit:opp:0": {
+          "pos": [
+            1.8,
+            0.11,
+            0
+          ],
+          "euler": [
+            0,
+            270,
+            0
+          ],
+          "scale": [
+            0.372,
+            0.372,
+            0.372
+          ],
+          "active": true
+        },
+        "unit:opp:1": {
+          "pos": [
+            1.8,
+            0.11,
+            2.15
+          ],
+          "euler": [
+            0,
+            270,
+            0
+          ],
+          "scale": [
+            0.372,
+            0.372,
+            0.372
+          ],
+          "active": true
+        },
+        "unit:opp:2": {
+          "pos": [
+            1.8,
+            0.11,
+            -2.15
+          ],
+          "euler": [
+            0,
+            270,
+            0
+          ],
+          "scale": [
+            0.372,
+            0.372,
+            0.372
+          ],
+          "active": true
+        },
+        "camera:battle": {
+          "pos": [
+            7.924,
+            6.188,
+            -15.995
+          ],
+          "euler": [
+            18,
+            335,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "fov": 36
+        }
+      }
+    },
+    {
+      "t": 1.106,
+      "e": {
+        "unit:caster": {
+          "pos": [
+            -1.8,
+            0.11,
+            0
+          ],
+          "euler": [
+            0,
+            90,
+            0
+          ],
+          "scale": [
+            0.729,
+            0.729,
+            0.729
+          ],
+          "active": true
+        },
+        "unit:opp:0": {
+          "pos": [
+            1.8,
+            0.11,
+            0
+          ],
+          "euler": [
+            0,
+            270,
+            0
+          ],
+          "scale": [
+            0.372,
+            0.372,
+            0.372
+          ],
+          "active": true
+        },
+        "unit:opp:1": {
+          "pos": [
+            1.8,
+            0.11,
+            2.15
+          ],
+          "euler": [
+            0,
+            270,
+            0
+          ],
+          "scale": [
+            0.372,
+            0.372,
+            0.372
+          ],
+          "active": true
+        },
+        "unit:opp:2": {
+          "pos": [
+            1.8,
+            0.11,
+            -2.15
+          ],
+          "euler": [
+            0,
+            270,
+            0
+          ],
+          "scale": [
+            0.372,
+            0.372,
+            0.372
+          ],
+          "active": true
+        },
+        "camera:battle": {
+          "pos": [
+            7.924,
+            6.188,
+            -15.995
+          ],
+          "euler": [
+            18,
+            335,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "fov": 36
+        }
+      }
+    }
+  ],
+  "events": [
+    {
+      "t": 0,
+      "kind": "clipEnter",
+      "clipKey": "storm_pool_anim",
+      "type": 2
+    },
+    {
+      "t": 0.219,
+      "kind": "clipEnter",
+      "clipKey": "storm_pool_bullet",
+      "type": 7
+    },
+    {
+      "t": 0.425,
+      "kind": "clipEnter",
+      "clipKey": "storm_pool_cast_fx",
+      "type": 8
+    },
+    {
+      "t": 0.425,
+      "kind": "clipEnter",
+      "clipKey": "storm_pool_hit",
+      "type": 10
+    },
+    {
+      "t": 0.425,
+      "kind": "clipEnter",
+      "clipKey": "storm_pool_shake",
+      "type": 15
+    },
+    {
+      "t": 0.425,
+      "kind": "clipExit",
+      "clipKey": "storm_pool_anim",
+      "type": 2
+    },
+    {
+      "t": 0.425,
+      "kind": "clipExit",
+      "clipKey": "storm_pool_bullet",
+      "type": 7
+    },
+    {
+      "t": 0.529,
+      "kind": "clipExit",
+      "clipKey": "storm_pool_shake",
+      "type": 15
+    },
+    {
+      "t": 0.947,
+      "kind": "clipExit",
+      "clipKey": "storm_pool_cast_fx",
+      "type": 8
+    },
+    {
+      "t": 1.049,
+      "kind": "clipExit",
+      "clipKey": "storm_pool_hit",
+      "type": 10
+    }
+  ]
+}

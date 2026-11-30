@@ -227,12 +227,23 @@ public class EditorTimeLine : SimpleTimeArea
         window.minSize = new Vector3(400f, 200f);
         window.EnsureTimelineControl();
         window.Show();
+        window.ApplyGameViewLayout();
         window.RefreshWindowTitle();
         TimelinePortraitPreviewWindow.Open();
     }
 
+    private void ApplyGameViewLayout()
+    {
+        if (!this || !IsPreviewSceneActive()) return;
+        TimelineGameViewLayout.Enter();
+        var camera = TimelinePortraitPreview.Camera();
+        if (camera) TimelinePortraitPreview.ApplyCamera(
+            BattleCameraMonoBinder.EnsureBound(EditorTimelineUtil.FindBattleCameraGameObject()), timelineControl);
+    }
+
     private void OnEnable()
     {
+        EditorApplication.delayCall += ApplyGameViewLayout;
         AssemblyReloadEvents.beforeAssemblyReload += PrepareForAssemblyReload;
         if (HasReloadState())
         {
@@ -279,6 +290,7 @@ public class EditorTimeLine : SimpleTimeArea
 
     private void OnDisable()
     {
+        EditorApplication.delayCall -= ApplyGameViewLayout;
         AssemblyReloadEvents.beforeAssemblyReload -= PrepareForAssemblyReload;
         EditorApplication.delayCall -= EnsureTimelineControl;
         EditorApplication.update = (EditorApplication.CallbackFunction)System.Delegate.Remove(EditorApplication.update, new EditorApplication.CallbackFunction(OnEditorUpdate));
@@ -306,8 +318,24 @@ public class EditorTimeLine : SimpleTimeArea
         ReleaseTimelineControl();
         if (!reloadingAssembly)
         {
+            TimelineGameViewLayout.Restore();
             RestorePreviousSceneIfNeeded();
         }
+    }
+
+    internal void CloseForMcp(bool keepDraft)
+    {
+        if (hasUnsavedChanges && !keepDraft)
+            throw new InvalidOperationException("技能有未保存修改，可先保存或使用 keepDraft=true 保留当前会话草稿。");
+        if (keepDraft)
+        {
+            // 沿用脚本重载的完整草稿、选择和 Undo 历史恢复通道。
+            PrepareForAssemblyReload();
+            if (!HasReloadState()) throw new InvalidOperationException("草稿暂存失败，窗口保持打开。");
+            reloadingAssembly = false;
+            hasUnsavedChanges = false;
+        }
+        Close();
     }
 
     private void PrepareForAssemblyReload()

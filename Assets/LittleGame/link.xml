@@ -2,6 +2,8 @@
   <!-- 本地存档、MCP和开发包观测通过Newtonsoft读取状态及匿名快照。 -->
   <assembly fullname="LittleGame.Domain" preserve="all" />
   <assembly fullname="LittleGame.Client" preserve="all" />
+  <!-- 导航由热更程序集调用，主包必须保留 AI 类型及原生入口。 -->
+  <assembly fullname="UnityEngine.AIModule" preserve="all" />
   <!-- CreatePrimitive 在运行时生成模型，IL2CPP 必须保留原生组件注册。 -->
   <assembly fullname="UnityEngine.CoreModule">
     <type fullname="UnityEngine.MeshFilter" preserve="all" />

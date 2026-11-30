@@ -1,0 +1,297 @@
+--------- beginning of system
+11-30 17:41:36.268 27407 27407 I AndroidRuntime: RuntimeInit: Starting application from zygote
+11-30 17:41:36.268 27407 27407 D AndroidRuntime: Entered RuntimeInit!
+11-30 17:41:36.272 27407 27407 I AndroidRuntime: MethodAndArgsCaller run()
+11-30 17:41:36.277 27407 27407 D ActivityThread: Attach thread to application
+11-30 17:41:36.296 27407 24643 I LoadedApk: createSharedLibrariesLoaders::sharedLibraries is null
+11-30 17:41:36.335 27407 24643 I ActivityThread: Init compatible state: true
+11-30 17:41:36.346 27407 27407 I ActivityThread: finishPreloaded preloadStatus 0
+11-30 17:41:36.347 27407 27407 I LaunchActivityItem: execute start, token = android.os.BinderProxy@df3688d
+11-30 17:41:36.371 27407 27407 V ActivityThread: callActivityOnCreate
+11-30 17:41:36.552 27407 27407 I ActivityThread: add activity client record, r= ActivityRecord{a1c0ea7 token=android.os.BinderProxy@df3688d {com.littlegame.teardown.dev/com.unity3d.player.UnityPlayerActivity}} token= android.os.BinderProxy@df3688d
+11-30 17:41:36.588 27407 27407 I TopResumedActivityChangeItem: execute start, ActivityClientRecord = ActivityRecord{a1c0ea7 token=android.os.BinderProxy@df3688d {com.littlegame.teardown.dev/com.unity3d.player.UnityPlayerActivity}}
+--------- beginning of main
+11-30 17:41:39.516 27407 24708 I Unity   : [ResourceMgr] CdnBase = http://127.0.0.1:8087
+11-30 17:41:39.516 27407 24708 I Unity   : ResourceMgr:ApplyLaunchCdn()
+11-30 17:41:39.516 27407 24708 I Unity   : MyApplication:Start()
+11-30 17:41:39.516 27407 24708 I Unity   : 
+11-30 17:41:39.516 27407 24708 I Unity   : [ResourceMgr] CDN 使用 default http://127.0.0.1:8087
+11-30 17:41:39.516 27407 24708 I Unity   : ResourceMgr:ApplyLaunchCdn()
+11-30 17:41:39.516 27407 24708 I Unity   : MyApplication:Start()
+11-30 17:41:39.516 27407 24708 I Unity   : 
+11-30 17:41:39.518 27407 24708 I Unity   : YooAssets initialize !
+11-30 17:41:39.518 27407 24708 I Unity   : YooAsset.YooAssets:Initialize(ILogger)
+11-30 17:41:39.518 27407 24708 I Unity   : ResourceMgr:InitBuiltInPackage(ResourcePackageName, Action`1)
+11-30 17:41:39.518 27407 24708 I Unity   : 
+11-30 17:41:39.523 27407 24708 I Unity   : Create resource package : LaunchPackage
+11-30 17:41:39.523 27407 24708 I Unity   : YooAsset.YooAssets:CreatePackage(String)
+11-30 17:41:39.523 27407 24708 I Unity   : ResourceMgr:InitOfflinePackage(String, Action`2)
+11-30 17:41:39.523 27407 24708 I Unity   : ResourceMgr:InitBuiltInPackage(ResourcePackageName, Action`1)
+11-30 17:41:39.523 27407 24708 I Unity   : 
+11-30 17:41:39.529 27407 24708 I IL2CPP  : Locale zh-Hans-CN
+11-30 17:41:39.531 27407 24708 I Unity   : The package LaunchPackage create file system : YooAsset.DefaultBuildinFileSystem
+11-30 17:41:39.531 27407 24708 I Unity   : YooAsset.FileSystemParameters:CreateFileSystem(String)
+11-30 17:41:39.531 27407 24708 I Unity   : YooAsset.InitializationOperation:InternalUpdate()
+11-30 17:41:39.531 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.531 27407 24708 I Unity   : YooAsset.OperationSystem:Update()
+11-30 17:41:39.531 27407 24708 I Unity   : 
+11-30 17:41:39.537 27407 24708 I Unity   : YooAsset use default settings.
+11-30 17:41:39.537 27407 24708 I Unity   : YooAsset.YooAssetSettingsData:LoadSettingData()
+11-30 17:41:39.537 27407 24708 I Unity   : YooAsset.YooAssetSettingsData:get_Setting()
+11-30 17:41:39.537 27407 24708 I Unity   : YooAsset.YooAssetSettingsData:GetYooDefaultBuildinRoot()
+11-30 17:41:39.537 27407 24708 I Unity   : YooAsset.DefaultBuildinFileSystem:OnCreate(String, String)
+11-30 17:41:39.537 27407 24708 I Unity   : YooAsset.FileSystemParameters:CreateFileSystem(String)
+11-30 17:41:39.537 27407 24708 I Unity   : YooAsset.InitializationOperation:InternalUpdate()
+11-30 17:41:39.537 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.537 27407 24708 I Unity   : YooAsset.OperationSystem:Update()
+11-30 17:41:39.537 27407 24708 I Unity   : 
+11-30 17:41:39.552 27407 24708 W Unity   : Delete all manifest files when overwrite install application !
+11-30 17:41:39.552 27407 24708 W Unity   : YooAsset.DCFSInitializeOperation:InternalUpdate()
+11-30 17:41:39.552 27407 24708 W Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.552 27407 24708 W Unity   : YooAsset.DBFSInitializeOperation:InternalUpdate()
+11-30 17:41:39.552 27407 24708 W Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.552 27407 24708 W Unity   : YooAsset.InitializationOperation:InternalUpdate()
+11-30 17:41:39.552 27407 24708 W Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.552 27407 24708 W Unity   : YooAsset.OperationSystem:Update()
+11-30 17:41:39.552 27407 24708 W Unity   : 
+11-30 17:41:39.553 27407 24708 I Unity   : Save application foot print : 9ea46a29dd684903acca6781c88c44e6
+11-30 17:41:39.553 27407 24708 I Unity   : YooAsset.DCFSInitializeOperation:InternalUpdate()
+11-30 17:41:39.553 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.553 27407 24708 I Unity   : YooAsset.DBFSInitializeOperation:InternalUpdate()
+11-30 17:41:39.553 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.553 27407 24708 I Unity   : YooAsset.InitializationOperation:InternalUpdate()
+11-30 17:41:39.553 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.553 27407 24708 I Unity   : YooAsset.OperationSystem:Update()
+11-30 17:41:39.553 27407 24708 I Unity   : 
+11-30 17:41:39.554 27407 24708 I Unity   : Search cache files elapsed time 0.0 seconds
+11-30 17:41:39.554 27407 24708 I Unity   : YooAsset.SearchCacheFilesOperation:InternalUpdate()
+11-30 17:41:39.554 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.554 27407 24708 I Unity   : YooAsset.DCFSInitializeOperation:InternalUpdate()
+11-30 17:41:39.554 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.554 27407 24708 I Unity   : YooAsset.DBFSInitializeOperation:InternalUpdate()
+11-30 17:41:39.554 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.554 27407 24708 I Unity   : YooAsset.InitializationOperation:InternalUpdate()
+11-30 17:41:39.554 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.554 27407 24708 I Unity   : YooAsset.OperationSystem:Update()
+11-30 17:41:39.554 27407 24708 I Unity   : 
+11-30 17:41:39.555 27407 24708 I Unity   : Work threads : 200, IO threads : 200
+11-30 17:41:39.555 27407 24708 I Unity   : YooAsset.VerifyCacheFilesOperation:InternalUpdate()
+11-30 17:41:39.555 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.555 27407 24708 I Unity   : YooAsset.DCFSInitializeOperation:InternalUpdate()
+11-30 17:41:39.555 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.555 27407 24708 I Unity   : YooAsset.DBFSInitializeOperation:InternalUpdate()
+11-30 17:41:39.555 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.555 27407 24708 I Unity   : YooAsset.InitializationOperation:InternalUpdate()
+11-30 17:41:39.555 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.555 27407 24708 I Unity   : YooAsset.OperationSystem:Update()
+11-30 17:41:39.555 27407 24708 I Unity   : 
+11-30 17:41:39.556 27407 24708 I Unity   : Verify max concurrency : 200
+11-30 17:41:39.556 27407 24708 I Unity   : YooAsset.VerifyCacheFilesOperation:InternalUpdate()
+11-30 17:41:39.556 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.556 27407 24708 I Unity   : YooAsset.DCFSInitializeOperation:InternalUpdate()
+11-30 17:41:39.556 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.556 27407 24708 I Unity   : YooAsset.DBFSInitializeOperation:InternalUpdate()
+11-30 17:41:39.556 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.556 27407 24708 I Unity   : YooAsset.InitializationOperation:InternalUpdate()
+11-30 17:41:39.556 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.556 27407 24708 I Unity   : YooAsset.OperationSystem:Update()
+11-30 17:41:39.556 27407 24708 I Unity   : 
+11-30 17:41:39.556 27407 24708 I Unity   : Verify cache files elapsed time 0.0 seconds
+11-30 17:41:39.556 27407 24708 I Unity   : YooAsset.VerifyCacheFilesOperation:InternalUpdate()
+11-30 17:41:39.556 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.556 27407 24708 I Unity   : YooAsset.DCFSInitializeOperation:InternalUpdate()
+11-30 17:41:39.556 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.556 27407 24708 I Unity   : YooAsset.DBFSInitializeOperation:InternalUpdate()
+11-30 17:41:39.556 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.556 27407 24708 I Unity   : YooAsset.InitializationOperation:InternalUpdate()
+11-30 17:41:39.556 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.556 27407 24708 I Unity   : YooAsset.OperationSystem:Update()
+11-30 17:41:39.556 27407 24708 I Unity   : 
+11-30 17:41:39.556 27407 24708 I Unity   : Package 'LaunchPackage' 'DefaultUnpackFileSystem' cached files count : 0
+11-30 17:41:39.556 27407 24708 I Unity   : YooAsset.DCFSInitializeOperation:InternalUpdate()
+11-30 17:41:39.556 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.556 27407 24708 I Unity   : YooAsset.DBFSInitializeOperation:InternalUpdate()
+11-30 17:41:39.556 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.556 27407 24708 I Unity   : YooAsset.InitializationOperation:InternalUpdate()
+11-30 17:41:39.556 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.556 27407 24708 I Unity   : YooAsset.OperationSystem:Update()
+11-30 17:41:39.556 27407 24708 I Unity   : 
+11-30 17:41:39.701 27407 24708 D Unity   : InitializeOrResetSwapChain 1216x2688 hdr=0 samples=4
+11-30 17:41:39.729 27407 24708 V SwappyVk: SwappyVk initialized for VkDevice 0x702c7d0060 using VK_GOOGLE_display_timing on Android
+11-30 17:41:39.729 27407 24708 I SwappyVk: Returning refresh duration of 16666666 nsec (approx 60.000002 Hz)
+11-30 17:41:39.756 27407 24708 I Unity   : Package 'LaunchPackage' buildin catalog files count : 1
+11-30 17:41:39.756 27407 24708 I Unity   : YooAsset.DBFSInitializeOperation:InternalUpdate()
+11-30 17:41:39.756 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.756 27407 24708 I Unity   : YooAsset.InitializationOperation:InternalUpdate()
+11-30 17:41:39.756 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.756 27407 24708 I Unity   : YooAsset.OperationSystem:Update()
+11-30 17:41:39.756 27407 24708 I Unity   : 
+11-30 17:41:39.943 27407 24708 I Unity   : [ResourceMgr] LaunchPackage 初始化成功
+11-30 17:41:39.943 27407 24708 I Unity   : <>c__DisplayClass24_0:<InitOfflinePackage>b__2(AsyncOperationBase)
+11-30 17:41:39.943 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.943 27407 24708 I Unity   : YooAsset.OperationSystem:Update()
+11-30 17:41:39.943 27407 24708 I Unity   : 
+11-30 17:41:39.944 27407 24708 I Unity   : [Launcher] AOT 启动就绪 (LaunchPackage=True, CdnBase=http://127.0.0.1:8087)
+11-30 17:41:39.944 27407 24708 I Unity   : <>c:<Start>b__9_0(Boolean)
+11-30 17:41:39.944 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.944 27407 24708 I Unity   : YooAsset.OperationSystem:Update()
+11-30 17:41:39.944 27407 24708 I Unity   : 
+11-30 17:41:39.945 27407 24708 I Unity   : Create resource package : CodePackage
+11-30 17:41:39.945 27407 24708 I Unity   : YooAsset.YooAssets:CreatePackage(String)
+11-30 17:41:39.945 27407 24708 I Unity   : ResourceMgr:InitOfflinePackage(String, Action`2)
+11-30 17:41:39.945 27407 24708 I Unity   : ResourceMgr:InitBuiltInPackage(ResourcePackageName, Action`1)
+11-30 17:41:39.945 27407 24708 I Unity   : <>c:<Start>b__9_0(Boolean)
+11-30 17:41:39.945 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.945 27407 24708 I Unity   : YooAsset.OperationSystem:Update()
+11-30 17:41:39.945 27407 24708 I Unity   : 
+11-30 17:41:39.971 27407 24708 I Unity   : The package CodePackage create file system : YooAsset.DefaultBuildinFileSystem
+11-30 17:41:39.971 27407 24708 I Unity   : YooAsset.FileSystemParameters:CreateFileSystem(String)
+11-30 17:41:39.971 27407 24708 I Unity   : YooAsset.InitializationOperation:InternalUpdate()
+11-30 17:41:39.971 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.971 27407 24708 I Unity   : YooAsset.OperationSystem:Update()
+11-30 17:41:39.971 27407 24708 I Unity   : 
+11-30 17:41:39.985 27407 24708 W Unity   : Delete all manifest files when overwrite install application !
+11-30 17:41:39.985 27407 24708 W Unity   : YooAsset.DCFSInitializeOperation:InternalUpdate()
+11-30 17:41:39.985 27407 24708 W Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.985 27407 24708 W Unity   : YooAsset.DBFSInitializeOperation:InternalUpdate()
+11-30 17:41:39.985 27407 24708 W Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.985 27407 24708 W Unity   : YooAsset.InitializationOperation:InternalUpdate()
+11-30 17:41:39.985 27407 24708 W Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.985 27407 24708 W Unity   : YooAsset.OperationSystem:Update()
+11-30 17:41:39.985 27407 24708 W Unity   : 
+11-30 17:41:39.987 27407 24708 I Unity   : Save application foot print : 9ea46a29dd684903acca6781c88c44e6
+11-30 17:41:39.987 27407 24708 I Unity   : YooAsset.DCFSInitializeOperation:InternalUpdate()
+11-30 17:41:39.987 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.987 27407 24708 I Unity   : YooAsset.DBFSInitializeOperation:InternalUpdate()
+11-30 17:41:39.987 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.987 27407 24708 I Unity   : YooAsset.InitializationOperation:InternalUpdate()
+11-30 17:41:39.987 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.987 27407 24708 I Unity   : YooAsset.OperationSystem:Update()
+11-30 17:41:39.987 27407 24708 I Unity   : 
+11-30 17:41:39.988 27407 24708 I Unity   : Search cache files elapsed time 0.0 seconds
+11-30 17:41:39.988 27407 24708 I Unity   : YooAsset.SearchCacheFilesOperation:InternalUpdate()
+11-30 17:41:39.988 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.988 27407 24708 I Unity   : YooAsset.DCFSInitializeOperation:InternalUpdate()
+11-30 17:41:39.988 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.988 27407 24708 I Unity   : YooAsset.DBFSInitializeOperation:InternalUpdate()
+11-30 17:41:39.988 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.988 27407 24708 I Unity   : YooAsset.InitializationOperation:InternalUpdate()
+11-30 17:41:39.988 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.988 27407 24708 I Unity   : YooAsset.OperationSystem:Update()
+11-30 17:41:39.988 27407 24708 I Unity   : 
+11-30 17:41:39.988 27407 24708 I Unity   : Work threads : 200, IO threads : 200
+11-30 17:41:39.988 27407 24708 I Unity   : YooAsset.VerifyCacheFilesOperation:InternalUpdate()
+11-30 17:41:39.988 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.988 27407 24708 I Unity   : YooAsset.DCFSInitializeOperation:InternalUpdate()
+11-30 17:41:39.988 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.988 27407 24708 I Unity   : YooAsset.DBFSInitializeOperation:InternalUpdate()
+11-30 17:41:39.988 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.988 27407 24708 I Unity   : YooAsset.InitializationOperation:InternalUpdate()
+11-30 17:41:39.988 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.988 27407 24708 I Unity   : YooAsset.OperationSystem:Update()
+11-30 17:41:39.988 27407 24708 I Unity   : 
+11-30 17:41:39.989 27407 24708 I Unity   : Verify max concurrency : 200
+11-30 17:41:39.989 27407 24708 I Unity   : YooAsset.VerifyCacheFilesOperation:InternalUpdate()
+11-30 17:41:39.989 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.989 27407 24708 I Unity   : YooAsset.DCFSInitializeOperation:InternalUpdate()
+11-30 17:41:39.989 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.989 27407 24708 I Unity   : YooAsset.DBFSInitializeOperation:InternalUpdate()
+11-30 17:41:39.989 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.989 27407 24708 I Unity   : YooAsset.InitializationOperation:InternalUpdate()
+11-30 17:41:39.989 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.989 27407 24708 I Unity   : YooAsset.OperationSystem:Update()
+11-30 17:41:39.989 27407 24708 I Unity   : 
+11-30 17:41:39.989 27407 24708 I Unity   : Verify cache files elapsed time 0.0 seconds
+11-30 17:41:39.989 27407 24708 I Unity   : YooAsset.VerifyCacheFilesOperation:InternalUpdate()
+11-30 17:41:39.989 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.989 27407 24708 I Unity   : YooAsset.DCFSInitializeOperation:InternalUpdate()
+11-30 17:41:39.989 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.989 27407 24708 I Unity   : YooAsset.DBFSInitializeOperation:InternalUpdate()
+11-30 17:41:39.989 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.989 27407 24708 I Unity   : YooAsset.InitializationOperation:InternalUpdate()
+11-30 17:41:39.989 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.989 27407 24708 I Unity   : YooAsset.OperationSystem:Update()
+11-30 17:41:39.989 27407 24708 I Unity   : 
+11-30 17:41:39.990 27407 24708 I Unity   : Package 'CodePackage' 'DefaultUnpackFileSystem' cached files count : 0
+11-30 17:41:39.990 27407 24708 I Unity   : YooAsset.DCFSInitializeOperation:InternalUpdate()
+11-30 17:41:39.990 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.990 27407 24708 I Unity   : YooAsset.DBFSInitializeOperation:InternalUpdate()
+11-30 17:41:39.990 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.990 27407 24708 I Unity   : YooAsset.InitializationOperation:InternalUpdate()
+11-30 17:41:39.990 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:39.990 27407 24708 I Unity   : YooAsset.OperationSystem:Update()
+11-30 17:41:39.990 27407 24708 I Unity   : 
+11-30 17:41:40.002 27407 24708 I Unity   : Package 'CodePackage' buildin catalog files count : 13
+11-30 17:41:40.002 27407 24708 I Unity   : YooAsset.DBFSInitializeOperation:InternalUpdate()
+11-30 17:41:40.002 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:40.002 27407 24708 I Unity   : YooAsset.InitializationOperation:InternalUpdate()
+11-30 17:41:40.002 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:40.002 27407 24708 I Unity   : YooAsset.OperationSystem:Update()
+11-30 17:41:40.002 27407 24708 I Unity   : 
+11-30 17:41:40.202 27407 24708 I Unity   : [ResourceMgr] CodePackage 初始化成功
+11-30 17:41:40.202 27407 24708 I Unity   : <>c__DisplayClass24_0:<InitOfflinePackage>b__2(AsyncOperationBase)
+11-30 17:41:40.202 27407 24708 I Unity   : YooAsset.AsyncOperationBase:UpdateOperation()
+11-30 17:41:40.202 27407 24708 I Unity   : YooAsset.OperationSystem:Update()
+11-30 17:41:40.202 27407 24708 I Unity   : 
+11-30 17:41:40.413 27407 24708 I Unity   : [HotUpdate] AOT元数据已注入: HotUpdate_Main/AOTMetadata/Newtonsoft.Json.dll
+11-30 17:41:40.413 27407 24708 I Unity   : <LoadAssemblies>d__16:MoveNext()
+11-30 17:41:40.413 27407 24708 I Unity   : UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+11-30 17:41:40.413 27407 24708 I Unity   : 
+11-30 17:41:40.514 27407 24708 I Unity   : [HotUpdate] AOT元数据已注入: HotUpdate_Main/AOTMetadata/System.Core.dll
+11-30 17:41:40.514 27407 24708 I Unity   : <LoadAssemblies>d__16:MoveNext()
+11-30 17:41:40.514 27407 24708 I Unity   : UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+11-30 17:41:40.514 27407 24708 I Unity   : 
+11-30 17:41:40.609 27407 24708 I Unity   : [HotUpdate] AOT元数据已注入: HotUpdate_Main/AOTMetadata/Unity.RenderPipelines.Core.Runtime.dll
+11-30 17:41:40.609 27407 24708 I Unity   : <LoadAssemblies>d__16:MoveNext()
+11-30 17:41:40.609 27407 24708 I Unity   : UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+11-30 17:41:40.609 27407 24708 I Unity   : 
+11-30 17:41:40.714 27407 24708 I Unity   : [HotUpdate] AOT元数据已注入: HotUpdate_Main/AOTMetadata/UnityEngine.CoreModule.dll
+11-30 17:41:40.714 27407 24708 I Unity   : <LoadAssemblies>d__16:MoveNext()
+11-30 17:41:40.714 27407 24708 I Unity   : UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+11-30 17:41:40.714 27407 24708 I Unity   : 
+11-30 17:41:40.801 27407 24708 I Unity   : [HotUpdate] AOT元数据已注入: HotUpdate_Main/AOTMetadata/UnityEngine.JSONSerializeModule.dll
+11-30 17:41:40.801 27407 24708 I Unity   : <LoadAssemblies>d__16:MoveNext()
+11-30 17:41:40.801 27407 24708 I Unity   : UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+11-30 17:41:40.801 27407 24708 I Unity   : 
+11-30 17:41:40.904 27407 24708 I Unity   : [HotUpdate] AOT元数据已注入: HotUpdate_Main/AOTMetadata/YooAsset.dll
+11-30 17:41:40.904 27407 24708 I Unity   : <LoadAssemblies>d__16:MoveNext()
+11-30 17:41:40.904 27407 24708 I Unity   : UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+11-30 17:41:40.904 27407 24708 I Unity   : 
+11-30 17:41:41.032 27407 24708 I Unity   : [HotUpdate] AOT元数据已注入: HotUpdate_Main/AOTMetadata/mscorlib.dll
+11-30 17:41:41.032 27407 24708 I Unity   : <LoadAssemblies>d__16:MoveNext()
+11-30 17:41:41.032 27407 24708 I Unity   : UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+11-30 17:41:41.032 27407 24708 I Unity   : 
+11-30 17:41:41.101 27407 24708 I Unity   : [HotUpdate] DLL 字节长度: 150528, 头部: 0x4D5A
+11-30 17:41:41.101 27407 24708 I Unity   : <LoadAssemblies>d__16:MoveNext()
+11-30 17:41:41.101 27407 24708 I Unity   : UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+11-30 17:41:41.101 27407 24708 I Unity   : 
+11-30 17:41:41.104 27407 24708 I Unity   : [HotUpdate] 程序集已加载: LittleGame.Domain, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+11-30 17:41:41.104 27407 24708 I Unity   : <LoadAssemblies>d__16:MoveNext()
+11-30 17:41:41.104 27407 24708 I Unity   : UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+11-30 17:41:41.104 27407 24708 I Unity   : 
+11-30 17:41:41.201 27407 24708 I Unity   : [HotUpdate] DLL 字节长度: 141312, 头部: 0x4D5A
+11-30 17:41:41.201 27407 24708 I Unity   : <LoadAssemblies>d__16:MoveNext()
+11-30 17:41:41.201 27407 24708 I Unity   : UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+11-30 17:41:41.201 27407 24708 I Unity   : 
+11-30 17:41:41.204 27407 24708 I Unity   : [HotUpdate] 程序集已加载: HotUpdate_UnitCore, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+11-30 17:41:41.204 27407 24708 I Unity   : <LoadAssemblies>d__16:MoveNext()
+11-30 17:41:41.204 27407 24708 I Unity   : UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+11-30 17:41:41.204 27407 24708 I Unity   : 
+11-30 17:41:41.301 27407 24708 I Unity   : [HotUpdate] DLL 字节长度: 73216, 头部: 0x4D5A
+11-30 17:41:41.301 27407 24708 I Unity   : <LoadAssemblies>d__16:MoveNext()
+11-30 17:41:41.301 27407 24708 I Unity   : UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+11-30 17:41:41.301 27407 24708 I Unity   : 
+11-30 17:41:41.305 27407 24708 I Unity   : [HotUpdate] 程序集已加载: HotUpdate_Main, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+11-30 17:41:41.305 27407 24708 I Unity   : <LoadAssemblies>d__16:MoveNext()
+11-30 17:41:41.305 27407 24708 I Unity   : UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+11-30 17:41:41.305 27407 24708 I Unity   : 
+11-30 17:41:41.350 27407 27407 I AwareBitmapCacher: init lrucache size: 4194304 pid=27407
+11-30 17:41:41.400 27407 24708 I Unity   : [HotUpdate] DLL 字节长度: 250880, 头部: 0x4D5A
+11-30 17:41:41.400 27407 24708 I Unity   : <LoadAssemblies>d__16:MoveNext()
+11-30 17:41:41.400 27407 24708 I Unity   : UnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)
+11-30 17:41:41.400 27407 24708 I Unity   : 
+11-30 17:41:41.403 27407 24708 E Unity   : TypeLoadException: Could not load type 'UnityEngine.AI.NavMeshData' from assembly 'UnityEngine.AIModule'.
+11-30 17:41:41.403 27407 24708 E Unity   :   at System.AppDomain.Load (System.Byte[] rawAssembly, System.Byte[] rawSymbolStore, System.Security.Policy.Evidence securityEvidence, System.Boolean refonly) [0x00000] in <00000000000000000000000000000000>:0 
+11-30 17:41:41.403 27407 24708 E Unity   :   at HotUpdateMgr+<LoadAssemblies>d__16.MoveNext () [0x00000] in <00000000000000000000000000000000>:0 
+11-30 17:41:41.403 27407 24708 E Unity   :   at UnityEngine.SetupCoroutine.InvokeMoveNext (System.Collections.IEnumerator enumerator, System.IntPtr returnValueAddress) [0x00000] in <00000000000000000000000000000000>:0 
+11-30 17:41:41.403 27407 24708 E Unity   : 

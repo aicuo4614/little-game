@@ -34,6 +34,11 @@ public sealed class TimelinePlayback
     private readonly Quaternion cameraRotation;
 
     public TimelinePlayer Player { get; }
+    /// <summary>仅在诊断请求时枚举，不在逐帧热路径分配报告。</summary>
+    public IEnumerable<TimelineBulletPlayback> ActiveBullets
+    {
+        get { foreach (var group in bullets.Values) foreach (var bullet in group) yield return bullet; }
+    }
     public float? FirstImpactTime
     {
         get
@@ -133,7 +138,8 @@ public sealed class TimelinePlayback
 
                 if (targets.Count > 0)
                 {
-                    bullet.Duration = duration;
+                    bullet.Duration = Mathf.Max(TimelineClipPlayBulletUtil.MinFlyDuration,
+                        context.ProjectileDuration?.Invoke(bullet) ?? duration);
                 }
             }
         }

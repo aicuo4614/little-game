@@ -103,7 +103,11 @@ namespace LittleGame.Client.Battle
         {
             // 窄屏也保留 9:16 基础机位的横向可见宽度。
             float baseSize = PortraitBattleCameraSettings.OrthographicSize;
-            Camera.orthographicSize = baseSize * Mathf.Max(1f, PortraitBattleCameraSettings.Aspect / Camera.aspect);
+            // 拉近普通交锋；只有实际横扫预警时临时保留整条危险带的安全视野。
+            bool warningActive = session.Phase == RunPhase.Fighting && session.SlamLane >= 0;
+            float desiredSize = (warningActive ? Mathf.Max(baseSize, 11.25f) : baseSize)
+                * Mathf.Max(1f, PortraitBattleCameraSettings.Aspect / Camera.aspect);
+            if (!paused) Camera.orthographicSize = Mathf.MoveTowards(Camera.orthographicSize, desiredSize, dt * 8f);
             float prevCamX = camCurrentX;
             if (!paused)
             {
@@ -139,7 +143,7 @@ namespace LittleGame.Client.Battle
                         // 右移时给落在后方的友军留出轮廓与血条空间。
                         float halfWidth = Camera.orthographicSize * Camera.aspect;
                         float visibleMaxX = leftmostX + halfWidth - LeftTroopMargin;
-                        if (bossAlive)
+                        if (bossAlive && warningActive)
                         {
                             float warningLeft = BattleFieldOverlayView.BossTelegraphCenterX - BattleFieldOverlayView.BossTelegraphLength * .5f;
                             visibleMaxX = Mathf.Min(visibleMaxX, warningLeft + halfWidth - .1f);

@@ -1,7 +1,7 @@
 {
   "TimelineId": "frost_basic",
   "Description": "冰法师普攻",
-  "PreviewCasterAddress": "Frost/Frost",
+  "PreviewCasterAddress": "Skeleton_Mage/Skeleton_Mage",
   "DurationBindClipKey": "frost_basic_hit",
   "Clips": [
     {
@@ -30,7 +30,7 @@
       "EventConfigs": []
     },
     {
-      "PrefabPath": "Frost/Frost",
+      "PrefabPath": "Skeleton_Mage/Skeleton_Mage",
       "ParamName": "Attack",
       "AffectedByHitStop": true,
       "AnimatorStateSpeed": 1.5,
@@ -39,13 +39,13 @@
       "Type": 2,
       "StartTime": 0.0,
       "DelayTime": 0.0,
-      "Duration": 0.355555564,
+      "Duration": 0.622222245,
       "EventConfigs": [
         {
           "EventKey": "frost_basic_evt_launch",
           "TimelineEventType": 0,
           "ValueType": 0,
-          "Time": 0.16,
+          "Time": 0.18,
           "EventName": "launch"
         }
       ]
@@ -80,7 +80,7 @@
       "ClipKey": "frost_basic_cast_fx",
       "PreKey": "frost_basic_evt_launch",
       "Type": 8,
-      "StartTime": 0.16,
+      "StartTime": 0.18,
       "DelayTime": 0.0,
       "Duration": 0.16,
       "EventConfigs": []
@@ -107,15 +107,15 @@
           "z": 0.0
         },
         "OffsetScale": {
-          "x": 0.7,
-          "y": 0.7,
-          "z": 0.7
+          "x": 1.8,
+          "y": 1.8,
+          "z": 1.8
         },
         "NeedSetParent": false,
         "DontFollow": false,
         "UseOriginalRotation": false,
         "OverlayCharacterFacing": true,
-        "UseOriginalScale": false
+        "UseOriginalScale": true
       },
       "EndData": {
         "OffsetNodeType": 43,
@@ -144,9 +144,9 @@
       "PreKey": "frost_basic_evt_launch",
       "TargetBindingKey": "frost_basic_hit_targets",
       "Type": 7,
-      "StartTime": 0.16,
+      "StartTime": 0.18,
       "DelayTime": 0.0,
-      "Duration": 0.1886437,
+      "Duration": 0.220401868,
       "EventConfigs": []
     },
     {
@@ -182,9 +182,9 @@
       "PreKey": "frost_basic_bullet",
       "TargetBindingKey": "frost_basic_hit_targets",
       "Type": 10,
-      "StartTime": 0.3486437,
+      "StartTime": 0.4004019,
       "DelayTime": 0.0,
-      "Duration": 0.4666667,
+      "Duration": 0.6666667,
       "EventConfigs": []
     },
     {
@@ -204,7 +204,7 @@
       "ClipKey": "frost_basic_shake",
       "PreKey": "frost_basic_bullet",
       "Type": 15,
-      "StartTime": 0.3486437,
+      "StartTime": 0.4004019,
       "DelayTime": 0.0,
       "Duration": 0.12,
       "EventConfigs": []

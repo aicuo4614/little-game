@@ -1,0 +1,234 @@
+{
+  "imagePath": "E:\\Project\\little-game\\Reports\\Art\\CharacterBindings\\20261130\\All-Giant-idle.png",
+  "width": 720,
+  "height": 900,
+  "clip": "Giant_Idle",
+  "time": 0.0,
+  "yaw": 0.0,
+  "nodes": [
+    {
+      "nodeType": "Root",
+      "node": {
+        "path": "Node_Root",
+        "parentPath": "",
+        "parentPosition": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localPosition": [
+          0.0,
+          0.02,
+          0.0
+        ],
+        "localEuler": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.02,
+          0.0
+        ]
+      },
+      "pixel": [
+        359.999969,
+        608.1877
+      ],
+      "visible": true
+    },
+    {
+      "nodeType": "BodyCenter",
+      "node": {
+        "path": "Body/Spine01/Spine02/Node_BodyCenter",
+        "parentPath": "Body/Spine01/Spine02",
+        "parentPosition": [
+          3.804605E-16,
+          1.39000559,
+          0.110441566
+        ],
+        "localPosition": [
+          0.08863181,
+          -0.0713007,
+          -3.530035E-16
+        ],
+        "localEuler": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          4.30066338E-18,
+          1.3,
+          0.180000022
+        ]
+      },
+      "pixel": [
+        359.999969,
+        433.826874
+      ],
+      "visible": true
+    },
+    {
+      "nodeType": "Spine",
+      "node": {
+        "path": "Body/Spine01/Node_Spine",
+        "parentPath": "Body/Spine01",
+        "parentPosition": [
+          1.87702316E-16,
+          0.9948938,
+          0.0795768648
+        ],
+        "localPosition": [
+          -0.0465597,
+          -0.0168483015,
+          -2.06825342E-16
+        ],
+        "localEuler": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          4.30065E-18,
+          1.04,
+          0.100000024
+        ]
+      },
+      "pixel": [
+        359.999969,
+        468.643768
+      ],
+      "visible": true
+    },
+    {
+      "nodeType": "Head",
+      "node": {
+        "path": "Body/Spine01/Spine02/Spine03/Head/Node_Head",
+        "parentPath": "Body/Spine01/Spine02/Spine03/Head",
+        "parentPosition": [
+          7.017259E-16,
+          1.66606188,
+          0.331787616
+        ],
+        "localPosition": [
+          -0.100826755,
+          -0.204965353,
+          8.62224748E-16
+        ],
+        "localEuler": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          4.300187E-18,
+          1.76000023,
+          0.540000141
+        ]
+      },
+      "pixel": [
+        359.999969,
+        375.246033
+      ],
+      "visible": true
+    },
+    {
+      "nodeType": "LeftHand",
+      "node": {
+        "path": "Body/Spine01/Spine02/ArmJoint_L/UpperArm_L/LowerArm_L/Hand_L/Node_LeftHand",
+        "parentPath": "Body/Spine01/Spine02/ArmJoint_L/UpperArm_L/LowerArm_L/Hand_L",
+        "parentPosition": [
+          -1.21060824,
+          0.7341578,
+          0.4900682
+        ],
+        "localPosition": [
+          -0.162698358,
+          0.156435356,
+          0.107252434
+        ],
+        "localEuler": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          -1.23,
+          0.5999999,
+          0.700000167
+        ]
+      },
+      "pixel": [
+        530.787231,
+        537.7249
+      ],
+      "visible": true
+    },
+    {
+      "nodeType": "RightHand",
+      "node": {
+        "path": "Body/Spine01/Spine02/ArmJoint_R/UpperArm_R/LowerArm_R/Hand_R/Node_RightHand",
+        "parentPath": "Body/Spine01/Spine02/ArmJoint_R/UpperArm_R/LowerArm_R/Hand_R",
+        "parentPosition": [
+          1.21060658,
+          0.7341583,
+          0.490066648
+        ],
+        "localPosition": [
+          -0.165462717,
+          0.154456675,
+          -0.10588567
+        ],
+        "localEuler": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          1.23,
+          0.6000001,
+          0.7
+        ]
+      },
+      "pixel": [
+        189.212723,
+        537.7249
+      ],
+      "visible": true
+    },
+    {
+      "nodeType": "Custom1",
+      "node": {
+        "path": "Body/Spine01/Spine02/ArmJoint_R/UpperArm_R/LowerArm_R/Hand_R/Node_CastPoint",
+        "parentPath": "Body/Spine01/Spine02/ArmJoint_R/UpperArm_R/LowerArm_R/Hand_R",
+        "parentPosition": [
+          1.21060658,
+          0.7341583,
+          0.490066648
+        ],
+        "localPosition": [
+          -0.304716527,
+          0.2518948,
+          -0.209877059
+        ],
+        "localEuler": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          1.26000023,
+          0.5199996,
+          0.88
+        ]
+      },
+      "pixel": [
+        185.04715,
+        551.2649
+      ],
+      "visible": true
+    }
+  ]
+}

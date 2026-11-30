@@ -147,7 +147,7 @@ namespace LittleGame.Client
             footer = Panel(root, "Footer", new Rect(0, 0, 1, .325f), Color.white);
             CombatUiSkin.Decorate(footer, "Panel", Color.white, true, 3);
 
-            reserveDropZone = Panel(root, "ReserveDropZone", new Rect(.495f, .105f, .485f, .212f), new Color(0.28f, 0.85f, 0.65f, 0f));
+            reserveDropZone = Panel(root, "ReserveDropZone", new Rect(.025f, .205f, .95f, .09f), new Color(0.28f, 0.85f, 0.65f, 0f));
             reserveDropBg = reserveDropZone.GetComponent<Image>();
 
             statusPanel = new StatusPanel(this);
@@ -229,59 +229,12 @@ namespace LittleGame.Client
             view?.SetSelectedUnit(Selected, s.Phase == RunPhase.Preparation);
 
             statusPanel.Tick(s);
+            TickRecruitmentPresentation(s);
 
-            // O(1) 读取最新 spin 序号，彻底消灭每帧拷贝 600 条事件
-            long spinSeq = s.LastSpinSequence;
-            if (spinSeq != lastObservedSpinSeq)
-            {
-                bool wasInit = lastObservedSpinSeq < 0;
-                long prevSeq = Math.Max(0, lastObservedSpinSeq);
-                lastObservedSpinSeq = spinSeq;
-
-                if (!wasInit && spinSeq > 0)
-                {
-                    // 先把上一次尚未播完的飞行单位立刻揭晓，避免连续快点招募吞掉图标
-                    ClearRecruitFlyAnims(revealAll: true);
-
-                    pendingRevealIds.Clear();
-                    pendingMergedHostIds.Clear();
-
-                    // 找出本次 spin 新进入候补的单位 ID，先加入 hiddenReserveIds 等飞行落地后再显现
-                    foreach (var t in s.Troops)
-                    {
-                        if (!t.Deployed && !knownReserveIds.Contains(t.Id))
-                        {
-                            pendingRevealIds.Add(t.Id);
-                            hiddenReserveIds.Add(t.Id);
-                        }
-                    }
-
-                    // 找出本次 spin 触发的自动合成宿主（若有新兵直接合成到了场上/候补宿主，飞行目标指向宿主）
-                    foreach (var ev in s.EventsAfter(prevSeq))
-                    {
-                        if (ev.Type == "merged" && ev.Sequence <= spinSeq && ev.Source > 0)
-                            pendingMergedHostIds.Add(ev.Source);
-                    }
-
-                    reelSpinTimer = 0.50f;
-                    reelWinFlashTimer = 0f;
-                    reelWinRowMid = s.LastWinRowMid;
-                    reelWinColMid = s.LastWinColMid;
-                    lastWonKind = s.Reels[4];
-                    pendingFlyCount = (reelWinRowMid ? 1 : 0) + (reelWinColMid ? 1 : 0);
-                }
-                SyncKnownReserveIds(s);
-            }
-            else if (reelSpinTimer <= 0f && reelWinFlashTimer <= 0f && recruitFlyAnims.Count == 0)
-            {
-                // 无动画进行时清理无效隐藏 ID 并同步已知候补集合
-                if (hiddenReserveIds.Count > 0) hiddenReserveIds.Clear();
-                SyncKnownReserveIds(s);
-            }
-
+            SyncKnownReserveIds(s);
             actionsPanel.Tick(s);
 
-            UpdateSlotReelAnimation(s);
+
             UpdateRecruitFlyAnims(Time.unscaledDeltaTime);
             UpdateToastTip();
         }
@@ -324,11 +277,14 @@ namespace LittleGame.Client
         {
             if (command.Kind == CommandKind.NewRun)
             {
+                recruitmentWave = -1; recruitmentVisibility = 0; recruitmentOpen = false;
                 ClearRecruitFlyAnims(revealAll: true);
                 lastObservedSpinSeq = 0;
                 knownReserveIds.Clear();
             }
+            bool firstRecruit = command.Kind == CommandKind.BuyRecruit && app.Session.Troops.Count == 0;
             var result = app.Submit(command);
+            if (result.Accepted && firstRecruit) SetRecruitmentOpen(false);
             confirmStart = confirmRestart = confirmRecycle = false;
             var sel = app.Session.Troops.FirstOrDefault(t => t.Id == Selected);
             if (sel == null || !sel.Deployed) Selected = 0;
@@ -337,7 +293,7 @@ namespace LittleGame.Client
             {
                 ShowTip(result.Reason, isError: true);
             }
-            else if (command.Kind == CommandKind.Spin || command.Kind == CommandKind.Merge || command.Kind == CommandKind.ChooseReward || command.Kind == CommandKind.Recall)
+            else if (command.Kind == CommandKind.BuyRecruit || command.Kind == CommandKind.RefreshRecruitment || command.Kind == CommandKind.BuyPopulationExperience || command.Kind == CommandKind.Merge || command.Kind == CommandKind.ChooseReward || command.Kind == CommandKind.Recall)
             {
                 ShowTip(result.Reason, isError: false);
             }
@@ -345,19 +301,20 @@ namespace LittleGame.Client
         }
 
         public void ClearSelection() { Selected = 0; confirmStart = confirmRestart = confirmRecycle = false; Refresh(); }
-        public void CancelUi() { confirmStart = confirmRestart = confirmRecycle = false; Refresh(); }
+        public void CancelUi() { confirmStart = confirmRestart = confirmRecycle = false; SetRecruitmentOpen(false); Refresh(); }
 
         public HudTarget Hit(Vector2 screen)
         {
-            if (BlocksWorld)
+            if (confirmStart || confirmRestart || confirmRecycle)
             {
                 var modal = targets.LastOrDefault(t => (t.Id == "confirm_cancel" || t.Id == "confirm_accept") && RectTransformUtility.RectangleContainsScreenPoint(t.Rect, screen, uiCamera));
                 return modal ?? new HudTarget { Id = "modal_block", Click = () => { } };
             }
+            if (RecruitmentBlocksWorld) return targets.LastOrDefault(t => t.Id.StartsWith("shop_") && RectTransformUtility.RectangleContainsScreenPoint(t.Rect, screen, uiCamera)) ?? new HudTarget { Id = "modal_block", Click = () => { } };
             return targets.LastOrDefault(t => RectTransformUtility.RectangleContainsScreenPoint(t.Rect, screen, uiCamera));
         }
 
-        public bool BlocksWorld => confirmStart || confirmRestart || confirmRecycle;
+        public bool BlocksWorld => confirmStart || confirmRestart || confirmRecycle || RecruitmentBlocksWorld;
 
         public object Snapshot() => new
         {
@@ -366,10 +323,11 @@ namespace LittleGame.Client
             selected = Selected,
             modal = BlocksWorld,
             skin = CombatUiSkin.Snapshot(),
+            recruitment = RecruitmentViewSnapshot(),
             panels = statusPanel.Snapshot(),
             tip = new { text = toastText, isError = toastIsError, active = toastTimer > 0f },
-            reserveDropArea = reserveDropZone != null ? new { x = 0.7375f, y = 0.211f } : null,
-            recruitAnimating = reelSpinTimer > 0f || reelWinFlashTimer > 0f || recruitFlyAnims.Count > 0,
+            reserveDropArea = reserveDropZone != null ? new { x = 0.5f, y = 0.25f } : null,
+            recruitAnimating = app.Session.RecruitBusy,
             buttons = targets.Select(t =>
             {
                 var r = t.ScreenRect;

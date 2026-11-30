@@ -24,12 +24,14 @@ namespace LittleGame.Client.Battle
         private float elapsed;
         private float maxDuration;
         private bool stopped;
+        private int suppressedEnemyHitAnimations;
 
         public int SkillInstanceId => skillInstanceId;
         public string TimelineId => config?.TimelineId ?? string.Empty;
         public bool IsFinished => stopped;
         public object Diagnostics => new { skillInstanceId, timelineId = TimelineId, elapsed,
-            duration = maxDuration, visualImpactAt = playback?.FirstImpactTime, stopped };
+            duration = maxDuration, visualImpactAt = playback?.FirstImpactTime, suppressedEnemyHitAnimations,
+            projectiles = playback?.ActiveBullets.Select(b => b.Diagnostics(view.Camera, 540, 960)).ToArray(), stopped };
 
         public BattleSkillTimeline(
             BattleView view,
@@ -80,6 +82,17 @@ namespace LittleGame.Client.Battle
             var context = new TimelinePlaybackContext
             {
                 IncrementalEffects = true,
+                ProjectileDuration = bullet =>
+                {
+                    // 规则层决定扣血时刻；表现从实际动画挂点出发，在同一时刻到达。
+                    var cast = view.App.Session.SkillInstances.FirstOrDefault(s => s.Id == skillInstanceId);
+                    if (cast == null) return null;
+                    var hit = config.Clips.OfType<TimelineClipPlayHitConfig>().FirstOrDefault(h => h.PreKey == bullet.ClipKey);
+                    if (hit == null) return null;
+                    float start = new TimelineSchedule(config).GetStart(bullet);
+                    return Mathf.Max(TimelineClipPlayBulletUtil.MinFlyDuration,
+                        cast.ImpactAt - cast.StartedAt - start - hit.DelayTime);
+                },
                 Resolve = (clip, subject, bindingKey) =>
                 {
                     return subject switch
@@ -101,7 +114,9 @@ namespace LittleGame.Client.Battle
                 CanPlayHit = (_, actor) =>
                 {
                     var unit = view.UnitsControl.Units.Values.FirstOrDefault(u => u.Transform == actor.Root);
-                    return unit != null && !unit.IsDead && !unit.StateControl.IsInSkill
+                    if (unit != null && unit.IsEnemy) suppressedEnemyHitAnimations++;
+                    // 敌人普通受伤不播放受击动作，避免视觉打断行走/攻击；控制状态仍由规则驱动。
+                    return unit != null && !unit.IsEnemy && !unit.IsDead && !unit.StateControl.IsInSkill
                         && unit.StateControl.CurrentStateType != BattleUnitStateType.Controlled;
                 },
                 SpawnEffect = view.EffectControl.SpawnEffect,

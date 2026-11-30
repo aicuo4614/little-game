@@ -2,6 +2,34 @@
 
 ## 最新已确认方向与规则 2026-11-23
 
+- 2026-11-30 用户要求打包到手机，本轮已通过 `Tools/Mobile/mobile_test.py` 重新构建最新源码/内置包，ADB覆盖安装并启动BRA-AL00，保留应用数据。真机验证1金币空军团自动招募、实际触屏买首名自动上场、开战与第一波自然结束、底栏常驻，启动及战斗日志未检测运行错误；结束重启回到1金币空军团招募页并保持前台。记录见 `Reports/Mobile/20261130-201928`。包含招募UI和路肩地标滚动修复；未做真机十波或性能专项测试。
+
+- 2026-11-30 用户再次明确Play/进游戏应空场空候补、自动弹出招募，起始金币最终更正为1（覆盖此前10及口误2）。默认启动新远征，不自动恢复上次验收/游戏军团；保留显式检查点恢复能力。首组免刷新费，保留1金币骑士可选，购买首名才自动上场。两次真实Play及共用pointer验证见 `Reports/Combat/20261130-startup`，未构建手机。
+
+- 2026-11-30 招募弹窗视觉收尾：外层55%半透明黑遮罩，内部改为不透明深靛色衬底，沿用现有切角素材边框；卡片显示品质色、放大头像、种族/职业与独立价格区，售出和余额不足分别呈现。位置保持上移后的minY0.34，候补与整块底栏常驻不遮挡。Unity共用触屏购买/刷新/开合与正常第一波、Console检查见 `Reports/Combat/20261130-recruitment-ui`；本轮未构建或安装手机，未调整数值平衡，MCP get_view补充底衬样式/透明度诊断。
+
+- 2026-11-30 用户明确开始开发，并要求候补作为美化瓦片、实战镜头更近且减少俯视；随后明确整个底部面板交战时仍常驻，只移除旧继续/2倍速底板；招募弹窗再上移，不能遮住候补。金币独立英雄卡、首名自动上场、人口经验圆环、常驻瓦片与素材弹窗已在Unity落地，镜头30°/正交9.8；扩展3.0.0/schema9、存档v7，新增economy/recruitment/population三份CSV。实际范围以 `Docs/Design/2026-11-30-recruitment-implementation.md`、`Reports/Combat/20261130-recruitment` 为准，覆盖本文件较早“尚未替换招募运行规则”的状态。装备仍未实现，数值未完成平衡；未构建手机。MCP实时扩展可用，静态工具源码/编译已更新，服务重启遭自动审批拒绝，当前静态列表尚未更新。
+
+- 2026-11-30 用户因战场空间不足，进一步选择“底部招募弹窗”：每波准备开始自动打开一次，可随时收起并从招募入口重开；收起/重开不刷新、不扣钱，保留购买状态。底部常驻招募入口瓦片，下面军团人口/开始战斗两块小瓦片并排；覆盖此前人口、开战各占整行的布局提案。已按用户要求重画可交互9:16概念界面，见 `Docs/Design/2026-11-30-recruit-sheet.md`、`Reports/Design/20261130-recruit-sheet`。仍为方案与浏览器原型，未改入Unity运行与MCP，数值未做平衡验证。
+
+- 2026-11-30 用户继续明确招募准备UI：招募item与刷新在同一招募面板，人口成长在独立人口面板，开始战斗独立；不把刷新、买经验、开战并排成一行。人口按钮应突出“提升人口”及上一级增加的上阵数量，经验和花费明确展示。开局场上/候补均为空，自动roll首组，招募时若两处都空则首名英雄直接上场；招募卡也按买入能否凑三名同名同星显示可升星，roll需短揭晓动画。交互方案与检查见 `Docs/Design/2026-11-30-operation-panels.md` 和 `Reports/Design/20261130-operation-panels`，尚未改入Unity正式玩法；人口3→7、经验购买价等仍为待验证参数。
+
+- 2026-11-30 用户进一步要求不再使用老虎机样式、不需要三个相同才出英雄，按自走棋式招募展示独立英雄卡，点击直接进入候补，取消额外“待招募”区。已重画可交互方案，见 `Docs/Design/2026-11-30-direct-recruit-v2.md`、`Reports/Design/20261130-recruit-v2`；当前建议为每波初始3张、2金币刷新、按英雄标价点击购买，仍属方案参数，未更改正式游戏与MCP。此前转盘中奖、保底、报价累积与免费搜索方案由本次新方向覆盖，不能混入新实施规则。
+
+- 2026-11-30 用户要求查看包含UI、操作和经济循环的整体方案。推荐方案整理于 `Docs/Design/2026-11-30-overall-plan.md`：转盘发现最多3张报价、分档付费招募进入候补、装备独立军械页但共用金币；含可点击的竖屏概念原型与浏览器检查，见 `Reports/Design/20261130-proposal`。这是待审阅方案，未获确认前不替换正式游戏的转盘、金币、装备或概率规则；三档费用与概率表均为小样参数，不是已测平衡结果。
+
+- 2026-11-30 用户确认本关过波不回血，阵亡英雄不复活（波后离队释放人口），状态/临时增益/护盾及普攻、技能冷却重置，法力仍归零；读档、招募、布阵、升星不免费补血。升星仅由场上三名存活同名同星英雄自动触发，候补按场上＋候补数量显示“可升星”，招募不能直接消耗候补合成；敌人禁止普通受击动作。MCP 2.4.2/schema8兼容、存档v6保存HP，验证见 `Reports/Combat/20261130-economy-recovery`。金币、装备、英雄头像/中横线三同/向下减速转动/禁连点、先算出兵再按人口与品质权重抽英雄等为用户讨论参考，尚未替换当前转盘与经济运行规则，详见 `Docs/Design/2026-11-30-economy-and-recruit-review.md`。新增只读策划参考 OP.GG Gold & XP：https://op.gg/tft/game-guide/gold-xp ，不迁入代码或素材。
+
+- 2026-11-30 打包真机启动发现热更程序集加载缺少 UnityEngine.AI.NavMeshData。新增 Unity 官方 Linker/托管剥离文档作为只读技术依据，未引入外部代码；来源登记于 Docs/Art-Resource-Catalog.md。本次修复与真机验证范围见 Reports/Mobile/20261130-build.md。
+
+- 2026-11-30 用户要求横屏技能编辑视角更近、角色更大、减少俯视。编辑 Game/Scene 使用 18° 低俯角和实际模型范围自适应取景，预览体型读取既有外观高度；独立 9∶16 窗口标注编辑预览。MCP 同步 Game 截图与 framing 诊断。依据含 Unity 2022.3 BakeMesh 官方 API，来源与验证见 `Docs/Art-Resource-Catalog.md` 和 `Reports/Skills/20261130/camera-framing.md`。
+
+- 2026-11-30 用户要求技能编辑器打开时 Game 视图使用横屏，关闭恢复竖屏。实现为打开临时 960×540，关闭恢复打开前的选项（当前基线 540×960），脚本重载保留恢复状态。独立 9∶16 技能监视窗继续用于竖屏验收。MCP 状态和关闭/尺寸查询命令同步，验证见 `Reports/Skills/20261130/game-view-layout.md`。
+
+- 2026-11-30 全角色绑点已覆盖 UnitPackage/Low/Base 全部 17 个预制体（八名首批英雄、五种怪物、四个早期角色），共 119 个标准绑定。MCP 扩展更新为 `little-game.character-editor` 1.1.0，move 支持 positionSpace。全量恢复、120 次动作/视角采样及正常十波 Won 验证见 `Reports/Art/CharacterBindings/20261130/ALL-README.md`，其中正常玩法实际招募角色范围及武器现状边界按报告记录。
+
+- 2026-11-30 已实现「Little Game/角色编辑器 → 绑点」及 MCP 扩展 `little-game.character-editor` 1.0.0（通过 extension_catalog/extension_call 调用）。窗口与 MCP 共用绑定、父骨骼调整、Undo、保存逻辑，角色重建恢复同目录 `_Node_Data.json`。已实际校准 Ranger、Knight、Mage、Skeleton_Minion，编辑器动画采样与正常第一波验证见 `Reports/Art/CharacterBindings/20261130/README.md`，武器缺失和持握方向边界按报告保留。
+
 - 2026-11-27 用户确认采用 Unity 原生 `NavMeshAgent` 作为唯一实战导航后端，保留规则层战斗状态机与攻击位预约，旧 Roy-T.AStar 归档于 `Archive~/NavigationRoy`。已完成接入、9 项隔离几何/状态/18&50 单位压测、完整 10 波正常玩法与移动动画一致性回归、以及同条件十波解除限帧采样（规则峰值由 19.254 ms 降至 0.794 ms，导航全流程 P99 0.292 ms、第 2~10 波 Max 0.677 ms，第 1 波首次切洞初始化 2.882 ms，稳态导航 0 B GC）。MCP 战斗扩展同步至 2.4.0 / schema 8（`rvoActive=true`、`get_navigation` 新增 `native` 诊断）。完整验收见 `Reports/Combat/navmesh-20261127/README.md`；本轮仍仅 Unity Editor 验证，未构建/安装手机包，编辑器数据不得写作真机性能。
 
 - 2026-11-27 用户要求导航不再整体修修补补，而是结合实际玩法、网上官方资料和GitHub重新选择最适合、性能够用的方案。研究建议与候选固定提交见 Reports/Combat/navigation-review-20261127，尚未确认迁入新后端。新增参考仅只读研究：Unity AI Navigation1.1官方、snape/RVO2-CS、Nebukam/com.nebukam.orca、sarkahn/pathfinding、MiHordeTraffic；沿用DotRecast等既有参考。许可、依赖与获取状态登记于 Docs/Art-Resource-Catalog.md；不得把候选或作者基准写成本项目已接入/已测最优。
@@ -63,6 +91,8 @@
 - 2026-11-20 早期网页 / CrazyGames / 抖音小游戏 /《拆机救主板》历史方向已归档至 `Docs/Archive-Historical-Direction-2026-11-20.md`，不覆盖当前 3D 军团手游方向。
 
 ## 项目与技术来源
+
+- 2026-11-30 用户指定 `F:/Git/kabu_mobile/client-assets` 为角色编辑器与绑点工具参考，仅做只读检查。已定位 `Assets/Editor/MonsterEditor` 的「怪物节点绑定」页，源码版本、依赖与本工程接入边界见 `Docs/Art-Resource-Catalog.md`。
 
 - 本项目 Unity 工程直接建立在 `E:\Project\little-game` 根目录，`Assets`、`Packages`、`ProjectSettings` 均放在根目录下。
 - 用户最新指定的架构参考为 `F:\Git\kabu_mobile\demo`；此前实际检查过的技术来源为 `E:\Git\demo`。使用前确认实际路径与版本，不假定两处内容相同；不可用时如实说明。优先复用经过验证的现有能力，按需检查依赖后直接复制到本工程。
@@ -147,4 +177,7 @@
 - 不假定智能体能够独立完成所有工作。确有能力、工具或环境限制且需要用户协助时，说明具体阻塞、已尝试的方法和需要用户完成的最小操作；提供清晰的入口、步骤、预期结果和验证方法，逐步指导接入。用户完成后由智能体继续处理后续工作并验证，不只丢出工具名称或整项任务。
 - 未经用户要求，不提交或推送代码。
 
+## 2026-11-30 技能基准弹体校准
 
+- 本轮先完成普通箭、雷弹、冰弹三个普攻样本（archer_basic / storm_basic / frost_basic）：预览改为当前 Ranger / Mage / Skeleton_Mage，采用独立世界缩放，发射点跟随实际骨骼。其余主动技能仍需逐项校准，不能写成全部技能完成。
+- 生成器 ProjectilePresentationBuilder 维护三种弹体清晰轮廓，输出沿用 Package_Effect，不新增 Resources 镜像。MCP 同步到战斗扩展 2.4.1，schema 8 兼容；编辑器和实战增加弹体挂点、世界倍率及投影尺寸诊断。验证与限制见 Reports/Skills/20261130/projectiles。

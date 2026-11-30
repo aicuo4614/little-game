@@ -1,0 +1,40 @@
+--------- beginning of system
+11-30 17:47:07.737 31767 31767 I AndroidRuntime: RuntimeInit: Starting application from zygote
+11-30 17:47:07.738 31767 31767 D AndroidRuntime: Entered RuntimeInit!
+11-30 17:47:07.742 31767 31767 I AndroidRuntime: MethodAndArgsCaller run()
+11-30 17:47:07.747 31767 31767 D ActivityThread: Attach thread to application
+11-30 17:47:07.770 31767 28929 I LoadedApk: createSharedLibrariesLoaders::sharedLibraries is null
+11-30 17:47:07.785 31767 28929 I ActivityThread: Init compatible state: true
+11-30 17:47:07.800 31767 31767 I ActivityThread: finishPreloaded preloadStatus 0
+11-30 17:47:07.801 31767 31767 I LaunchActivityItem: execute start, token = android.os.BinderProxy@df3688d
+11-30 17:47:07.820 31767 31767 V ActivityThread: callActivityOnCreate
+11-30 17:47:07.867 31767 31767 I ActivityThread: add activity client record, r= ActivityRecord{a1c0ea7 token=android.os.BinderProxy@df3688d {com.littlegame.teardown.dev/com.unity3d.player.UnityPlayerActivity}} token= android.os.BinderProxy@df3688d
+11-30 17:47:07.896 31767 31767 I TopResumedActivityChangeItem: execute start, ActivityClientRecord = ActivityRecord{a1c0ea7 token=android.os.BinderProxy@df3688d {com.littlegame.teardown.dev/com.unity3d.player.UnityPlayerActivity}}
+11-30 17:47:17.641 31767 31767 I TopResumedActivityChangeItem: execute start, ActivityClientRecord = ActivityRecord{a1c0ea7 token=android.os.BinderProxy@df3688d {com.littlegame.teardown.dev/com.unity3d.player.UnityPlayerActivity}}
+--------- beginning of main
+11-30 17:47:17.681 31767 28943 D Unity   : Sensor :        Accelerometer ( 1) ; 0.000010 / 0.00s ; acc_s002_006 / 002 
+11-30 17:47:17.718 31767 31767 I Unity   : windowFocusChanged: false
+11-30 17:47:17.821 31767 28939 I ZrHung.AppEyeUiProbe: not watching, wait.
+11-30 17:47:17.872 31767 31767 I InsetsSourceConsumer: ViewUI_insets mSourceControl is null notifyControlRevoked type: 0
+11-30 17:47:18.035 31767 31767 I SurfaceView: ViewUI setLowResolutionInfo compatInfo.supportsScreen() is not satisfied
+11-30 17:47:18.036 31767 31767 D Unity   : PersistentUnitySurface.preserveContent: com.unity3d.player.f{3abbb66 VFE...... .F....I. 0,0-1216,2688 #7f020000 app:id/unitySurfaceView aid=1073741824}
+11-30 17:47:18.037 31767 31767 D Unity   : PersistentUnitySurface.PlaceholderView.Copy: com.unity3d.player.f{3abbb66 VFE...... .F....I. 0,0-1216,2688 #7f020000 app:id/unitySurfaceView aid=1073741824} Width 1216 Height 2688
+11-30 17:47:18.040 31767 31767 D OpenGLRenderer: disableOutlineDraw is true
+11-30 17:47:18.045 31767 29427 I OpenGLRenderer: RenderThread: progress name = [com.littlegame.teardown.dev], viewCornerType = 0, g2param1 = 2.000000, g2param2 = 1.100000
+11-30 17:47:18.046 31767 29427 I iGraphics: [0020080c] pn: com.littlegame.teardown.dev, p: 31767
+11-30 17:47:18.046 31767 29427 I iGraphics: [0030080c] no spt app: com.littlegame.teardown.dev
+11-30 17:47:18.052 31767 28940 I LifecycleTransaction: lifecycleStateRequest StopActivityItem{showWindow=false,configChanges=0}
+11-30 17:47:18.076 31767 29427 I OpenGLRenderer: CacheManager width 1080, height 1920
+11-30 17:47:18.288 31767 28943 D Unity   : SetWindow 0 0x0
+11-30 17:47:18.320 31767 31767 W HwApsImpl: not support full screen video recognize feature  ## com.littlegame.teardown.dev
+11-30 17:47:18.348 31767 31767 E BLASTBufferQueue: [com.littlegame.teardown.dev/com.unity3d.player.UnityPlayerActivity#0](f:0,a:1) Applying pending transactions on dtor 1
+11-30 17:47:18.359 31767 31767 W SurfaceView: ViewUI notifySurfaceDestroyed
+11-30 17:47:18.360 31767 31767 W SurfaceView: ViewUI notifySurfaceDestroyed
+11-30 17:47:18.360 31767 31767 I WindowManager: trimMemory level: 40
+11-30 17:47:18.373 31767 31767 D Unity   : onPixelCopyFinished: 0
+11-30 17:47:18.376 31767 31767 W SurfaceView: ViewUI notifySurfaceDestroyed
+11-30 17:47:19.751 31767 28940 I HWSERVICES: hwnative_get_component_register:libmedia_jni,JNI
+11-30 17:47:19.753 31767 28940 E HwMediadrmExJNI: start register_media_MediaDrmEx.
+11-30 17:47:19.755 31767 28940 D MtpDeviceJNI: register_android_mtp_MtpDevice
+11-30 17:47:19.756 31767 28940 D MediaCodecRecycler: PurgeableMemory-ION notifyBackground
+11-30 17:47:19.954 31767 28940 D MediaCodecRecycler: PurgeableMemory-ION recycleMemory isImproveRevenue=false

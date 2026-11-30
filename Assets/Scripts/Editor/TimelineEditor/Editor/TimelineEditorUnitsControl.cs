@@ -40,7 +40,8 @@ public class TimelineEditorUnitsControl
         // 预览实例随技能编辑器销毁，避免保存场景时把它写入场景文件。
         instance.hideFlags |= HideFlags.DontSaveInEditor;
         instance.transform.SetPositionAndRotation(position, roatation);
-        instance.transform.localScale = scale;
+        instance.transform.localScale = Vector3.Scale(prefab.transform.localScale, scale);
+        ApplyAppearanceHeight(instance, prefab, assetPath, scale.y);
 
         var host = instance;
         var unitMono = UnitMonoBinder.EnsureBound(host);
@@ -52,6 +53,27 @@ public class TimelineEditorUnitsControl
         unitMono.ResetAttackForce();
         AssignTransform(type, host.transform);
         return unitMono;
+    }
+
+    // 读取现有外观高度，按实战同样的 8% 阈值归一化，避免原始怪物模型挤小主角。
+    private static void ApplyAppearanceHeight(GameObject instance, GameObject prefab, string prefabPath, float inputScale)
+    {
+        string role = Path.GetFileNameWithoutExtension(prefabPath);
+        var appearance = AssetDatabase.LoadAssetAtPath<ScriptableObject>("Assets/Package_Unit/Appearance/Base/" + role + ".asset");
+        if (!appearance) return;
+        using var data = new SerializedObject(appearance);
+        var model = data.FindProperty("Model");
+        var height = data.FindProperty("Height");
+        if (model == null || model.objectReferenceValue != prefab || height == null || height.floatValue <= 0) return;
+        var renderers = instance.GetComponentsInChildren<Renderer>();
+        if (renderers.Length == 0) return;
+        var bounds = renderers[0].bounds;
+        foreach (var renderer in renderers) bounds.Encapsulate(renderer.bounds);
+        float factor = height.floatValue * inputScale / Mathf.Max(.05f, bounds.size.y);
+        if (Mathf.Abs(factor - 1f) <= .08f) return;
+        float bottom = bounds.min.y - instance.transform.position.y;
+        instance.transform.localScale *= factor;
+        instance.transform.position += Vector3.up * (-bottom * factor);
     }
 
     /// <summary>加载预制体旁 <c>{名}_Node_Data.json</c> 并 Apply 到实例。</summary>

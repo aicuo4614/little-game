@@ -9,7 +9,7 @@ namespace LittleGame.Combat
         private CommandResult StartWave()
         {
             if (pending.Count > 0) return Reject("请先处理暂存单位");
-            if (!troops.Any(t => t.Deployed)) return Reject("至少部署一名单位");
+            if (!troops.Any(t => t.Deployed && t.Alive)) return Reject("至少部署一名存活单位");
             if (DeployedCount > MaxDeployed) return Reject("当前波次上阵人数超出上限");
             Phase = RunPhase.Fighting; BattleTime = accumulator = 0f; Paused = false; enraged = false;
             foreach (var record in damageStatistics) record.WaveDamage = 0f;
@@ -19,8 +19,7 @@ namespace LittleGame.Combat
             if (navigation == null) throw new InvalidOperationException("战斗导航未绑定：实战需要Unity NavMeshAgent后端。");
             navigation.Reset();
             foreach (var t in troops) ResetTroop(t, snapToHome: true);
-            Buffs.Apply(troops);
-            foreach (var troop in troops) troop.Hp = troop.MaxHp = troop.Properties.Health;
+            RefreshTroopProperties();
             Emit("wave_started", BattleDefinitions.IsBoss(Wave) ? "首领来袭：全军自由合围" : "全军接敌：自由转向迎战");
             SpawnDue();
             return new CommandResult(true, "战斗开始");
@@ -272,9 +271,19 @@ namespace LittleGame.Combat
         {
             Paused = false; zones.Clear(); skillInstances.Clear(); enraged = false;
             GrantWavePopExp(2);
+            if (Wave < BattleDefinitions.TotalWaves)
+            {
+                int income = Economy["WaveGold"] + (BattleDefinitions.IsBoss(Wave) ? Economy["BossBonus"] : 0);
+                Gold += income;
+                Emit("gold_income", "波次补给 +" + income + "金币", amount: income);
+            }
+            foreach (var fallen in troops.Where(t => !t.Alive).ToArray())
+            {
+                Emit("troop_fallen", fallen.Definition.Name + "阵亡离队，本关不复活", fallen.Id);
+                troops.Remove(fallen);
+            }
             foreach (var t in troops) ResetTroop(t, snapToHome: false);
-            Buffs.Apply(troops);
-            foreach (var troop in troops) troop.Hp = troop.MaxHp = troop.Properties.Health;
+            RefreshTroopProperties();
             if (Wave >= BattleDefinitions.TotalWaves)
             {
                 Phase = RunPhase.Won;
@@ -283,7 +292,7 @@ namespace LittleGame.Combat
             else
             {
                 Phase = BattleTables.Current.HasReward(Wave) ? RunPhase.Reward : RunPhase.WaveResult;
-                Emit("wave_cleared", "本波告捷！全员满血归队，人口经验 +2");
+                Emit("wave_cleared", "本波告捷！保留剩余生命，状态与冷却重置，阵亡不复活，人口经验 +2");
             }
         }
 

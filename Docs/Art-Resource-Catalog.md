@@ -1,6 +1,14 @@
 # 美术资源来源与单位选型
 
-更新：2026-11-27。用途：供后续对话持续查阅、补充资源入口与选型依据。本目录同时保存初选和后续接入记录；各阶段验证范围以对应记录为准。
+## 2026-11-30 招募弹窗视觉收尾
+
+继续复用已登记的 `Assets/LittleGame/Resources/CombatUI` 中 Panel、Card、ButtonDark、ButtonGold、Helmet，英雄头像来自 UnitPackage/Portrait。增加的深靛实心内衬、分隔线和品质线由现有UGUI Image组成，无新增外部资源、授权或付费依赖。实际卡面、售出、余额不足和常驻底栏在Unity GameView 540×960检查，记录见 `Reports/Combat/20261130-recruitment-ui`；不作为手机验证。
+
+## 2026-11-30 金币与招募策划参考
+
+- OP.GG TFT Gold & XP：https://op.gg/tft/game-guide/gold-xp 。2026-11-30只读查阅回合收入、利息与连胜败收入结构，用于金币/转盘/装备策划比较。该站属于第三方资料，赛季数值不作为本项目平衡结论，不引入代码、图片或素材、不新增付费。研究与提案见 `Docs/Design/2026-11-30-economy-and-recruit-review.md`，经济系统尚未实现。用户另以自走棋1～5费品质、随人口调整出率为机制参考，不涉及提取任何外部游戏内容或资产。
+
+更新：2026-11-30。用途：供后续对话持续查阅、补充资源入口与选型依据。本目录同时保存初选和后续接入记录；各阶段验证范围以对应记录为准。
 
 ## 持续维护约定
 
@@ -28,12 +36,19 @@
 | 避障算法参考 | `E:\Project\AnimalBattle` | 2026-11-25 用户新增为避障插件参考工程（只读检查）；`Assets/RVO/RVO/src` 内为 Apache License 2.0 开源 RVO2 Library C#（UNC Chapel Hill），仅适配其开源 ORCA/RVO2 算法至本工程纯规则层，不搬入其他美术资源或业务代码 |
 | 旧横板动作移动/AI参考 | `E:\Project\射雕1.9版本\Client` | 2026-11-25 用户提供旧作参考，要求分析移动、阻挡和 AI 并评估不用 RVO 的方案；仅授权只读分析，未授权迁入代码/美术。目录可访问，ProjectVersion 为 Unity 5.6.6f2，已完成 Character/Move、Character/AI、CharBodyController、Physics2D 碰撞矩阵及角色数据的静态分析；不运行、升级或修改源工程。 |
 | 真机调试工具参考 | F:/Git/kabu_mobile/ClientExpress | 2026-11-26 用户要求只读分析。Unity 2022.3.62f3c1，已定位 Assets/3rd/StompyRobot/SRDebugger 和依赖 SRF，以及 GM 调试入口。源码可读，第三方插件迁入与运行验证均未执行。 |
+| 角色绑点工具参考 | `F:/Git/kabu_mobile/client-assets` | 2026-11-30 用户指定为工具参考。已静态核查 `Assets/Editor/MonsterEditor` 的源码和绑点数据样例。 |
 | Unity Asset Store | https://assetstore.unity.com | 可自主筛选；付费由用户决定并提供，不代付款；优先查本地是否已有同包 |
 | 作者网站与其他网络来源 | Kay Lousberg、Quaternius、Synty、itch.io 等 | 保留原始作者链接，区分免费、EXTRA、SOURCE，按具体来源核对许可；不从不明转载站获取付费包 |
 
 ## ClientExpress 真机调试参考
 
 本地 SRDebugger 的 README 标明 1.13 系列与 Unity 2022.3.62 起的支持基线。StandardConsoleService 监听 Unity 的线程安全日志回调，面板可筛选日志、查看堆栈和复制内容。项目从 HotUpdate_Main 的 GM 调试页打开面板。该入口依赖业务模块已启动，无法用于观察进战斗前的挂起。插件另有早期自动初始化能力，后续如接入应从 AOT 提供开发包入口，原生闪退仍通过 ADB 捕获。SRDebugger 采用商店资产条款，SRF 单独附 MIT 许可。仅核查本地源码与配置，未运行或修改参考工程。
+
+## 2026-11-30 角色编辑器与绑点工具参考
+
+- 本地参考 `F:/Git/kabu_mobile/client-assets` 可读，检查时 HEAD 为 `fbe4047ab722b70ced42d88fa12833aecb40adfb`。入口 `Assets/Editor/MonsterEditor/MonsterEditorWindow.cs` 注册 `Kabu/怪物编辑器`，其中 `MonsterNodeBindTab.cs` 支持选择单位预制体、手动指定节点、自动补齐及读写同目录 `{预制体名}_Node_Data.json`。文件记录 `UnitNodeType` 和目标 Transform 的相对路径。样例位于 `Assets/Package_Unit/Unit/Low/OnDemand/mt_001/mt_001_Node_Data.json`。
+- 本工程已有 `UnitMono.UnitNodeDatas`、`UnitMonoBinder` 和生成默认点位的 `UnitAssetBuilder`，当前实战从 UnitPackage 预制体读取绑点。技能编辑器可引用绑点并读取可选 JSON。项目源码中未找到独立的角色绑点窗口。若实现工具，应确保技能预览与实战读取同一份绑定，且角色资源重建后能保留手工调整。参考窗口使用 Odin，源码还记载了该版本下拉控件的兼容性问题。
+- 核查范围为静态源码和数据样例。参考工程未运行或修改，代码及资源未迁入。
 
 ## 本次玩法的美术需求
 
@@ -238,3 +253,41 @@
 - https://github.com/innocentmiau/MiHordeTraffic ：固定17ba7e847f147e40b2c9351a314b07a645732bb4，MIT，Unity6000.3与Collections2.6.8等依赖不匹配当前工程；仅研究流场分层，不迁包/升级工程，作者五千单位数字不是本项目性能。
 - https://gamma-web.iacs.umd.edu/ORCA/ ：作者研究说明，用于区分局部速度避障和全局寻路；页面旧软件下载条件不替代具体GitHub版本的许可证。
 - 既有 https://github.com/ikpil/DotRecast 本次复核固定6fce4ac0d59f4d4efdf9de0a9e5beae5784bca12，Zlib、netstandard2.1等目标；尚未接入，当前不优先再引入一套C# Recast/Detour栈。
+
+### 2026-11-30 本工程角色编辑器接入
+
+- Unity 菜单 Little Game/角色编辑器，首版提供绑点页，默认选中 Knight。打开角色预制体后，可重新指定绑定目标、自动补齐骨骼绑定、在父骨骼下创建点、编辑局部位置与旋转，并在 Scene 中定位和调整。支持 Unity Undo。解除仅移除绑定，保留节点对象，标准节点缺失时沿用运行时自动补齐行为。
+- 使用窗口内「保存角色与绑点」保存预制体和同目录 _Node_Data.json。JSON 保留路径与编辑变换，UnitAssetBuilder 重建资源时恢复。父骨骼缺失时重建报错。Unity 自带保存仅写预制体，重建恢复记录需通过窗口按钮更新。
+- 技能预览读取兼容 JSON 路径映射，实战沿用预制体 UnitMono。玩法命令和 MCP 协议无需变更，现有菜单工具可打开窗口与执行 Little Game/Combat/Verify Character Bindings。
+- Unity 2022.3.62f3c1 编译通过，临时 Knight 样本的预制体保存回读、新建点重建恢复、技能预览 JSON 兼容检查通过，临时资源已清理。Console Error 为零，已有技能编辑器 AnimatorController 警告仍存在。本次未调整正式角色点位，未构建手机包。完整鼠标拖动交互仍待进一步检查。
+
+
+### 2026-11-30 角色绑点实际校准与 MCP 更新
+
+已实现 `little-game.character-editor` MCP 扩展，并通过共用编辑入口校准 Ranger、Knight、Mage、Skeleton_Minion 的七类标准绑点，保存至现有 UnitPackage 预制体和同目录恢复 JSON。本条更新此前“未调整正式角色点位”的验证范围。来源仍为已登记的 KayKit 模型与动作。四名角色均采样待机、攻击和行走，正常招募骑士、骷髅弩手、法师完成第一波，Console Error 为零。详情、标注图及现有武器缺失/持握方向边界见 `Reports/Art/CharacterBindings/20261130/README.md`。
+
+
+### 2026-11-30 全部角色绑点校准
+
+现有 UnitPackage/Low/Base 共 17 个角色预制体已逐个校准，共 119 个标准绑定。八名 KayKit 首批英雄、Cute Monsters 的 Grunt/Runner/Armored/Healer、AutoClash Giant 以及既有 PELibDemo 的 Shield/Archer/Storm/Frost 均已保存同目录恢复 JSON。全部源模型来源沿用既有授权登记。
+
+五种怪物按实际骨架定位，疾行狼前爪与嘴部、寄居蟹双钳、巨像双拳、飞行妖精悬浮骨架均分别处理。MCP 1.1.0 支持角色空间定位。全量恢复和 120 次动作/视角采样检查通过，Unity 正常十波 Won，五种怪物全部出场，Console Error 为零。逐角色图示、正常玩法覆盖范围和既有武器缺失/方向边界见 `Reports/Art/CharacterBindings/20261130/ALL-README.md`。
+
+
+### 2026-11-30 技能编辑器横屏取景技术依据
+
+只读查阅 Unity 2022.3 官方 SkinnedMeshRenderer.BakeMesh API，https://docs.unity3d.com/2022.3/Documentation/ScriptReference/SkinnedMeshRenderer.BakeMesh.html 。用于当前姿势蒙皮几何取景与缩放坐标核对，未引入外部代码或素材。实际取景以项目截图和近距/远距/巨像验证为准，详见 `Reports/Skills/20261130/camera-framing.md`。
+
+## 2026-11-30 基准弹体轮廓
+
+本工程自产网格与粒子配置，用于 `fx_arrow_basic`、`fx_lightning_orb`、`fx_ice_shard` 的可读轮廓。生成器 `Assets/LittleGame/Client/Editor/ProjectilePresentationBuilder.cs`，网格/材质位于 `Assets/LittleGame/Art/SkillEffectsGenerated`，输出仍使用已有 Package_Effect 预制体地址。没有新增外部来源或付费依赖。
+
+预制体保留原 Hovl Studio 源视觉子节点但禁用，当前使用明确的箭头、带折线尾迹的雷球及冰晶网格粒子；不在特效预制体挂载业务脚本。Build Skill Effects 会自动保留该生成策略；单独重建菜单为 Little Game/Combat/Rebuild Readable Projectiles。其余技能共享同一特效地址时会读到新轮廓，但本轮仅对三个普攻样本逐项调校尺寸与出手帧，不把其余主动技能写作已逐项验收。
+
+实际验证范围及截图见 `Reports/Skills/20261130/projectiles`；Unity Editor 画面不能作为手机效果或性能结论。
+
+## 2026-11-30 Android 导航引擎模块保留依据
+
+- 来源：Unity 2022.3 官方 https://docs.unity3d.com/cn/2022.3/Manual/unity-linker.html 与 https://docs.unity3d.com/cn/2022.3/Manual/ManagedCodeStripping.html；引擎模块边界补充 https://docs.unity.cn/Manual/managed-code-stripping-content.html 。本次只读查阅，不迁入外部代码、资源或付费依赖。
+- 用途：排查 Android 热更 DLL 加载时缺少 UnityEngine.AI.NavMeshData。主包显式引用 AI 类型，并通过项目维护的 link.xml 保留 AIModule 成员；不改生成目录的 HybridCLR link.xml。
+- 验证：首次构建安装后复现黑屏，证据位于 Reports/Mobile/20261130-174132；修复后结果与限制见 Reports/Mobile/20261130-build.md。

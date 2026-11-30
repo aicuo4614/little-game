@@ -47,7 +47,7 @@ namespace LittleGame.Client.Battle
                     t.Star == 1 ? "★" : t.Star == 2 ? "★★" : "★★★",
                     t.Shield > 0f,
                     scale,
-                    t.Alive || !fighting,
+                    t.Alive,
                     !fighting,
                     fighting,
                     paused,

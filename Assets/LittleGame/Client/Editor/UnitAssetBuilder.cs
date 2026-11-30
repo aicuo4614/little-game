@@ -456,6 +456,7 @@ namespace LittleGame.Client.Editor
             // 技能编辑器与实战使用同一份预制体，禁止生成 Resources 镜像。
             string pkgDir = PackageUnitRoot + "/" + profile.name;
             Directory.CreateDirectory(pkgDir);
+            CharacterNodePersistence.Restore(unitMono, pkgDir + "/" + profile.name + ".prefab");
             profile.Model = PrefabUtility.SaveAsPrefabAsset(go, pkgDir + "/" + profile.name + ".prefab");
 
             EditorUtility.SetDirty(profile);

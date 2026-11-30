@@ -1,0 +1,19 @@
+{
+  "packageId": "com.littlegame.teardown.dev",
+  "apk": "E:\\Project\\little-game\\Builds\\Android\\little-game.apk",
+  "pid": "27407",
+  "foreground": [
+    "    mResumedActivity: ActivityRecord{beaf978 u0 com.littlegame.teardown.dev/com.unity3d.player.UnityPlayerActivity t70885}",
+    "  ResumedActivity: ActivityRecord{beaf978 u0 com.littlegame.teardown.dev/com.unity3d.player.UnityPlayerActivity t70885}",
+    "mLastResumedActivity=ActivityRecord{beaf978 u0 com.littlegame.teardown.dev/com.unity3d.player.UnityPlayerActivity t70885}"
+  ],
+  "launched": true,
+  "runtimeErrors": [
+    "11-30 17:41:41.403 27407 24708 E Unity   : TypeLoadException: Could not load type 'UnityEngine.AI.NavMeshData' from assembly 'UnityEngine.AIModule'.",
+    "11-30 17:41:41.403 27407 24708 E Unity   :   at System.AppDomain.Load (System.Byte[] rawAssembly, System.Byte[] rawSymbolStore, System.Security.Policy.Evidence securityEvidence, System.Boolean refonly) [0x00000] in <00000000000000000000000000000000>:0 ",
+    "11-30 17:41:41.403 27407 24708 E Unity   :   at HotUpdateMgr+<LoadAssemblies>d__16.MoveNext () [0x00000] in <00000000000000000000000000000000>:0 ",
+    "11-30 17:41:41.403 27407 24708 E Unity   :   at UnityEngine.SetupCoroutine.InvokeMoveNext (System.Collections.IEnumerator enumerator, System.IntPtr returnValueAddress) [0x00000] in <00000000000000000000000000000000>:0 ",
+    "11-30 17:41:41.403 27407 24708 E Unity   : "
+  ],
+  "screenshot": "E:\\Project\\little-game\\Reports\\Mobile\\20261130-174132\\screen.png"
+}

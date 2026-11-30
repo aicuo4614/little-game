@@ -57,7 +57,7 @@ public class TimelineClipPlayBullet : TimelineClipBase
 
         EditorGUILayout.LabelField("Play Bullet", EditorStyles.boldLabel);
         TimelineEditorUtil.DrawStableHelp(
-            "Scene 可拖起点位置/旋转/缩放。延迟移动：先停起点再飞。起点重置旋转/缩放与普通特效相同。");
+            "Scene 可拖起点位置/旋转/缩放。延迟移动：先停起点再飞。建议弹体开启独立世界缩放，避免角色体型改变弹体大小。");
         EditorGUI.BeginChangeCheck();
         var nextBulletPath = EditorGUILayout.TextField("逻辑名", thisConfig.Path ?? string.Empty);
         if (EditorGUI.EndChangeCheck())
@@ -107,6 +107,17 @@ public class TimelineClipPlayBullet : TimelineClipBase
             showDontFollowOption: true,
             nodeHost: sourceUnitMono);
         DrawInitialScaleField();
+        foreach (var bullet in control.SharedPlayback.ActiveBullets.Where(b => b.ClipKey == config.ClipKey))
+        {
+            var cameraObject = EditorTimelineUtil.FindBattleCameraGameObject();
+            var camera = cameraObject ? cameraObject.GetComponentInChildren<Camera>() : null;
+            var pixels = bullet.ProjectedBoundsSize(camera, 960, 540);
+            EditorGUILayout.LabelField("实际根世界倍率", bullet.Instance.transform.lossyScale.ToString("F2"));
+            if (bullet.TryGetRenderBounds(out var bounds))
+                EditorGUILayout.LabelField("渲染包围盒（米）", bounds.size.ToString("F2"));
+            EditorGUILayout.LabelField("包围盒投影（960×540）", $"{pixels.x:F1} × {pixels.y:F1} px");
+            TimelineEditorUtil.DrawStableHelp("包围盒包含拖尾，不等于发光核心直径；以截图和实战画面复核。发射位置和最终尺寸可通过 MCP diagnostics 查询。");
+        }
         TimelineEditorUtil.PointDataInspector(
             this.control,
             "终点 (EndData)",

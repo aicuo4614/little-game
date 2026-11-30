@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
@@ -15,6 +16,7 @@ public sealed class TimelinePreviewPlayback
     public object Diagnostics => new { sampledTime, playerTime = playback?.Player.Time, duration = playback?.Player.Duration,
         dirty, rejected = rejectedDocument != null, spawnCount };
     private int spawnCount;
+    public IEnumerable<TimelineBulletPlayback> ActiveBullets => playback?.ActiveBullets ?? Enumerable.Empty<TimelineBulletPlayback>();
     private Dictionary<string, TimelineClipBase> clips = new Dictionary<string, TimelineClipBase>();
 
     /// <summary>绑定画布，不创建第二套片段播放器。</summary>

@@ -146,3 +146,35 @@
 - `get_navigation(unitId?)` 保留原有 `algorithm`、`rvoActive`、`fixedStep`、`cpuTotalMs`、`units`、`enemies` 字段，并新增 `native` 诊断对象（返回原生代理数、对象池数、`pathRequests`、`failedPaths`、`buildMs`、`nativeAvoidance`、`meshTypes` 及各代理绑定/切洞/路径状态）。
 - 原生 `unity_combat_*` 直接工具当前共 13 项（旧战术指挥 `aim/focus/protect` 及 `choose_branch` 已随玩法改造移除）。
 - 隔离几何/状态/18&50 单位压测菜单：`Little Game/Combat/Verify Native Navigation`（输出 `Reports/Combat/navmesh-20261127/validation-latest.json`）；正常玩法及动画一致性回归：`python -X utf8 Tools/Preparation/verify_combat_movement.py`；十波无限帧率采样：`python -X utf8 Tools/Preparation/profile_combat.py <label>`。验收报告见 `Reports/Combat/navmesh-20261127/README.md`；编辑器数据不可写成真机表现。
+
+
+## 2026-11-30 角色绑点编辑器 MCP
+
+项目注册扩展 `little-game.character-editor` 1.0.0，通过 `unity_extension_catalog` 查询、`unity_extension_call` 调用。提供 `catalog/open/read/edit/save/undo/capture`。`edit` 支持 `bind/create/move/remove/auto`，与角色编辑器窗口共用修改逻辑。写操作要求 `allowWrite=true`，`edit/save/undo` 需要当前 `prefabPath` 和 `revision`。`read` 的 `position` 为角色空间坐标，`localPosition/localEuler` 为父级局部变换。`capture` 在隔离副本采样动画，输出原始 PNG、节点投影和路径 JSON，供准确标注。
+
+已通过 MCP 校准 Ranger、Knight、Mage、Skeleton_Minion 七类标准点位，实际配置、图示、边界和 Unity 正常第一波验证见 `Reports/Art/CharacterBindings/20261130/README.md`。
+
+
+### 全角色校准与 MCP 1.1.0
+
+`little-game.character-editor` 当前为 1.1.0，`edit` 的 `move` 增加 `positionSpace`（`parent` 默认值或 `character`），仅控制 `position` 的坐标系。`euler` 始终为父级局部旋转。`read` 的节点数据补充 `parentPosition`，为角色空间坐标。`capture` 用当前姿势烘焙网格实际边界取景。
+
+UnitPackage/Low/Base 全部 17 个角色均通过 MCP 校准，每个七类绑点，保存、重建恢复及 120 次动画采样通过。正常十波已 Won，五种怪物全部出场，Console Error 为零。角色实际正常玩法覆盖范围及图示见 `Reports/Art/CharacterBindings/20261130/ALL-README.md`。全量恢复验证菜单为 `Little Game/Combat/Verify All Character Bindings`。
+
+
+### 2026-11-30 技能编辑器 Game 视图生命周期
+
+技能编辑器打开后 Game 视图临时为 960×540 横屏，关闭恢复原选项。`unity_skill_editor_status` 新增 `gameView`，关闭窗口后同样返回尺寸状态。`unity_skill_editor_command` 增加 `game_view` 和 `close(keepDraft?)`。普通 close 要求技能已保存，`keepDraft=true` 保留当前会话草稿供下次打开恢复。`diagnostics.aspect` 为主相机实际比例，`portraitMonitorAspect` 为独立竖屏监视窗 9∶16。验证见 `Reports/Skills/20261130/game-view-layout.md`。
+
+
+### 2026-11-30 横屏技能编辑近景
+
+技能编辑 Game/Scene 相机改为 18° 低俯角、自适应模型包围范围。`preview_stage` 的 Battle/Detail 键保持兼容，界面对应整体取景/近距取景。9∶16 窗口为编辑预览概览。`capture` 新增 `view=Portrait|Game`，默认 Portrait，Game 默认 960×540。`status.previewCameraMode` 返回 EditingLowAngleAutoFit，`diagnostics.units` 新增 scale/framing（minX/minY/maxX/maxY/heightFraction/fullyInFrame）。角色预览读取现有外观高度归一化。验收及截图见 `Reports/Skills/20261130/camera-framing.md`。
+
+## 2026-11-30 弹体尺寸与出手诊断
+
+- `unity_skill_editor_command diagnostics` 与 `capture.state` 新增 `projectiles`，提供 clipKey、effectPath、independentWorldScale、configuredScale、rootWorldScale、visualLocalScale、launchPosition、currentSourcePoint、destination、position、flightDuration、worldBoundsSize、projectedBoundsPixels。
+- 编辑器投影参考 960×540，战斗 `get_view.presentation.skillTimeline.active[].projectiles` 参考 540×960。参考尺寸随返回值明确提供；包围盒包含粒子系统的保守范围和拖尾，不能当作发光核心尺寸。角色变化、双阵营和取景变化后仍需看实际截图。
+- `StartData.UseOriginalScale=true` 的界面名称改为「独立世界缩放」。此时 OffsetScale 直接决定特效根的世界倍率，不乘角色/挂点缩放；内部视觉子节点仍按其原有局部倍率缩放。false 保持继承挂点的兼容语义，未修改该字段的旧技能不自动放大。
+- 战斗扩展版本 2.4.1（状态 schema 8 保持兼容）：规则挂点导出增加实际角色的源/目标映射与外观高度归一化；实战共享播放器使用规则排定的到达时间，避免画面命中和扣血错开。预览仍按距离/速度计算，不结算伤害。
+- 基准样本是 archer_basic / storm_basic / frost_basic。预览复查脚本 `Tools/Preparation/verify_projectile_calibration.py`，正常战斗验证 `Tools/Preparation/verify_projectile_combat.py`，证据输出 `Reports/Skills/20261130/projectiles`。

@@ -8,7 +8,7 @@ namespace LittleGame.Combat
     public enum SkillBranch { None, Bastion, WarCry, Pierce, Gale, StormPool, ChainLightning, DeepFreeze, IceArmor }
     public enum RewardKind { Reinforcements, WideStorm, LongFreeze }
     public enum AimKind { None, Focus, Protect }
-    public enum CommandKind { NewRun, Spin, Deploy, Recall, Recycle, Merge, StartWave, NextWave, ChooseReward, Aim, CancelAim, Focus, Protect, Pause, SetSpeed }
+    public enum CommandKind { NewRun, Spin, Deploy, Recall, Recycle, Merge, StartWave, NextWave, ChooseReward, Aim, CancelAim, Focus, Protect, Pause, SetSpeed, RefreshRecruitment, BuyRecruit, BuyPopulationExperience }
 
     public sealed class BattleCommand
     {
@@ -21,6 +21,7 @@ namespace LittleGame.Combat
         public AimKind Aim;
         public bool Flag;
         public int Speed = 1;
+        public int Slot;
     }
 
     public sealed class CommandResult
@@ -129,12 +130,15 @@ namespace LittleGame.Combat
 
     public sealed class WaveSpawn { public string MonsterId; public int Lane, Batch, Star = 1; public float At; }
     public sealed class StormZone { public int Source, Lane; public float X, Z, Remaining, UntilTick, Damage, Radius; }
-    public sealed class SaveTroop { public int Id, Star, Lane, Row; public float HomeX, HomeZ; public bool HasHomePos; public TroopKind Kind; public SkillBranch Branch; public string HeroId; }
+    public sealed class SaveTroop { public int Id, Star, Lane, Row; public float HomeX, HomeZ, Hp; public bool HasHomePos; public TroopKind Kind; public SkillBranch Branch; public string HeroId; }
 
     public sealed class RunSave
     {
         public List<HeroDamageRecord> DamageStatistics = new List<HeroDamageRecord>();
-        public int Version = 5, Seed, Wave, Spins, Misses, SpinCount, NextId, Speed;
+        public int Version = 7, Seed, Wave, Spins, Misses, SpinCount, NextId, Speed;
+        public int Gold, ShopRevision, FreeRecruitRefreshes;
+        public string[] RecruitOffers;
+        public float RecruitRevealRemaining;
         public int MaxDeployed = 6, PopExp;
         public float MarchDistance;
         public uint RandomState;

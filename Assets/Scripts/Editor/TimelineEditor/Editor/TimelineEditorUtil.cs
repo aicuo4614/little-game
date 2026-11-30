@@ -110,7 +110,7 @@ public static class TimelineEditorUtil
             EditorGUI.indentLevel--;
             EditorGUI.EndDisabledGroup();
 
-            pointData.UseOriginalScale = EditorGUILayout.Toggle("重置缩放", pointData.UseOriginalScale);
+            pointData.UseOriginalScale = EditorGUILayout.Toggle("独立世界缩放", pointData.UseOriginalScale);
             if (EditorGUI.EndChangeCheck())
             {
                 isBigChange = true;
@@ -121,7 +121,7 @@ public static class TimelineEditorUtil
             }
 
             DrawStableHelp(
-                "勾选「重置旋转」：从 (0,0,0) 起算再叠相对欧拉；勾选「重置缩放」：从 (1,1,1) 起算再乘相对缩放。"
+                "勾选「重置旋转」：从 (0,0,0) 起算再叠相对欧拉。「独立世界缩放」忽略角色和挂点缩放；关闭时乘挂点世界缩放。两者仍会乘特效内部子节点的缩放。"
                 + (pointData.UseOriginalRotation
                     ? "「叠加角色朝向」勾选时：最终旋转 = (0,0,0) * 作用角色Y朝向 * 相对欧拉。"
                     : string.Empty));
@@ -151,7 +151,7 @@ public static class TimelineEditorUtil
         }
 
         pointData.OffsetScale = EditorGUILayout.Vector3Field(
-            pointData.UseOriginalScale && showUseOriginalOptions ? "缩放(从1乘)" : "缩放",
+            pointData.UseOriginalScale && showUseOriginalOptions ? "世界缩放倍率" : "挂点缩放倍率",
             pointData.OffsetScale);
         if (EditorGUI.EndChangeCheck())
         {

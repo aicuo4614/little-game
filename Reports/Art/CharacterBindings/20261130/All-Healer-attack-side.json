@@ -1,0 +1,234 @@
+{
+  "imagePath": "E:\\Project\\little-game\\Reports\\Art\\CharacterBindings\\20261130\\All-Healer-attack-side.png",
+  "width": 720,
+  "height": 900,
+  "clip": "Healer_Attack",
+  "time": 0.65,
+  "yaw": 90.0,
+  "nodes": [
+    {
+      "nodeType": "Root",
+      "node": {
+        "path": "Node_Root",
+        "parentPath": "",
+        "parentPosition": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localPosition": [
+          0.0,
+          0.02,
+          0.0
+        ],
+        "localEuler": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.02,
+          0.0
+        ]
+      },
+      "pixel": [
+        371.698822,
+        769.8042
+      ],
+      "visible": true
+    },
+    {
+      "nodeType": "BodyCenter",
+      "node": {
+        "path": "RigPelvis/RigSpine1/RigSpine2/RigRibcage/Node_BodyCenter",
+        "parentPath": "RigPelvis/RigSpine1/RigSpine2/RigRibcage",
+        "parentPosition": [
+          -1.14990719E-08,
+          2.00836945,
+          0.0179112
+        ],
+        "localPosition": [
+          0.0272595286,
+          -0.00108995126,
+          1.1744693E-09
+        ],
+        "localEuler": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          -1.10277876E-08,
+          1.98135817,
+          0.0217398964
+        ]
+      },
+      "pixel": [
+        377.509979,
+        248.1274
+      ],
+      "visible": true
+    },
+    {
+      "nodeType": "Spine",
+      "node": {
+        "path": "RigPelvis/RigSpine1/Node_Spine",
+        "parentPath": "RigPelvis/RigSpine1",
+        "parentPosition": [
+          -2.34690267E-09,
+          1.93887722,
+          0.0277591143
+        ],
+        "localPosition": [
+          -0.00205437234,
+          -0.00419339351,
+          1.10170773E-09
+        ],
+        "localEuler": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          -4.66225369E-09,
+          1.94049656,
+          0.0233793035
+        ]
+      },
+      "pixel": [
+        377.948181,
+        258.9957
+      ],
+      "visible": true
+    },
+    {
+      "nodeType": "Head",
+      "node": {
+        "path": "RigPelvis/RigSpine1/RigSpine2/RigRibcage/RigNeck/RigHead 1/Node_Head",
+        "parentPath": "RigPelvis/RigSpine1/RigSpine2/RigRibcage/RigNeck/RigHead 1",
+        "parentPosition": [
+          2.648893E-05,
+          2.049342,
+          0.00652747974
+        ],
+        "localPosition": [
+          -0.103224918,
+          0.0004369928,
+          0.0001375357
+        ],
+        "localEuler": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          8.267395E-06,
+          2.1376152,
+          -0.0469833165
+        ]
+      },
+      "pixel": [
+        359.139984,
+        206.5669
+      ],
+      "visible": true
+    },
+    {
+      "nodeType": "LeftHand",
+      "node": {
+        "path": "RigPelvis/RigSpine1/RigSpine2/RigRibcage/RigLArm1/RigLArm2/RigLArmPalm/Node_LeftHand",
+        "parentPath": "RigPelvis/RigSpine1/RigSpine2/RigRibcage/RigLArm1/RigLArm2/RigLArmPalm",
+        "parentPosition": [
+          -0.125545412,
+          1.97604179,
+          0.0538299829
+        ],
+        "localPosition": [
+          -0.00561053026,
+          1.78934424E-05,
+          0.0139112929
+        ],
+        "localEuler": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          -0.118796863,
+          1.98247111,
+          0.06558249
+        ]
+      },
+      "pixel": [
+        389.229248,
+        244.671646
+      ],
+      "visible": true
+    },
+    {
+      "nodeType": "RightHand",
+      "node": {
+        "path": "RigPelvis/RigSpine1/RigSpine2/RigRibcage/RigRArm1/RigRArm2/RigRArmPalm/Node_RightHand",
+        "parentPath": "RigPelvis/RigSpine1/RigSpine2/RigRibcage/RigRArm1/RigRArm2/RigRArmPalm",
+        "parentPosition": [
+          0.1220953,
+          1.98282027,
+          0.0495976359
+        ],
+        "localPosition": [
+          -0.0050564236,
+          -0.00136279117,
+          -0.0140560716
+        ],
+        "localEuler": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.119338021,
+          1.99433517,
+          0.0588065535
+        ]
+      },
+      "pixel": [
+        387.418,
+        247.84996
+      ],
+      "visible": true
+    },
+    {
+      "nodeType": "Custom1",
+      "node": {
+        "path": "RigPelvis/RigSpine1/RigSpine2/RigRibcage/RigRArm1/RigRArm2/RigRArmPalm/Node_CastPoint",
+        "parentPath": "RigPelvis/RigSpine1/RigSpine2/RigRibcage/RigRArm1/RigRArm2/RigRArmPalm",
+        "parentPosition": [
+          0.1220953,
+          1.98282027,
+          0.0495976359
+        ],
+        "localPosition": [
+          -0.0219111,
+          -0.005905305,
+          -0.060909722
+        ],
+        "localEuler": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.110146962,
+          2.03271842,
+          0.0895028561
+        ]
+      },
+      "pixel": [
+        395.62326,
+        237.396423
+      ],
+      "visible": true
+    }
+  ]
+}

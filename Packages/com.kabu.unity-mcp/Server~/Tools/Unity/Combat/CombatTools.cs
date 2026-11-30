@@ -52,16 +52,24 @@ public sealed class CombatTools(UnityWebSocketHub hub)
     [Description("正常重开军团远征，清空本局军团与奖励；seed固定可复现。不是跳波或数值调试。")]
     public Task<CallToolResult> Restart(int seed = 173) => Send("restart", new { seed });
 
-    [McpServerTool(Name = "unity_combat_spin")]
-    [Description("正常转盘招募一次，每波3次或援军令4次，十字中线三同后随机发放对应职业英雄，连续两空后下次保底。")]
-    public Task<CallToolResult> Spin() => Send("spin", new { });
+    [McpServerTool(Name = "unity_combat_refresh_recruitment")]
+    [Description("准备阶段花金币刷新独立英雄卡，没有三同和空转；揭晓期间禁止重复操作。")]
+    public Task<CallToolResult> RefreshRecruitment() => Send("refresh_recruitment", new { });
+
+    [McpServerTool(Name = "unity_combat_buy_recruit")]
+    [Description("点击slot(0..2)按卡面价格招募英雄进入候补；军团全空时首名自动上场。")]
+    public Task<CallToolResult> BuyRecruit(int slot) => Send("buy_recruit", new { slot });
+
+    [McpServerTool(Name = "unity_combat_buy_population_experience")]
+    [Description("准备阶段购买人口经验，统一金币和等级上限校验。")]
+    public Task<CallToolResult> BuyPopulationExperience() => Send("buy_population_experience", new { });
 
     [McpServerTool(Name = "unity_combat_deploy")]
     [Description("准备阶段将军团部署到lane/row各0到2的阵位，占用格交换；与玩家拖动共用规则。")]
     public Task<CallToolResult> Deploy(int unitId, int lane, int row) => Send("deploy", new { unitId, lane, row });
 
     [McpServerTool(Name = "unity_combat_merge")]
-    [Description("三个同名同星英雄合成，unitId为宿主，另外两名消耗；最高三星。")]
+    [Description("仅场上三名存活同名同星英雄合成，unitId为宿主；部署即自动触发，禁止消耗候补绕过部署，最高三星。")]
     public Task<CallToolResult> Merge(int unitId, int otherId, int thirdId) => Send("merge", new { unitId, otherId, thirdId });
 
     [McpServerTool(Name = "unity_combat_get_definitions", ReadOnly = true)]
@@ -69,11 +77,11 @@ public sealed class CombatTools(UnityWebSocketHub hub)
     public Task<CallToolResult> Definitions() => Send("get_definitions", new { }, false);
 
     [McpServerTool(Name = "unity_combat_start_wave")]
-    [Description("双方以0法力开战，第一小波立即出怪，后续按配表间隔入场。未使用转盘次数放弃，未处理暂存会拒绝。")]
+    [Description("双方以0法力开战，第一小波立即出怪，后续按配表间隔入场。招募弹窗关闭后开战，未处理暂存会拒绝。")]
     public Task<CallToolResult> StartWave() => Send("start_wave", new { });
 
     [McpServerTool(Name = "unity_combat_next_wave")]
-    [Description("波后正常进入下一波，恢复军团生命和招募次数；不能跳过战斗或奖励。")]
+    [Description("波后正常进入下一波，不回血、阵亡离队不复活；状态和技能冷却重置、法力归零、生成本波英雄卡；不能跳过战斗或奖励。")]
     public Task<CallToolResult> NextWave() => Send("next_wave", new { });
 
     [McpServerTool(Name = "unity_combat_choose_reward")]

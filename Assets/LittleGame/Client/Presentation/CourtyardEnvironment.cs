@@ -23,6 +23,7 @@ namespace LittleGame.Client
         private readonly List<Transform> farChunks = new List<Transform>();
         private readonly List<Material> materials = new List<Material>();
         private readonly List<Mesh> combinedMeshes = new List<Mesh>();
+        private Transform roadsideLandmarks;
         private Material stone, pale, dark, earth, moss, blue, floorA, floorB, forest;
         private float currentScrollSpeed;
         private float scrollTotal;
@@ -84,6 +85,7 @@ namespace LittleGame.Client
             // 入口与来路的轮廓留在路肩，保证整幅交战路面清楚。
             var root = new GameObject("RoadsideLandmarks").transform;
             root.SetParent(transform, false);
+            roadsideLandmarks = root;
             Place(root, "pillar_bottom", new Vector3(-5.65f, 0f, -3.72f), new Vector3(1.1f, .36f, .58f), stone, true);
             Place(root, "Rock_1", new Vector3(-5.42f, 0f, -4.17f), new Vector3(.66f, .36f, .57f), dark);
             Place(root, "pillar", new Vector3(5.62f, 0f, 3.22f), new Vector3(1.05f, 2.5f, .92f), pale, true);
@@ -158,6 +160,9 @@ namespace LittleGame.Client
             scrollTotal += roadMove;
             // 道路随行军向 -X 流动；远景按 0.45x 视差同时响应行军滚动与相机跟随偏移
             ScrollGroup(roadChunks, roadMove, cameraCenterX);
+            // 路肩地标属于地面；过波行军时与道路同速离场，不能固定在战场留下悬停石柱。
+            // 这是起始路段的单次地标，不按循环路块宽度重新刷回。
+            if (roadsideLandmarks != null) roadsideLandmarks.localPosition += Vector3.left * roadMove;
             float farMove = roadMove * FarParallaxFactor - cameraDeltaX * (1f - FarParallaxFactor);
             ScrollGroup(farChunks, farMove, cameraCenterX);
         }
@@ -185,6 +190,15 @@ namespace LittleGame.Client
             chunkCount = roadChunks.Count,
             scrollSpeed = Math.Round(currentScrollSpeed, 2),
             scrollOffset = Math.Round(scrollTotal, 2),
+            roadsideLandmarks = new
+            {
+                mode = "scroll_with_road_once",
+                offsetX = roadsideLandmarks != null ? roadsideLandmarks.localPosition.x : 0f,
+                batches = roadsideLandmarks != null ? roadsideLandmarks.GetComponentsInChildren<MeshRenderer>().Select(r => new
+                {
+                    name = r.name, material = r.sharedMaterial != null ? r.sharedMaterial.name : "missing"
+                }).ToArray() : null
+            },
             modelInstances,
             missingModels,
             shader = stone.shader.name,

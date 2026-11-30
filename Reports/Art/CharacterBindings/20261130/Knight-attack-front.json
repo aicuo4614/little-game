@@ -1,0 +1,199 @@
+{
+  "imagePath": "E:\\Project\\little-game\\Reports\\Art\\CharacterBindings\\20261130\\Knight-attack-front.png",
+  "width": 720,
+  "height": 900,
+  "clip": "Knight_Attack",
+  "time": 0.55,
+  "yaw": 0.0,
+  "nodes": [
+    {
+      "nodeType": "Root",
+      "node": {
+        "path": "Rig_Medium/root/Node_Root",
+        "parentPath": "Rig_Medium/root",
+        "localPosition": [
+          0.0,
+          0.02,
+          0.0
+        ],
+        "localEuler": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0,
+          0.02,
+          5.551115E-17
+        ]
+      },
+      "pixel": [
+        365.00354,
+        667.910034
+      ],
+      "visible": true
+    },
+    {
+      "nodeType": "BodyCenter",
+      "node": {
+        "path": "Rig_Medium/root/hips/spine/chest/Node_BodyCenter",
+        "parentPath": "Rig_Medium/root/hips/spine/chest",
+        "localPosition": [
+          0.0,
+          -0.08,
+          0.03
+        ],
+        "localEuler": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0264733471,
+          0.871646762,
+          0.10801056
+        ]
+      },
+      "pixel": [
+        359.9055,
+        506.788574
+      ],
+      "visible": true
+    },
+    {
+      "nodeType": "Spine",
+      "node": {
+        "path": "Rig_Medium/root/hips/spine/Node_Spine",
+        "parentPath": "Rig_Medium/root/hips/spine",
+        "localPosition": [
+          0.0,
+          0.15,
+          0.0
+        ],
+        "localEuler": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.0071571325,
+          0.7324761,
+          0.06132111
+        ]
+      },
+      "pixel": [
+        363.625275,
+        532.5616
+      ],
+      "visible": true
+    },
+    {
+      "nodeType": "Head",
+      "node": {
+        "path": "Rig_Medium/root/hips/spine/chest/head/Node_Head",
+        "parentPath": "Rig_Medium/root/hips/spine/chest/head",
+        "localPosition": [
+          0.0,
+          0.43,
+          0.02
+        ],
+        "localEuler": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.07522897,
+          1.64324915,
+          0.199977428
+        ]
+      },
+      "pixel": [
+        350.5164,
+        360.697662
+      ],
+      "visible": true
+    },
+    {
+      "nodeType": "LeftHand",
+      "node": {
+        "path": "Rig_Medium/root/hips/spine/chest/upperarm.l/lowerarm.l/wrist.l/hand.l/handslot.l/Node_LeftHand",
+        "parentPath": "Rig_Medium/root/hips/spine/chest/upperarm.l/lowerarm.l/wrist.l/hand.l/handslot.l",
+        "localPosition": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localEuler": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          -0.673144,
+          0.754438162,
+          0.3172197
+        ]
+      },
+      "pixel": [
+        494.633667,
+        533.2567
+      ],
+      "visible": true
+    },
+    {
+      "nodeType": "RightHand",
+      "node": {
+        "path": "Rig_Medium/root/hips/spine/chest/upperarm.r/lowerarm.r/wrist.r/hand.r/handslot.r/Node_RightHand",
+        "parentPath": "Rig_Medium/root/hips/spine/chest/upperarm.r/lowerarm.r/wrist.r/hand.r/handslot.r",
+        "localPosition": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localEuler": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.794459343,
+          0.8536699,
+          -0.0149675207
+        ]
+      },
+      "pixel": [
+        212.011246,
+        507.8768
+      ],
+      "visible": true
+    },
+    {
+      "nodeType": "Custom1",
+      "node": {
+        "path": "Rig_Medium/root/hips/spine/chest/upperarm.r/lowerarm.r/wrist.r/hand.r/handslot.r/Node_CastPoint",
+        "parentPath": "Rig_Medium/root/hips/spine/chest/upperarm.r/lowerarm.r/wrist.r/hand.r/handslot.r",
+        "localPosition": [
+          0.0,
+          0.0,
+          0.08
+        ],
+        "localEuler": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          0.8071502,
+          0.9326134,
+          -0.01759282
+        ]
+      },
+      "pixel": [
+        209.567322,
+        492.6995
+      ],
+      "visible": true
+    }
+  ]
+}

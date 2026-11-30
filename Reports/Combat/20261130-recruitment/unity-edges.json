@@ -1,0 +1,6241 @@
+{
+  "hint": {
+    "width": 540,
+    "height": 960,
+    "selected": 0,
+    "modal": true,
+    "skin": {
+      "theme": "fantasy-rpg-indigo-gold",
+      "loadedSprites": 15,
+      "missingSprites": 0
+    },
+    "recruitment": {
+      "dockAlwaysVisible": true,
+      "battleControls": "persistent_tiles_no_pause_or_speed",
+      "open": true,
+      "visibility": 1.0,
+      "revealing": false,
+      "shadeAlpha": 0.55,
+      "modal": {
+        "minX": 0.07,
+        "minY": 0.34,
+        "width": 0.86,
+        "height": 0.395
+      },
+      "reserveTile": {
+        "minX": 0.025,
+        "minY": 0.205,
+        "width": 0.95,
+        "height": 0.09
+      }
+    },
+    "panels": {
+      "damageScope": "wave",
+      "layout": {
+        "headerBottom": 0.85,
+        "damageTop": 0.85,
+        "damageWidth": 0.311126977,
+        "damageAreaRatio": 0.49999997,
+        "synergyTop": 0.85
+      },
+      "damageRows": [
+        {
+          "visible": false,
+          "hero": "Mage",
+          "value": "475"
+        },
+        {
+          "visible": false,
+          "hero": "Rogue",
+          "value": "426"
+        },
+        {
+          "visible": false,
+          "hero": "Ranger",
+          "value": "350"
+        },
+        {
+          "visible": false,
+          "hero": "Knight",
+          "value": "247"
+        },
+        {
+          "visible": false,
+          "hero": "Skeleton_Warrior",
+          "value": "77"
+        },
+        {
+          "visible": false,
+          "hero": "Helmet",
+          "value": ""
+        },
+        {
+          "visible": false,
+          "hero": "Helmet",
+          "value": ""
+        },
+        {
+          "visible": false,
+          "hero": "Helmet",
+          "value": ""
+        }
+      ],
+      "synergies": [
+        {
+          "visible": true,
+          "count": "1/2"
+        },
+        {
+          "visible": true,
+          "count": "1/2"
+        },
+        {
+          "visible": false,
+          "count": "2/2"
+        },
+        {
+          "visible": false,
+          "count": "1/2"
+        },
+        {
+          "visible": false,
+          "count": "1/2"
+        },
+        {
+          "visible": false,
+          "count": "1/2"
+        },
+        {
+          "visible": false,
+          "count": ""
+        },
+        {
+          "visible": false,
+          "count": ""
+        }
+      ],
+      "progress": 0.0,
+      "population": "1/3"
+    },
+    "tip": {
+      "text": "英雄已进入候补军团",
+      "isError": false,
+      "active": true
+    },
+    "reserveDropArea": {
+      "x": 0.5,
+      "y": 0.25
+    },
+    "recruitAnimating": false,
+    "buttons": [
+      {
+        "id": "damage_wave",
+        "unitId": 0,
+        "x": 0.844882965,
+        "y": 0.826500058,
+        "width": 0.0622253977,
+        "height": 0.04699993
+      },
+      {
+        "id": "damage_run",
+        "unitId": 0,
+        "x": 0.9133309,
+        "y": 0.826500058,
+        "width": 0.06222534,
+        "height": 0.04699993
+      },
+      {
+        "id": "restart",
+        "unitId": 0,
+        "x": 0.8925,
+        "y": 0.967,
+        "width": 0.144999981,
+        "height": 0.0460000373
+      },
+      {
+        "id": "unit_2",
+        "unitId": 2,
+        "x": 0.2758,
+        "y": 0.24954997,
+        "width": 0.11209999,
+        "height": 0.06569999
+      },
+      {
+        "id": "recruit_open",
+        "unitId": 0,
+        "x": 0.5,
+        "y": 0.1575,
+        "width": 0.95,
+        "height": 0.06099999
+      },
+      {
+        "id": "population_buy",
+        "unitId": 0,
+        "x": 0.2575,
+        "y": 0.06849996,
+        "width": 0.465000033,
+        "height": 0.08500001
+      },
+      {
+        "id": "start_wave",
+        "unitId": 0,
+        "x": 0.7425,
+        "y": 0.06849996,
+        "width": 0.465,
+        "height": 0.08500001
+      },
+      {
+        "id": "shop_backdrop",
+        "unitId": 0,
+        "x": 0.5,
+        "y": 0.5,
+        "width": 1.0,
+        "height": 1.0
+      },
+      {
+        "id": "shop_surface",
+        "unitId": 0,
+        "x": 0.50000006,
+        "y": 0.5375,
+        "width": 0.8600001,
+        "height": 0.39500007
+      },
+      {
+        "id": "shop_close",
+        "unitId": 0,
+        "x": 0.8440001,
+        "y": 0.6876,
+        "width": 0.086,
+        "height": 0.0553000122
+      },
+      {
+        "id": "shop_buy_2",
+        "unitId": 0,
+        "x": 0.758000135,
+        "y": 0.5296,
+        "width": 0.240800023,
+        "height": 0.1817
+      },
+      {
+        "id": "shop_refresh",
+        "unitId": 0,
+        "x": 0.306500018,
+        "y": 0.395299971,
+        "width": 0.369800031,
+        "height": 0.05135002
+      },
+      {
+        "id": "shop_hide",
+        "unitId": 0,
+        "x": 0.6935001,
+        "y": 0.395299971,
+        "width": 0.3698001,
+        "height": 0.05135002
+      }
+    ],
+    "cells": [
+      {
+        "lane": 0,
+        "row": 0,
+        "x": 0.373015881,
+        "y": 0.5665267
+      },
+      {
+        "lane": 0,
+        "row": 1,
+        "x": 0.223356038,
+        "y": 0.5665267
+      },
+      {
+        "lane": 0,
+        "row": 2,
+        "x": 0.0736961961,
+        "y": 0.5665267
+      },
+      {
+        "lane": 1,
+        "row": 0,
+        "x": 0.373015881,
+        "y": 0.511679769
+      },
+      {
+        "lane": 1,
+        "row": 1,
+        "x": 0.223356038,
+        "y": 0.511679769
+      },
+      {
+        "lane": 1,
+        "row": 2,
+        "x": 0.0736961961,
+        "y": 0.511679769
+      },
+      {
+        "lane": 2,
+        "row": 0,
+        "x": 0.373015881,
+        "y": 0.456832856
+      },
+      {
+        "lane": 2,
+        "row": 1,
+        "x": 0.223356038,
+        "y": 0.456832856
+      },
+      {
+        "lane": 2,
+        "row": 2,
+        "x": 0.0736961961,
+        "y": 0.456832856
+      }
+    ],
+    "troops": [
+      {
+        "id": 1,
+        "x": 0.373015881,
+        "y": 0.528911948
+      }
+    ],
+    "enemies": [],
+    "camera": {
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1.0,
+      "height": 1.0
+    },
+    "message": "英雄已进入候补军团",
+    "presentation": {
+      "framework": {
+        "resourceMode": "EditorSimulateMode",
+        "aotStarted": true,
+        "mainLaunched": true,
+        "mvcInitialized": true,
+        "battleModuleOpen": true,
+        "qualityInitialized": true,
+        "qualityTier": "HighFidelity",
+        "packages": [
+          {
+            "name": "LaunchPackage",
+            "manifestReady": true
+          },
+          {
+            "name": "CodePackage",
+            "manifestReady": true
+          },
+          {
+            "name": "MainPackage",
+            "manifestReady": true
+          },
+          {
+            "name": "ModulePackage",
+            "manifestReady": true
+          },
+          {
+            "name": "UnitPackage",
+            "manifestReady": true
+          },
+          {
+            "name": "EffectPackage",
+            "manifestReady": true
+          },
+          {
+            "name": "ScenePackage",
+            "manifestReady": true
+          }
+        ],
+        "resourceEntries": [
+          {
+            "Key": "ModulePackage|SOConfig/QualitySOConfig",
+            "PackageName": "ModulePackage",
+            "Path": "SOConfig/QualitySOConfig",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Grunt/Grunt",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Grunt/Grunt",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Runner/Runner",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Runner/Runner",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Armored/Armored",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Armored/Armored",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Giant/Giant",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Giant/Giant",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Healer/Healer",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Healer/Healer",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Knight/Knight",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Knight/Knight",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Skeleton_Warrior/Skeleton_Warrior",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Skeleton_Warrior/Skeleton_Warrior",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Ranger/Ranger",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Ranger/Ranger",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Skeleton_Minion/Skeleton_Minion",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Skeleton_Minion/Skeleton_Minion",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Mage/Mage",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Mage/Mage",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Skeleton_Mage/Skeleton_Mage",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Skeleton_Mage/Skeleton_Mage",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Rogue/Rogue",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Rogue/Rogue",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Skeleton_Rogue/Skeleton_Rogue",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Skeleton_Rogue/Skeleton_Rogue",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_enemy_hit",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_enemy_hit",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_hit_enemy",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_hit_enemy",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_shield_bash",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_shield_bash",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_hit_heavy",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_hit_heavy",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_boss_slam_wave",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_boss_slam_wave",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_boss_slam_burst",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_boss_slam_burst",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_boss_charge",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_boss_charge",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_heal_ring",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_heal_ring",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_heal_orb",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_heal_orb",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_freeze_ring",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_freeze_ring",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_ice_lance",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_ice_lance",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_hit_ice",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_hit_ice",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_shield_slash",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_shield_slash",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_hit_physical",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_hit_physical",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_pierce_flash",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_pierce_flash",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_arrow_basic",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_arrow_basic",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_hit_arrow",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_hit_arrow",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_wind_burst",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_wind_burst",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_arrow_wind",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_arrow_wind",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_hit_wind",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_hit_wind",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_lightning_orb",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_lightning_orb",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_hit_lightning",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_hit_lightning",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_storm_zone",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_storm_zone",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_lightning_strike",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_lightning_strike",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_freeze_aura",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_freeze_aura",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_ice_shard",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_ice_shard",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_level_up",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_level_up",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Appearance/Knight",
+            "PackageName": "UnitPackage",
+            "Path": "Appearance/Knight",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Portrait/Mage",
+            "PackageName": "UnitPackage",
+            "Path": "Portrait/Mage",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Portrait/Rogue",
+            "PackageName": "UnitPackage",
+            "Path": "Portrait/Rogue",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Portrait/Ranger",
+            "PackageName": "UnitPackage",
+            "Path": "Portrait/Ranger",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Portrait/Knight",
+            "PackageName": "UnitPackage",
+            "Path": "Portrait/Knight",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Portrait/Skeleton_Warrior",
+            "PackageName": "UnitPackage",
+            "Path": "Portrait/Skeleton_Warrior",
+            "RefCount": 1,
+            "HandleValid": true
+          }
+        ],
+        "navigation": {
+          "backend": "unity_navmesh_agent_attack_slots",
+          "agents": 0,
+          "pooled": 0,
+          "pathRequests": 0,
+          "failedPaths": 0,
+          "buildMs": 7.2262,
+          "nativeAvoidance": "HighQualityRVO",
+          "meshTypes": 5,
+          "actors": []
+        },
+        "pool": {
+          "active": 1,
+          "idle": 41,
+          "prefabCount": 40,
+          "created": 42,
+          "reused": 6,
+          "prewarm": {
+            "ready": true,
+            "elapsedMs": 26.7328,
+            "models": [
+              "Grunt",
+              "Runner",
+              "Armored",
+              "Giant",
+              "Healer",
+              "Knight",
+              "Skeleton_Warrior",
+              "Ranger",
+              "Skeleton_Minion",
+              "Mage",
+              "Skeleton_Mage",
+              "Rogue",
+              "Skeleton_Rogue"
+            ],
+            "timelines": [
+              "enemy_melee_basic",
+              "shield_skill",
+              "giant_slam",
+              "giant_telegraph",
+              "healer_heal",
+              "frost_freeze",
+              "shield_basic",
+              "archer_basic",
+              "archer_skill",
+              "storm_basic",
+              "storm_pool",
+              "frost_basic",
+              "unit_upgrade"
+            ],
+            "effects": [
+              "fx_enemy_hit",
+              "fx_hit_enemy",
+              "fx_shield_bash",
+              "fx_hit_heavy",
+              "fx_boss_slam_wave",
+              "fx_boss_slam_burst",
+              "fx_boss_charge",
+              "fx_heal_ring",
+              "fx_heal_orb",
+              "fx_freeze_ring",
+              "fx_ice_lance",
+              "fx_hit_ice",
+              "fx_shield_slash",
+              "fx_hit_physical",
+              "fx_pierce_flash",
+              "fx_arrow_basic",
+              "fx_hit_arrow",
+              "fx_wind_burst",
+              "fx_arrow_wind",
+              "fx_hit_wind",
+              "fx_lightning_orb",
+              "fx_hit_lightning",
+              "fx_storm_zone",
+              "fx_lightning_strike",
+              "fx_freeze_aura",
+              "fx_ice_shard",
+              "fx_level_up"
+            ],
+            "instancesPerPrefab": 1
+          }
+        },
+        "windows": [
+          {
+            "name": "BattleWindow",
+            "opened": true
+          }
+        ],
+        "note": "这是当前 Unity 宿主的资源与框架状态；Editor 的 DLL 使用编译程序集，不代表手机 HybridCLR 注入通过"
+      },
+      "architecture": "Demo-Aligned:AOT->MainHotUpdate->MVC->ModuleMgr->BattleModule->BattleView(9 Controls)->BattleUnit(7 Controls+FSM)",
+      "cameraX": 0.25,
+      "cameraYaw": 0.0,
+      "cameraMode": "fixed-heading-horizontal-follow",
+      "cameraPitch": 30.0000019,
+      "orthographicSize": 9.8,
+      "cameraAspect": 0.5625,
+      "cameraBaseX": 0.25,
+      "cameraMaxX": 1.65,
+      "cameraRig": "CameraFollowRig->CameraRotatePivot->ShakeTrans->CombatCamera",
+      "environment": {
+        "theme": "kaykit-forest-ruins-road-horizontal",
+        "infiniteScrolling": true,
+        "entrance": "roadside-ruined-gate",
+        "chunkCount": 5,
+        "scrollSpeed": 1.73,
+        "scrollOffset": 3.85,
+        "modelInstances": 464,
+        "missingModels": 0,
+        "shader": "Scene/Simple",
+        "shaderSupported": true,
+        "renderers": 57,
+        "staticBatchedRenderers": 3,
+        "colliders": 0,
+        "missingMaterials": 0,
+        "note": "无限横向循环遗迹大道（含远景视差），无城墙无栅栏，不添加玩法碰撞"
+      },
+      "skillTimeline": {
+        "engine": "shared:TimelinePlayback/TimelinePlayer",
+        "loadedTimelines": 16,
+        "loadedBindings": 18,
+        "activeCount": 0,
+        "totalPlayed": 0,
+        "totalCancelled": 0,
+        "lastPlayedId": "",
+        "active": []
+      },
+      "actors": [
+        {
+          "id": 1,
+          "role": "Knight",
+          "model": "Unit_Knight",
+          "active": true,
+          "x": -1.15,
+          "z": 0.0,
+          "facingYaw": 90.0,
+          "movementSpeed": -1.0,
+          "motionPaused": false,
+          "forceWalk": true,
+          "fsmState": "Move",
+          "hasAnimator": true,
+          "hasUnitMono": true,
+          "hitStopped": false,
+          "groundMarkers": [
+            {
+              "name": "StatusRing",
+              "active": false
+            }
+          ],
+          "action": "Walk",
+          "actionTime": 1.11282051,
+          "animationPlaying": true,
+          "renderers": [
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            },
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            },
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            },
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            },
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            },
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            },
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            },
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            },
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            }
+          ],
+          "bonePose": [
+            {
+              "name": "root",
+              "x": -2.18556924e-08,
+              "y": -1.19209275e-07,
+              "z": 2.60540135e-15,
+              "w": 1.0
+            },
+            {
+              "name": "hips",
+              "x": 0.1366694,
+              "y": 1.180907e-07,
+              "z": -1.629226e-08,
+              "w": 0.990616739
+            },
+            {
+              "name": "spine",
+              "x": 0.03635618,
+              "y": -7.10073e-15,
+              "z": 2.58326255e-16,
+              "w": 0.9993389
+            },
+            {
+              "name": "chest",
+              "x": -0.0331214853,
+              "y": -0.00298141479,
+              "z": -0.01089052,
+              "w": 0.999387562
+            },
+            {
+              "name": "upperarm.l",
+              "x": -0.6520253,
+              "y": 0.229476526,
+              "z": 0.5869676,
+              "w": 0.421512276
+            },
+            {
+              "name": "lowerarm.l",
+              "x": -2.94461628e-08,
+              "y": 6.73873544e-08,
+              "z": 0.6101263,
+              "w": 0.792304158
+            },
+            {
+              "name": "wrist.l",
+              "x": 1.21396382e-09,
+              "y": 2.76742684e-10,
+              "z": -0.026658101,
+              "w": 0.999644637
+            },
+            {
+              "name": "hand.l",
+              "x": -0.0405845158,
+              "y": 0.448976427,
+              "z": 0.0553921238,
+              "w": 0.8909011
+            },
+            {
+              "name": "handslot.l",
+              "x": -0.05450545,
+              "y": -0.0545054264,
+              "z": 0.5391622,
+              "w": 0.838667035
+            },
+            {
+              "name": "upperarm.r",
+              "x": 0.6588309,
+              "y": 0.0235828068,
+              "z": 0.483947635,
+              "w": -0.5754827
+            },
+            {
+              "name": "lowerarm.r",
+              "x": -3.14718562e-09,
+              "y": -9.495378e-08,
+              "z": -0.619762957,
+              "w": 0.7847891
+            },
+            {
+              "name": "wrist.r",
+              "x": 1.21396415e-09,
+              "y": -2.76742879e-10,
+              "z": 0.026658101,
+              "w": 0.999644637
+            },
+            {
+              "name": "hand.r",
+              "x": -0.0884242356,
+              "y": -0.4214558,
+              "z": -0.3120759,
+              "w": 0.8468559
+            },
+            {
+              "name": "handslot.r",
+              "x": -0.0545054525,
+              "y": 0.0545054376,
+              "z": -0.5391622,
+              "w": 0.838667035
+            },
+            {
+              "name": "head",
+              "x": -0.0584858,
+              "y": -0.001759585,
+              "z": 0.000345227949,
+              "w": 0.998286664
+            },
+            {
+              "name": "upperleg.l",
+              "x": 0.9326465,
+              "y": 2.9538394e-09,
+              "z": -2.04333723e-08,
+              "w": -0.360791534
+            },
+            {
+              "name": "lowerleg.l",
+              "x": 0.001989709,
+              "y": -6.904274e-08,
+              "z": 1.36896827e-09,
+              "w": 0.999998033
+            },
+            {
+              "name": "foot.l",
+              "x": -0.5919453,
+              "y": -1.91318552e-08,
+              "z": 1.16925541e-07,
+              "w": 0.8059782
+            },
+            {
+              "name": "toes.l",
+              "x": -2.16714824e-08,
+              "y": 0.9002399,
+              "z": -0.435394347,
+              "w": -1.37432735e-07
+            },
+            {
+              "name": "upperleg.r",
+              "x": 0.7046629,
+              "y": -9.87835662e-08,
+              "z": -1.985398e-07,
+              "w": 0.7095423
+            },
+            {
+              "name": "lowerleg.r",
+              "x": 0.69792527,
+              "y": -3.91494765e-08,
+              "z": -2.76471525e-07,
+              "w": 0.7161706
+            },
+            {
+              "name": "foot.r",
+              "x": -0.4275076,
+              "y": -2.795961e-07,
+              "z": 1.27863828e-07,
+              "w": 0.9040118
+            },
+            {
+              "name": "toes.r",
+              "x": -1.27683162e-08,
+              "y": 0.92172873,
+              "z": -0.387835354,
+              "w": -1.39093075e-07
+            }
+          ],
+          "upperArm": [
+            {
+              "x": 305.0088,
+              "y": 274.4394,
+              "z": 160.067856
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "bench": {
+    "width": 540,
+    "height": 960,
+    "selected": 0,
+    "modal": false,
+    "skin": {
+      "theme": "fantasy-rpg-indigo-gold",
+      "loadedSprites": 15,
+      "missingSprites": 0
+    },
+    "recruitment": {
+      "dockAlwaysVisible": true,
+      "battleControls": "persistent_tiles_no_pause_or_speed",
+      "open": false,
+      "visibility": 0.0,
+      "revealing": false,
+      "shadeAlpha": 0.0,
+      "modal": {
+        "minX": 0.07,
+        "minY": 0.34,
+        "width": 0.86,
+        "height": 0.395
+      },
+      "reserveTile": {
+        "minX": 0.025,
+        "minY": 0.205,
+        "width": 0.95,
+        "height": 0.09
+      }
+    },
+    "panels": {
+      "damageScope": "wave",
+      "layout": {
+        "headerBottom": 0.85,
+        "damageTop": 0.85,
+        "damageWidth": 0.311126977,
+        "damageAreaRatio": 0.49999997,
+        "synergyTop": 0.85
+      },
+      "damageRows": [
+        {
+          "visible": false,
+          "hero": "Mage",
+          "value": "475"
+        },
+        {
+          "visible": false,
+          "hero": "Rogue",
+          "value": "426"
+        },
+        {
+          "visible": false,
+          "hero": "Ranger",
+          "value": "350"
+        },
+        {
+          "visible": false,
+          "hero": "Knight",
+          "value": "247"
+        },
+        {
+          "visible": false,
+          "hero": "Skeleton_Warrior",
+          "value": "77"
+        },
+        {
+          "visible": false,
+          "hero": "Helmet",
+          "value": ""
+        },
+        {
+          "visible": false,
+          "hero": "Helmet",
+          "value": ""
+        },
+        {
+          "visible": false,
+          "hero": "Helmet",
+          "value": ""
+        }
+      ],
+      "synergies": [
+        {
+          "visible": true,
+          "count": "1/2"
+        },
+        {
+          "visible": true,
+          "count": "1/2"
+        },
+        {
+          "visible": false,
+          "count": "2/2"
+        },
+        {
+          "visible": false,
+          "count": "1/2"
+        },
+        {
+          "visible": false,
+          "count": "1/2"
+        },
+        {
+          "visible": false,
+          "count": "1/2"
+        },
+        {
+          "visible": false,
+          "count": ""
+        },
+        {
+          "visible": false,
+          "count": ""
+        }
+      ],
+      "progress": 0.0,
+      "population": "1/3"
+    },
+    "tip": {
+      "text": "英雄已进入候补军团",
+      "isError": false,
+      "active": true
+    },
+    "reserveDropArea": {
+      "x": 0.5,
+      "y": 0.25
+    },
+    "recruitAnimating": false,
+    "buttons": [
+      {
+        "id": "damage_wave",
+        "unitId": 0,
+        "x": 0.844882965,
+        "y": 0.826500058,
+        "width": 0.0622253977,
+        "height": 0.04699993
+      },
+      {
+        "id": "damage_run",
+        "unitId": 0,
+        "x": 0.9133309,
+        "y": 0.826500058,
+        "width": 0.06222534,
+        "height": 0.04699993
+      },
+      {
+        "id": "restart",
+        "unitId": 0,
+        "x": 0.8925,
+        "y": 0.967,
+        "width": 0.144999981,
+        "height": 0.0460000373
+      },
+      {
+        "id": "unit_2",
+        "unitId": 2,
+        "x": 0.2758,
+        "y": 0.24954997,
+        "width": 0.11209999,
+        "height": 0.06569999
+      },
+      {
+        "id": "unit_3",
+        "unitId": 3,
+        "x": 0.3974,
+        "y": 0.24954997,
+        "width": 0.11210005,
+        "height": 0.06569999
+      },
+      {
+        "id": "recruit_open",
+        "unitId": 0,
+        "x": 0.5,
+        "y": 0.1575,
+        "width": 0.95,
+        "height": 0.06099999
+      },
+      {
+        "id": "population_buy",
+        "unitId": 0,
+        "x": 0.2575,
+        "y": 0.06849996,
+        "width": 0.465000033,
+        "height": 0.08500001
+      },
+      {
+        "id": "start_wave",
+        "unitId": 0,
+        "x": 0.7425,
+        "y": 0.06849996,
+        "width": 0.465,
+        "height": 0.08500001
+      }
+    ],
+    "cells": [
+      {
+        "lane": 0,
+        "row": 0,
+        "x": 0.373015881,
+        "y": 0.5665267
+      },
+      {
+        "lane": 0,
+        "row": 1,
+        "x": 0.223356038,
+        "y": 0.5665267
+      },
+      {
+        "lane": 0,
+        "row": 2,
+        "x": 0.0736961961,
+        "y": 0.5665267
+      },
+      {
+        "lane": 1,
+        "row": 0,
+        "x": 0.373015881,
+        "y": 0.511679769
+      },
+      {
+        "lane": 1,
+        "row": 1,
+        "x": 0.223356038,
+        "y": 0.511679769
+      },
+      {
+        "lane": 1,
+        "row": 2,
+        "x": 0.0736961961,
+        "y": 0.511679769
+      },
+      {
+        "lane": 2,
+        "row": 0,
+        "x": 0.373015881,
+        "y": 0.456832856
+      },
+      {
+        "lane": 2,
+        "row": 1,
+        "x": 0.223356038,
+        "y": 0.456832856
+      },
+      {
+        "lane": 2,
+        "row": 2,
+        "x": 0.0736961961,
+        "y": 0.456832856
+      }
+    ],
+    "troops": [
+      {
+        "id": 1,
+        "x": 0.373015881,
+        "y": 0.528911948
+      }
+    ],
+    "enemies": [],
+    "camera": {
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1.0,
+      "height": 1.0
+    },
+    "message": "英雄已进入候补军团",
+    "presentation": {
+      "framework": {
+        "resourceMode": "EditorSimulateMode",
+        "aotStarted": true,
+        "mainLaunched": true,
+        "mvcInitialized": true,
+        "battleModuleOpen": true,
+        "qualityInitialized": true,
+        "qualityTier": "HighFidelity",
+        "packages": [
+          {
+            "name": "LaunchPackage",
+            "manifestReady": true
+          },
+          {
+            "name": "CodePackage",
+            "manifestReady": true
+          },
+          {
+            "name": "MainPackage",
+            "manifestReady": true
+          },
+          {
+            "name": "ModulePackage",
+            "manifestReady": true
+          },
+          {
+            "name": "UnitPackage",
+            "manifestReady": true
+          },
+          {
+            "name": "EffectPackage",
+            "manifestReady": true
+          },
+          {
+            "name": "ScenePackage",
+            "manifestReady": true
+          }
+        ],
+        "resourceEntries": [
+          {
+            "Key": "ModulePackage|SOConfig/QualitySOConfig",
+            "PackageName": "ModulePackage",
+            "Path": "SOConfig/QualitySOConfig",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Grunt/Grunt",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Grunt/Grunt",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Runner/Runner",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Runner/Runner",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Armored/Armored",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Armored/Armored",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Giant/Giant",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Giant/Giant",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Healer/Healer",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Healer/Healer",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Knight/Knight",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Knight/Knight",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Skeleton_Warrior/Skeleton_Warrior",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Skeleton_Warrior/Skeleton_Warrior",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Ranger/Ranger",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Ranger/Ranger",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Skeleton_Minion/Skeleton_Minion",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Skeleton_Minion/Skeleton_Minion",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Mage/Mage",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Mage/Mage",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Skeleton_Mage/Skeleton_Mage",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Skeleton_Mage/Skeleton_Mage",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Rogue/Rogue",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Rogue/Rogue",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Skeleton_Rogue/Skeleton_Rogue",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Skeleton_Rogue/Skeleton_Rogue",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_enemy_hit",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_enemy_hit",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_hit_enemy",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_hit_enemy",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_shield_bash",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_shield_bash",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_hit_heavy",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_hit_heavy",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_boss_slam_wave",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_boss_slam_wave",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_boss_slam_burst",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_boss_slam_burst",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_boss_charge",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_boss_charge",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_heal_ring",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_heal_ring",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_heal_orb",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_heal_orb",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_freeze_ring",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_freeze_ring",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_ice_lance",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_ice_lance",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_hit_ice",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_hit_ice",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_shield_slash",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_shield_slash",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_hit_physical",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_hit_physical",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_pierce_flash",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_pierce_flash",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_arrow_basic",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_arrow_basic",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_hit_arrow",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_hit_arrow",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_wind_burst",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_wind_burst",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_arrow_wind",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_arrow_wind",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_hit_wind",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_hit_wind",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_lightning_orb",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_lightning_orb",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_hit_lightning",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_hit_lightning",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_storm_zone",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_storm_zone",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_lightning_strike",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_lightning_strike",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_freeze_aura",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_freeze_aura",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_ice_shard",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_ice_shard",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_level_up",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_level_up",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Appearance/Knight",
+            "PackageName": "UnitPackage",
+            "Path": "Appearance/Knight",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Portrait/Mage",
+            "PackageName": "UnitPackage",
+            "Path": "Portrait/Mage",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Portrait/Rogue",
+            "PackageName": "UnitPackage",
+            "Path": "Portrait/Rogue",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Portrait/Ranger",
+            "PackageName": "UnitPackage",
+            "Path": "Portrait/Ranger",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Portrait/Knight",
+            "PackageName": "UnitPackage",
+            "Path": "Portrait/Knight",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Portrait/Skeleton_Warrior",
+            "PackageName": "UnitPackage",
+            "Path": "Portrait/Skeleton_Warrior",
+            "RefCount": 1,
+            "HandleValid": true
+          }
+        ],
+        "navigation": {
+          "backend": "unity_navmesh_agent_attack_slots",
+          "agents": 0,
+          "pooled": 0,
+          "pathRequests": 0,
+          "failedPaths": 0,
+          "buildMs": 7.2262,
+          "nativeAvoidance": "HighQualityRVO",
+          "meshTypes": 5,
+          "actors": []
+        },
+        "pool": {
+          "active": 1,
+          "idle": 41,
+          "prefabCount": 40,
+          "created": 42,
+          "reused": 6,
+          "prewarm": {
+            "ready": true,
+            "elapsedMs": 26.7328,
+            "models": [
+              "Grunt",
+              "Runner",
+              "Armored",
+              "Giant",
+              "Healer",
+              "Knight",
+              "Skeleton_Warrior",
+              "Ranger",
+              "Skeleton_Minion",
+              "Mage",
+              "Skeleton_Mage",
+              "Rogue",
+              "Skeleton_Rogue"
+            ],
+            "timelines": [
+              "enemy_melee_basic",
+              "shield_skill",
+              "giant_slam",
+              "giant_telegraph",
+              "healer_heal",
+              "frost_freeze",
+              "shield_basic",
+              "archer_basic",
+              "archer_skill",
+              "storm_basic",
+              "storm_pool",
+              "frost_basic",
+              "unit_upgrade"
+            ],
+            "effects": [
+              "fx_enemy_hit",
+              "fx_hit_enemy",
+              "fx_shield_bash",
+              "fx_hit_heavy",
+              "fx_boss_slam_wave",
+              "fx_boss_slam_burst",
+              "fx_boss_charge",
+              "fx_heal_ring",
+              "fx_heal_orb",
+              "fx_freeze_ring",
+              "fx_ice_lance",
+              "fx_hit_ice",
+              "fx_shield_slash",
+              "fx_hit_physical",
+              "fx_pierce_flash",
+              "fx_arrow_basic",
+              "fx_hit_arrow",
+              "fx_wind_burst",
+              "fx_arrow_wind",
+              "fx_hit_wind",
+              "fx_lightning_orb",
+              "fx_hit_lightning",
+              "fx_storm_zone",
+              "fx_lightning_strike",
+              "fx_freeze_aura",
+              "fx_ice_shard",
+              "fx_level_up"
+            ],
+            "instancesPerPrefab": 1
+          }
+        },
+        "windows": [
+          {
+            "name": "BattleWindow",
+            "opened": true
+          }
+        ],
+        "note": "这是当前 Unity 宿主的资源与框架状态；Editor 的 DLL 使用编译程序集，不代表手机 HybridCLR 注入通过"
+      },
+      "architecture": "Demo-Aligned:AOT->MainHotUpdate->MVC->ModuleMgr->BattleModule->BattleView(9 Controls)->BattleUnit(7 Controls+FSM)",
+      "cameraX": 0.25,
+      "cameraYaw": 0.0,
+      "cameraMode": "fixed-heading-horizontal-follow",
+      "cameraPitch": 30.0000019,
+      "orthographicSize": 9.8,
+      "cameraAspect": 0.5625,
+      "cameraBaseX": 0.25,
+      "cameraMaxX": 1.65,
+      "cameraRig": "CameraFollowRig->CameraRotatePivot->ShakeTrans->CombatCamera",
+      "environment": {
+        "theme": "kaykit-forest-ruins-road-horizontal",
+        "infiniteScrolling": true,
+        "entrance": "roadside-ruined-gate",
+        "chunkCount": 5,
+        "scrollSpeed": 1.73,
+        "scrollOffset": 5.13,
+        "modelInstances": 464,
+        "missingModels": 0,
+        "shader": "Scene/Simple",
+        "shaderSupported": true,
+        "renderers": 57,
+        "staticBatchedRenderers": 3,
+        "colliders": 0,
+        "missingMaterials": 0,
+        "note": "无限横向循环遗迹大道（含远景视差），无城墙无栅栏，不添加玩法碰撞"
+      },
+      "skillTimeline": {
+        "engine": "shared:TimelinePlayback/TimelinePlayer",
+        "loadedTimelines": 16,
+        "loadedBindings": 18,
+        "activeCount": 0,
+        "totalPlayed": 0,
+        "totalCancelled": 0,
+        "lastPlayedId": "",
+        "active": []
+      },
+      "actors": [
+        {
+          "id": 1,
+          "role": "Knight",
+          "model": "Unit_Knight",
+          "active": true,
+          "x": -1.15,
+          "z": 0.0,
+          "facingYaw": 90.0,
+          "movementSpeed": -1.0,
+          "motionPaused": false,
+          "forceWalk": true,
+          "fsmState": "Move",
+          "hasAnimator": true,
+          "hasUnitMono": true,
+          "hitStopped": false,
+          "groundMarkers": [
+            {
+              "name": "StatusRing",
+              "active": false
+            }
+          ],
+          "action": "Walk",
+          "actionTime": 1.85557079,
+          "animationPlaying": true,
+          "renderers": [
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            },
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            },
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            },
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            },
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            },
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            },
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            },
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            },
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            }
+          ],
+          "bonePose": [
+            {
+              "name": "root",
+              "x": -2.18556924e-08,
+              "y": -1.19209275e-07,
+              "z": 2.60540135e-15,
+              "w": 1.0
+            },
+            {
+              "name": "hips",
+              "x": 0.145278454,
+              "y": 1.17944566e-07,
+              "z": -1.731854e-08,
+              "w": 0.98939085
+            },
+            {
+              "name": "spine",
+              "x": 0.0440433435,
+              "y": -7.09853251e-15,
+              "z": 3.12946778e-16,
+              "w": 0.999029636
+            },
+            {
+              "name": "chest",
+              "x": -0.0329015143,
+              "y": -0.002979101,
+              "z": -0.0108894184,
+              "w": 0.9993949
+            },
+            {
+              "name": "upperarm.l",
+              "x": -0.6766912,
+              "y": 0.134624973,
+              "z": 0.53436023,
+              "w": 0.488287151
+            },
+            {
+              "name": "lowerarm.l",
+              "x": -3.038399e-08,
+              "y": 6.69697258e-08,
+              "z": 0.6211271,
+              "w": 0.7837099
+            },
+            {
+              "name": "wrist.l",
+              "x": 1.21396382e-09,
+              "y": 2.76742684e-10,
+              "z": -0.026658101,
+              "w": 0.999644637
+            },
+            {
+              "name": "hand.l",
+              "x": -0.08334819,
+              "y": 0.431644946,
+              "z": 0.160676718,
+              "w": 0.8836961
+            },
+            {
+              "name": "handslot.l",
+              "x": -0.05450545,
+              "y": -0.0545054264,
+              "z": 0.5391622,
+              "w": 0.838667035
+            },
+            {
+              "name": "upperarm.r",
+              "x": 0.680421054,
+              "y": 0.137102559,
+              "z": 0.5068611,
+              "w": -0.511196554
+            },
+            {
+              "name": "lowerarm.r",
+              "x": -6.27420871e-09,
+              "y": -9.479852e-08,
+              "z": -0.6452853,
+              "w": 0.7639417
+            },
+            {
+              "name": "wrist.r",
+              "x": 1.21396415e-09,
+              "y": -2.76742879e-10,
+              "z": 0.026658101,
+              "w": 0.999644637
+            },
+            {
+              "name": "hand.r",
+              "x": -0.08206811,
+              "y": -0.433837026,
+              "z": -0.148128584,
+              "w": 0.884934068
+            },
+            {
+              "name": "handslot.r",
+              "x": -0.0545054525,
+              "y": 0.0545054376,
+              "z": -0.5391622,
+              "w": 0.838667035
+            },
+            {
+              "name": "head",
+              "x": -0.0778778046,
+              "y": -0.00215957942,
+              "z": 0.0004478933,
+              "w": 0.996960461
+            },
+            {
+              "name": "upperleg.l",
+              "x": 0.979553342,
+              "y": 6.300415e-09,
+              "z": -1.96609431e-08,
+              "w": -0.201184839
+            },
+            {
+              "name": "lowerleg.l",
+              "x": -0.0005524819,
+              "y": -6.9046e-08,
+              "z": 1.19344412e-09,
+              "w": 0.9999999
+            },
+            {
+              "name": "foot.l",
+              "x": -0.646018744,
+              "y": -2.71347442e-08,
+              "z": 1.15331311e-07,
+              "w": 0.7633216
+            },
+            {
+              "name": "toes.l",
+              "x": -1.73630763e-08,
+              "y": 0.913415253,
+              "z": -0.407029033,
+              "w": -1.38043234e-07
+            },
+            {
+              "name": "upperleg.r",
+              "x": 0.7320101,
+              "y": -1.06511742e-07,
+              "z": -1.94503187e-07,
+              "w": 0.6812937
+            },
+            {
+              "name": "lowerleg.r",
+              "x": 0.820326865,
+              "y": -9.052327e-08,
+              "z": -2.64149065e-07,
+              "w": 0.571895063
+            },
+            {
+              "name": "foot.r",
+              "x": -0.461666316,
+              "y": -2.8426814e-07,
+              "z": 1.1710997e-07,
+              "w": 0.8870537
+            },
+            {
+              "name": "toes.r",
+              "x": -1.28001973e-08,
+              "y": 0.9216398,
+              "z": -0.388046622,
+              "w": -1.39090133e-07
+            }
+          ],
+          "upperArm": [
+            {
+              "x": 306.4172,
+              "y": 274.63092,
+              "z": 145.102
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "promoted": {
+    "width": 540,
+    "height": 960,
+    "selected": 0,
+    "modal": false,
+    "skin": {
+      "theme": "fantasy-rpg-indigo-gold",
+      "loadedSprites": 15,
+      "missingSprites": 0
+    },
+    "recruitment": {
+      "dockAlwaysVisible": true,
+      "battleControls": "persistent_tiles_no_pause_or_speed",
+      "open": false,
+      "visibility": 0.0,
+      "revealing": false,
+      "shadeAlpha": 0.0,
+      "modal": {
+        "minX": 0.07,
+        "minY": 0.34,
+        "width": 0.86,
+        "height": 0.395
+      },
+      "reserveTile": {
+        "minX": 0.025,
+        "minY": 0.205,
+        "width": 0.95,
+        "height": 0.09
+      }
+    },
+    "panels": {
+      "damageScope": "wave",
+      "layout": {
+        "headerBottom": 0.85,
+        "damageTop": 0.85,
+        "damageWidth": 0.311126977,
+        "damageAreaRatio": 0.49999997,
+        "synergyTop": 0.85
+      },
+      "damageRows": [
+        {
+          "visible": false,
+          "hero": "Mage",
+          "value": "475"
+        },
+        {
+          "visible": false,
+          "hero": "Rogue",
+          "value": "426"
+        },
+        {
+          "visible": false,
+          "hero": "Ranger",
+          "value": "350"
+        },
+        {
+          "visible": false,
+          "hero": "Knight",
+          "value": "247"
+        },
+        {
+          "visible": false,
+          "hero": "Skeleton_Warrior",
+          "value": "77"
+        },
+        {
+          "visible": false,
+          "hero": "Helmet",
+          "value": ""
+        },
+        {
+          "visible": false,
+          "hero": "Helmet",
+          "value": ""
+        },
+        {
+          "visible": false,
+          "hero": "Helmet",
+          "value": ""
+        }
+      ],
+      "synergies": [
+        {
+          "visible": true,
+          "count": "1/2"
+        },
+        {
+          "visible": true,
+          "count": "1/2"
+        },
+        {
+          "visible": false,
+          "count": "2/2"
+        },
+        {
+          "visible": false,
+          "count": "1/2"
+        },
+        {
+          "visible": false,
+          "count": "1/2"
+        },
+        {
+          "visible": false,
+          "count": "1/2"
+        },
+        {
+          "visible": false,
+          "count": ""
+        },
+        {
+          "visible": false,
+          "count": ""
+        }
+      ],
+      "progress": 0.0,
+      "population": "1/3"
+    },
+    "tip": {
+      "text": "拖动或双击骑士上阵",
+      "isError": false,
+      "active": true
+    },
+    "reserveDropArea": {
+      "x": 0.5,
+      "y": 0.25
+    },
+    "recruitAnimating": false,
+    "buttons": [
+      {
+        "id": "damage_wave",
+        "unitId": 0,
+        "x": 0.844882965,
+        "y": 0.826500058,
+        "width": 0.0622253977,
+        "height": 0.04699993
+      },
+      {
+        "id": "damage_run",
+        "unitId": 0,
+        "x": 0.9133309,
+        "y": 0.826500058,
+        "width": 0.06222534,
+        "height": 0.04699993
+      },
+      {
+        "id": "restart",
+        "unitId": 0,
+        "x": 0.8925,
+        "y": 0.967,
+        "width": 0.144999981,
+        "height": 0.0460000373
+      },
+      {
+        "id": "recruit_open",
+        "unitId": 0,
+        "x": 0.5,
+        "y": 0.1575,
+        "width": 0.95,
+        "height": 0.06099999
+      },
+      {
+        "id": "population_buy",
+        "unitId": 0,
+        "x": 0.2575,
+        "y": 0.06849996,
+        "width": 0.465000033,
+        "height": 0.08500001
+      },
+      {
+        "id": "start_wave",
+        "unitId": 0,
+        "x": 0.7425,
+        "y": 0.06849996,
+        "width": 0.465,
+        "height": 0.08500001
+      }
+    ],
+    "cells": [
+      {
+        "lane": 0,
+        "row": 0,
+        "x": 0.373015881,
+        "y": 0.5665267
+      },
+      {
+        "lane": 0,
+        "row": 1,
+        "x": 0.223356038,
+        "y": 0.5665267
+      },
+      {
+        "lane": 0,
+        "row": 2,
+        "x": 0.0736961961,
+        "y": 0.5665267
+      },
+      {
+        "lane": 1,
+        "row": 0,
+        "x": 0.373015881,
+        "y": 0.511679769
+      },
+      {
+        "lane": 1,
+        "row": 1,
+        "x": 0.223356038,
+        "y": 0.511679769
+      },
+      {
+        "lane": 1,
+        "row": 2,
+        "x": 0.0736961961,
+        "y": 0.511679769
+      },
+      {
+        "lane": 2,
+        "row": 0,
+        "x": 0.373015881,
+        "y": 0.456832856
+      },
+      {
+        "lane": 2,
+        "row": 1,
+        "x": 0.223356038,
+        "y": 0.456832856
+      },
+      {
+        "lane": 2,
+        "row": 2,
+        "x": 0.0736961961,
+        "y": 0.456832856
+      }
+    ],
+    "troops": [
+      {
+        "id": 1,
+        "x": 0.373015881,
+        "y": 0.528911948
+      }
+    ],
+    "enemies": [],
+    "camera": {
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1.0,
+      "height": 1.0
+    },
+    "message": "拖动或双击骑士上阵",
+    "presentation": {
+      "framework": {
+        "resourceMode": "EditorSimulateMode",
+        "aotStarted": true,
+        "mainLaunched": true,
+        "mvcInitialized": true,
+        "battleModuleOpen": true,
+        "qualityInitialized": true,
+        "qualityTier": "HighFidelity",
+        "packages": [
+          {
+            "name": "LaunchPackage",
+            "manifestReady": true
+          },
+          {
+            "name": "CodePackage",
+            "manifestReady": true
+          },
+          {
+            "name": "MainPackage",
+            "manifestReady": true
+          },
+          {
+            "name": "ModulePackage",
+            "manifestReady": true
+          },
+          {
+            "name": "UnitPackage",
+            "manifestReady": true
+          },
+          {
+            "name": "EffectPackage",
+            "manifestReady": true
+          },
+          {
+            "name": "ScenePackage",
+            "manifestReady": true
+          }
+        ],
+        "resourceEntries": [
+          {
+            "Key": "ModulePackage|SOConfig/QualitySOConfig",
+            "PackageName": "ModulePackage",
+            "Path": "SOConfig/QualitySOConfig",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Grunt/Grunt",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Grunt/Grunt",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Runner/Runner",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Runner/Runner",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Armored/Armored",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Armored/Armored",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Giant/Giant",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Giant/Giant",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Healer/Healer",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Healer/Healer",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Knight/Knight",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Knight/Knight",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Skeleton_Warrior/Skeleton_Warrior",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Skeleton_Warrior/Skeleton_Warrior",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Ranger/Ranger",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Ranger/Ranger",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Skeleton_Minion/Skeleton_Minion",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Skeleton_Minion/Skeleton_Minion",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Mage/Mage",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Mage/Mage",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Skeleton_Mage/Skeleton_Mage",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Skeleton_Mage/Skeleton_Mage",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Rogue/Rogue",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Rogue/Rogue",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Skeleton_Rogue/Skeleton_Rogue",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Skeleton_Rogue/Skeleton_Rogue",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_enemy_hit",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_enemy_hit",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_hit_enemy",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_hit_enemy",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_shield_bash",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_shield_bash",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_hit_heavy",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_hit_heavy",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_boss_slam_wave",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_boss_slam_wave",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_boss_slam_burst",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_boss_slam_burst",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_boss_charge",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_boss_charge",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_heal_ring",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_heal_ring",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_heal_orb",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_heal_orb",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_freeze_ring",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_freeze_ring",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_ice_lance",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_ice_lance",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_hit_ice",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_hit_ice",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_shield_slash",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_shield_slash",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_hit_physical",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_hit_physical",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_pierce_flash",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_pierce_flash",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_arrow_basic",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_arrow_basic",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_hit_arrow",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_hit_arrow",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_wind_burst",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_wind_burst",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_arrow_wind",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_arrow_wind",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_hit_wind",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_hit_wind",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_lightning_orb",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_lightning_orb",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_hit_lightning",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_hit_lightning",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_storm_zone",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_storm_zone",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_lightning_strike",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_lightning_strike",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_freeze_aura",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_freeze_aura",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_ice_shard",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_ice_shard",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_level_up",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_level_up",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Appearance/Knight",
+            "PackageName": "UnitPackage",
+            "Path": "Appearance/Knight",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Portrait/Mage",
+            "PackageName": "UnitPackage",
+            "Path": "Portrait/Mage",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Portrait/Rogue",
+            "PackageName": "UnitPackage",
+            "Path": "Portrait/Rogue",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Portrait/Ranger",
+            "PackageName": "UnitPackage",
+            "Path": "Portrait/Ranger",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Portrait/Knight",
+            "PackageName": "UnitPackage",
+            "Path": "Portrait/Knight",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Portrait/Skeleton_Warrior",
+            "PackageName": "UnitPackage",
+            "Path": "Portrait/Skeleton_Warrior",
+            "RefCount": 1,
+            "HandleValid": true
+          }
+        ],
+        "navigation": {
+          "backend": "unity_navmesh_agent_attack_slots",
+          "agents": 0,
+          "pooled": 0,
+          "pathRequests": 0,
+          "failedPaths": 0,
+          "buildMs": 7.2262,
+          "nativeAvoidance": "HighQualityRVO",
+          "meshTypes": 5,
+          "actors": []
+        },
+        "pool": {
+          "active": 2,
+          "idle": 41,
+          "prefabCount": 40,
+          "created": 43,
+          "reused": 7,
+          "prewarm": {
+            "ready": true,
+            "elapsedMs": 26.7328,
+            "models": [
+              "Grunt",
+              "Runner",
+              "Armored",
+              "Giant",
+              "Healer",
+              "Knight",
+              "Skeleton_Warrior",
+              "Ranger",
+              "Skeleton_Minion",
+              "Mage",
+              "Skeleton_Mage",
+              "Rogue",
+              "Skeleton_Rogue"
+            ],
+            "timelines": [
+              "enemy_melee_basic",
+              "shield_skill",
+              "giant_slam",
+              "giant_telegraph",
+              "healer_heal",
+              "frost_freeze",
+              "shield_basic",
+              "archer_basic",
+              "archer_skill",
+              "storm_basic",
+              "storm_pool",
+              "frost_basic",
+              "unit_upgrade"
+            ],
+            "effects": [
+              "fx_enemy_hit",
+              "fx_hit_enemy",
+              "fx_shield_bash",
+              "fx_hit_heavy",
+              "fx_boss_slam_wave",
+              "fx_boss_slam_burst",
+              "fx_boss_charge",
+              "fx_heal_ring",
+              "fx_heal_orb",
+              "fx_freeze_ring",
+              "fx_ice_lance",
+              "fx_hit_ice",
+              "fx_shield_slash",
+              "fx_hit_physical",
+              "fx_pierce_flash",
+              "fx_arrow_basic",
+              "fx_hit_arrow",
+              "fx_wind_burst",
+              "fx_arrow_wind",
+              "fx_hit_wind",
+              "fx_lightning_orb",
+              "fx_hit_lightning",
+              "fx_storm_zone",
+              "fx_lightning_strike",
+              "fx_freeze_aura",
+              "fx_ice_shard",
+              "fx_level_up"
+            ],
+            "instancesPerPrefab": 1
+          }
+        },
+        "windows": [
+          {
+            "name": "BattleWindow",
+            "opened": true
+          }
+        ],
+        "note": "这是当前 Unity 宿主的资源与框架状态；Editor 的 DLL 使用编译程序集，不代表手机 HybridCLR 注入通过"
+      },
+      "architecture": "Demo-Aligned:AOT->MainHotUpdate->MVC->ModuleMgr->BattleModule->BattleView(9 Controls)->BattleUnit(7 Controls+FSM)",
+      "cameraX": 0.25,
+      "cameraYaw": 0.0,
+      "cameraMode": "fixed-heading-horizontal-follow",
+      "cameraPitch": 30.0000019,
+      "orthographicSize": 9.8,
+      "cameraAspect": 0.5625,
+      "cameraBaseX": 0.25,
+      "cameraMaxX": 1.65,
+      "cameraRig": "CameraFollowRig->CameraRotatePivot->ShakeTrans->CombatCamera",
+      "environment": {
+        "theme": "kaykit-forest-ruins-road-horizontal",
+        "infiniteScrolling": true,
+        "entrance": "roadside-ruined-gate",
+        "chunkCount": 5,
+        "scrollSpeed": 1.73,
+        "scrollOffset": 6.62,
+        "modelInstances": 464,
+        "missingModels": 0,
+        "shader": "Scene/Simple",
+        "shaderSupported": true,
+        "renderers": 57,
+        "staticBatchedRenderers": 3,
+        "colliders": 0,
+        "missingMaterials": 0,
+        "note": "无限横向循环遗迹大道（含远景视差），无城墙无栅栏，不添加玩法碰撞"
+      },
+      "skillTimeline": {
+        "engine": "shared:TimelinePlayback/TimelinePlayer",
+        "loadedTimelines": 16,
+        "loadedBindings": 18,
+        "activeCount": 1,
+        "totalPlayed": 1,
+        "totalCancelled": 0,
+        "lastPlayedId": "unit_upgrade",
+        "active": [
+          {
+            "skillInstanceId": 0,
+            "timelineId": "unit_upgrade",
+            "elapsed": 0.32224673,
+            "duration": 0.85,
+            "visualImpactAt": null,
+            "suppressedEnemyHitAnimations": 0,
+            "projectiles": [],
+            "stopped": false
+          }
+        ]
+      },
+      "actors": [
+        {
+          "id": 1,
+          "role": "Knight",
+          "model": "Unit_Knight",
+          "active": true,
+          "x": -1.15,
+          "z": 0.0,
+          "facingYaw": 90.0,
+          "movementSpeed": -1.0,
+          "motionPaused": false,
+          "forceWalk": true,
+          "fsmState": "Move",
+          "hasAnimator": true,
+          "hasUnitMono": true,
+          "hitStopped": false,
+          "groundMarkers": [
+            {
+              "name": "StatusRing",
+              "active": false
+            }
+          ],
+          "action": "Walk",
+          "actionTime": 2.71404219,
+          "animationPlaying": true,
+          "renderers": [
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            },
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            },
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            },
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            },
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            },
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            },
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            },
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            },
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            }
+          ],
+          "bonePose": [
+            {
+              "name": "root",
+              "x": -2.18556924e-08,
+              "y": -1.19209275e-07,
+              "z": 2.60540135e-15,
+              "w": 1.0
+            },
+            {
+              "name": "hips",
+              "x": 0.136317924,
+              "y": 1.18096473e-07,
+              "z": -1.625036e-08,
+              "w": 0.990665138
+            },
+            {
+              "name": "spine",
+              "x": 0.03604249,
+              "y": -7.100811e-15,
+              "z": 2.56097341e-16,
+              "w": 0.9993503
+            },
+            {
+              "name": "chest",
+              "x": -0.0330600068,
+              "y": -0.0029807454,
+              "z": -0.0108906608,
+              "w": 0.9993896
+            },
+            {
+              "name": "upperarm.l",
+              "x": -0.6511044,
+              "y": 0.231145531,
+              "z": 0.5884137,
+              "w": 0.420004934
+            },
+            {
+              "name": "lowerarm.l",
+              "x": -2.93966558e-08,
+              "y": 6.740896e-08,
+              "z": 0.609544158,
+              "w": 0.7927521
+            },
+            {
+              "name": "wrist.l",
+              "x": 1.21396382e-09,
+              "y": 2.76742684e-10,
+              "z": -0.026658101,
+              "w": 0.999644637
+            },
+            {
+              "name": "hand.l",
+              "x": -0.0393634327,
+              "y": 0.4490696,
+              "z": 0.05349661,
+              "w": 0.8910248
+            },
+            {
+              "name": "handslot.l",
+              "x": -0.05450545,
+              "y": -0.0545054264,
+              "z": 0.5391622,
+              "w": 0.838667035
+            },
+            {
+              "name": "upperarm.r",
+              "x": 0.6580429,
+              "y": 0.0213377681,
+              "z": 0.48362568,
+              "w": -0.5767413
+            },
+            {
+              "name": "lowerarm.r",
+              "x": -3.02412939e-09,
+              "y": -9.49577839e-08,
+              "z": -0.6187454,
+              "w": 0.7855916
+            },
+            {
+              "name": "wrist.r",
+              "x": 1.21396415e-09,
+              "y": -2.76742879e-10,
+              "z": 0.026658101,
+              "w": 0.999644637
+            },
+            {
+              "name": "hand.r",
+              "x": -0.0886354744,
+              "y": -0.421146333,
+              "z": -0.3153938,
+              "w": 0.845757842
+            },
+            {
+              "name": "handslot.r",
+              "x": -0.0545054525,
+              "y": 0.0545054376,
+              "z": -0.5391622,
+              "w": 0.838667035
+            },
+            {
+              "name": "head",
+              "x": -0.0581008531,
+              "y": -0.00175042311,
+              "z": 0.00034309327,
+              "w": 0.998309135
+            },
+            {
+              "name": "upperleg.l",
+              "x": 0.931418836,
+              "y": 2.88459945e-09,
+              "z": -2.04432631e-08,
+              "w": -0.363949031
+            },
+            {
+              "name": "lowerleg.l",
+              "x": 0.00198938418,
+              "y": -6.904274e-08,
+              "z": 1.36894585e-09,
+              "w": 0.999998033
+            },
+            {
+              "name": "foot.l",
+              "x": -0.589981556,
+              "y": -1.88471674e-08,
+              "z": 1.16971769e-07,
+              "w": 0.807416737
+            },
+            {
+              "name": "toes.l",
+              "x": -2.152772e-08,
+              "y": 0.9006948,
+              "z": -0.434452474,
+              "w": -1.37455316e-07
+            },
+            {
+              "name": "upperleg.r",
+              "x": 0.7044717,
+              "y": -9.873006e-08,
+              "z": -1.98566411e-07,
+              "w": 0.7097321
+            },
+            {
+              "name": "lowerleg.r",
+              "x": 0.6968821,
+              "y": -3.874702e-08,
+              "z": -2.76528255e-07,
+              "w": 0.717185736
+            },
+            {
+              "name": "foot.r",
+              "x": -0.4296538,
+              "y": -2.79899e-07,
+              "z": 1.27199328e-07,
+              "w": 0.9029937
+            },
+            {
+              "name": "toes.r",
+              "x": -1.27694548e-08,
+              "y": 0.9217255,
+              "z": -0.3878429,
+              "w": -1.39092961e-07
+            }
+          ],
+          "upperArm": [
+            {
+              "x": 305.019928,
+              "y": 274.524536,
+              "z": 160.318268
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "fighting": {
+    "width": 540,
+    "height": 960,
+    "selected": 0,
+    "modal": false,
+    "skin": {
+      "theme": "fantasy-rpg-indigo-gold",
+      "loadedSprites": 15,
+      "missingSprites": 0
+    },
+    "recruitment": {
+      "dockAlwaysVisible": true,
+      "battleControls": "persistent_tiles_no_pause_or_speed",
+      "open": false,
+      "visibility": 0.0,
+      "revealing": false,
+      "shadeAlpha": 0.0,
+      "modal": {
+        "minX": 0.07,
+        "minY": 0.34,
+        "width": 0.86,
+        "height": 0.395
+      },
+      "reserveTile": {
+        "minX": 0.025,
+        "minY": 0.205,
+        "width": 0.95,
+        "height": 0.09
+      }
+    },
+    "panels": {
+      "damageScope": "wave",
+      "layout": {
+        "headerBottom": 0.85,
+        "damageTop": 0.85,
+        "damageWidth": 0.311126977,
+        "damageAreaRatio": 0.49999997,
+        "synergyTop": 0.85
+      },
+      "damageRows": [
+        {
+          "visible": false,
+          "hero": "Mage",
+          "value": "475"
+        },
+        {
+          "visible": false,
+          "hero": "Rogue",
+          "value": "426"
+        },
+        {
+          "visible": false,
+          "hero": "Ranger",
+          "value": "350"
+        },
+        {
+          "visible": false,
+          "hero": "Knight",
+          "value": "247"
+        },
+        {
+          "visible": false,
+          "hero": "Skeleton_Warrior",
+          "value": "77"
+        },
+        {
+          "visible": false,
+          "hero": "Helmet",
+          "value": ""
+        },
+        {
+          "visible": false,
+          "hero": "Helmet",
+          "value": ""
+        },
+        {
+          "visible": false,
+          "hero": "Helmet",
+          "value": ""
+        }
+      ],
+      "synergies": [
+        {
+          "visible": true,
+          "count": "1/2"
+        },
+        {
+          "visible": true,
+          "count": "1/2"
+        },
+        {
+          "visible": false,
+          "count": "2/2"
+        },
+        {
+          "visible": false,
+          "count": "1/2"
+        },
+        {
+          "visible": false,
+          "count": "1/2"
+        },
+        {
+          "visible": false,
+          "count": "1/2"
+        },
+        {
+          "visible": false,
+          "count": ""
+        },
+        {
+          "visible": false,
+          "count": ""
+        }
+      ],
+      "progress": 0.0,
+      "population": "1/3"
+    },
+    "tip": {
+      "text": "拖动或双击骑士上阵",
+      "isError": false,
+      "active": true
+    },
+    "reserveDropArea": {
+      "x": 0.5,
+      "y": 0.25
+    },
+    "recruitAnimating": false,
+    "buttons": [
+      {
+        "id": "damage_wave",
+        "unitId": 0,
+        "x": 0.844882965,
+        "y": 0.826500058,
+        "width": 0.0622253977,
+        "height": 0.04699993
+      },
+      {
+        "id": "damage_run",
+        "unitId": 0,
+        "x": 0.9133309,
+        "y": 0.826500058,
+        "width": 0.06222534,
+        "height": 0.04699993
+      },
+      {
+        "id": "restart",
+        "unitId": 0,
+        "x": 0.8925,
+        "y": 0.967,
+        "width": 0.144999981,
+        "height": 0.0460000373
+      }
+    ],
+    "cells": [
+      {
+        "lane": 0,
+        "row": 0,
+        "x": 0.273685783,
+        "y": 0.5665267
+      },
+      {
+        "lane": 0,
+        "row": 1,
+        "x": 0.124025911,
+        "y": 0.5665267
+      },
+      {
+        "lane": 0,
+        "row": 2,
+        "x": -0.0256339312,
+        "y": 0.5665267
+      },
+      {
+        "lane": 1,
+        "row": 0,
+        "x": 0.273685783,
+        "y": 0.511679769
+      },
+      {
+        "lane": 1,
+        "row": 1,
+        "x": 0.124025911,
+        "y": 0.511679769
+      },
+      {
+        "lane": 1,
+        "row": 2,
+        "x": -0.0256339312,
+        "y": 0.511679769
+      },
+      {
+        "lane": 2,
+        "row": 0,
+        "x": 0.273685783,
+        "y": 0.456832856
+      },
+      {
+        "lane": 2,
+        "row": 1,
+        "x": 0.124025911,
+        "y": 0.456832856
+      },
+      {
+        "lane": 2,
+        "row": 2,
+        "x": -0.0256339312,
+        "y": 0.456832856
+      }
+    ],
+    "troops": [
+      {
+        "id": 1,
+        "x": 0.388160676,
+        "y": 0.528911948
+      }
+    ],
+    "enemies": [
+      {
+        "id": 4,
+        "x": 0.869644642,
+        "y": 0.528911948
+      }
+    ],
+    "camera": {
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1.0,
+      "height": 1.0
+    },
+    "message": "拖动或双击骑士上阵",
+    "presentation": {
+      "framework": {
+        "resourceMode": "EditorSimulateMode",
+        "aotStarted": true,
+        "mainLaunched": true,
+        "mvcInitialized": true,
+        "battleModuleOpen": true,
+        "qualityInitialized": true,
+        "qualityTier": "HighFidelity",
+        "packages": [
+          {
+            "name": "LaunchPackage",
+            "manifestReady": true
+          },
+          {
+            "name": "CodePackage",
+            "manifestReady": true
+          },
+          {
+            "name": "MainPackage",
+            "manifestReady": true
+          },
+          {
+            "name": "ModulePackage",
+            "manifestReady": true
+          },
+          {
+            "name": "UnitPackage",
+            "manifestReady": true
+          },
+          {
+            "name": "EffectPackage",
+            "manifestReady": true
+          },
+          {
+            "name": "ScenePackage",
+            "manifestReady": true
+          }
+        ],
+        "resourceEntries": [
+          {
+            "Key": "ModulePackage|SOConfig/QualitySOConfig",
+            "PackageName": "ModulePackage",
+            "Path": "SOConfig/QualitySOConfig",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Grunt/Grunt",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Grunt/Grunt",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Runner/Runner",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Runner/Runner",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Armored/Armored",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Armored/Armored",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Giant/Giant",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Giant/Giant",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Healer/Healer",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Healer/Healer",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Knight/Knight",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Knight/Knight",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Skeleton_Warrior/Skeleton_Warrior",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Skeleton_Warrior/Skeleton_Warrior",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Ranger/Ranger",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Ranger/Ranger",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Skeleton_Minion/Skeleton_Minion",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Skeleton_Minion/Skeleton_Minion",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Mage/Mage",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Mage/Mage",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Skeleton_Mage/Skeleton_Mage",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Skeleton_Mage/Skeleton_Mage",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Rogue/Rogue",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Rogue/Rogue",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Skeleton_Rogue/Skeleton_Rogue",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Skeleton_Rogue/Skeleton_Rogue",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_enemy_hit",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_enemy_hit",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_hit_enemy",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_hit_enemy",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_shield_bash",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_shield_bash",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_hit_heavy",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_hit_heavy",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_boss_slam_wave",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_boss_slam_wave",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_boss_slam_burst",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_boss_slam_burst",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_boss_charge",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_boss_charge",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_heal_ring",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_heal_ring",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_heal_orb",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_heal_orb",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_freeze_ring",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_freeze_ring",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_ice_lance",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_ice_lance",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_hit_ice",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_hit_ice",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_shield_slash",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_shield_slash",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_hit_physical",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_hit_physical",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_pierce_flash",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_pierce_flash",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_arrow_basic",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_arrow_basic",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_hit_arrow",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_hit_arrow",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_wind_burst",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_wind_burst",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_arrow_wind",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_arrow_wind",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_hit_wind",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_hit_wind",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_lightning_orb",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_lightning_orb",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_hit_lightning",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_hit_lightning",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_storm_zone",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_storm_zone",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_lightning_strike",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_lightning_strike",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_freeze_aura",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_freeze_aura",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_ice_shard",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_ice_shard",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_level_up",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_level_up",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Appearance/Grunt",
+            "PackageName": "UnitPackage",
+            "Path": "Appearance/Grunt",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Appearance/Knight",
+            "PackageName": "UnitPackage",
+            "Path": "Appearance/Knight",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Portrait/Mage",
+            "PackageName": "UnitPackage",
+            "Path": "Portrait/Mage",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Portrait/Rogue",
+            "PackageName": "UnitPackage",
+            "Path": "Portrait/Rogue",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Portrait/Ranger",
+            "PackageName": "UnitPackage",
+            "Path": "Portrait/Ranger",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Portrait/Knight",
+            "PackageName": "UnitPackage",
+            "Path": "Portrait/Knight",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Portrait/Skeleton_Warrior",
+            "PackageName": "UnitPackage",
+            "Path": "Portrait/Skeleton_Warrior",
+            "RefCount": 1,
+            "HandleValid": true
+          }
+        ],
+        "navigation": {
+          "backend": "unity_navmesh_agent_attack_slots",
+          "agents": 2,
+          "pooled": 0,
+          "pathRequests": 2,
+          "failedPaths": 0,
+          "buildMs": 7.2262,
+          "nativeAvoidance": "HighQualityRVO",
+          "meshTypes": 5,
+          "actors": [
+            {
+              "id": 1,
+              "bound": true,
+              "carving": false,
+              "holding": false,
+              "hasGoal": true,
+              "x": 0.300250143,
+              "z": -2.39399583e-07,
+              "goalX": 4.95,
+              "goalZ": -2.38418579e-07,
+              "pathStatus": "PathComplete",
+              "blockedFor": 0.0
+            },
+            {
+              "id": 4,
+              "bound": true,
+              "carving": false,
+              "holding": false,
+              "hasGoal": true,
+              "x": 5.281249,
+              "z": -2.391878e-07,
+              "goalX": -0.109999962,
+              "goalZ": -2.38418579e-07,
+              "pathStatus": "PathComplete",
+              "blockedFor": 0.0
+            }
+          ]
+        },
+        "pool": {
+          "active": 2,
+          "idle": 41,
+          "prefabCount": 40,
+          "created": 43,
+          "reused": 8,
+          "prewarm": {
+            "ready": true,
+            "elapsedMs": 26.7328,
+            "models": [
+              "Grunt",
+              "Runner",
+              "Armored",
+              "Giant",
+              "Healer",
+              "Knight",
+              "Skeleton_Warrior",
+              "Ranger",
+              "Skeleton_Minion",
+              "Mage",
+              "Skeleton_Mage",
+              "Rogue",
+              "Skeleton_Rogue"
+            ],
+            "timelines": [
+              "enemy_melee_basic",
+              "shield_skill",
+              "giant_slam",
+              "giant_telegraph",
+              "healer_heal",
+              "frost_freeze",
+              "shield_basic",
+              "archer_basic",
+              "archer_skill",
+              "storm_basic",
+              "storm_pool",
+              "frost_basic",
+              "unit_upgrade"
+            ],
+            "effects": [
+              "fx_enemy_hit",
+              "fx_hit_enemy",
+              "fx_shield_bash",
+              "fx_hit_heavy",
+              "fx_boss_slam_wave",
+              "fx_boss_slam_burst",
+              "fx_boss_charge",
+              "fx_heal_ring",
+              "fx_heal_orb",
+              "fx_freeze_ring",
+              "fx_ice_lance",
+              "fx_hit_ice",
+              "fx_shield_slash",
+              "fx_hit_physical",
+              "fx_pierce_flash",
+              "fx_arrow_basic",
+              "fx_hit_arrow",
+              "fx_wind_burst",
+              "fx_arrow_wind",
+              "fx_hit_wind",
+              "fx_lightning_orb",
+              "fx_hit_lightning",
+              "fx_storm_zone",
+              "fx_lightning_strike",
+              "fx_freeze_aura",
+              "fx_ice_shard",
+              "fx_level_up"
+            ],
+            "instancesPerPrefab": 1
+          }
+        },
+        "windows": [
+          {
+            "name": "BattleWindow",
+            "opened": true
+          }
+        ],
+        "note": "这是当前 Unity 宿主的资源与框架状态；Editor 的 DLL 使用编译程序集，不代表手机 HybridCLR 注入通过"
+      },
+      "architecture": "Demo-Aligned:AOT->MainHotUpdate->MVC->ModuleMgr->BattleModule->BattleView(9 Controls)->BattleUnit(7 Controls+FSM)",
+      "cameraX": 1.35,
+      "cameraYaw": 0.0,
+      "cameraMode": "fixed-heading-horizontal-follow",
+      "cameraPitch": 30.0000019,
+      "orthographicSize": 9.8,
+      "cameraAspect": 0.5625,
+      "cameraBaseX": 0.25,
+      "cameraMaxX": 1.65,
+      "cameraRig": "CameraFollowRig->CameraRotatePivot->ShakeTrans->CombatCamera",
+      "environment": {
+        "theme": "kaykit-forest-ruins-road-horizontal",
+        "infiniteScrolling": true,
+        "entrance": "roadside-ruined-gate",
+        "chunkCount": 5,
+        "scrollSpeed": 0.0,
+        "scrollOffset": 6.73,
+        "modelInstances": 464,
+        "missingModels": 0,
+        "shader": "Scene/Simple",
+        "shaderSupported": true,
+        "renderers": 57,
+        "staticBatchedRenderers": 3,
+        "colliders": 0,
+        "missingMaterials": 0,
+        "note": "无限横向循环遗迹大道（含远景视差），无城墙无栅栏，不添加玩法碰撞"
+      },
+      "skillTimeline": {
+        "engine": "shared:TimelinePlayback/TimelinePlayer",
+        "loadedTimelines": 16,
+        "loadedBindings": 18,
+        "activeCount": 0,
+        "totalPlayed": 1,
+        "totalCancelled": 0,
+        "lastPlayedId": "unit_upgrade",
+        "active": []
+      },
+      "actors": [
+        {
+          "id": 4,
+          "role": "Grunt",
+          "model": "Unit_Grunt",
+          "active": true,
+          "x": 5.42044735,
+          "z": -2.392066e-07,
+          "facingYaw": 270.0,
+          "movementSpeed": 1.34698868,
+          "motionPaused": false,
+          "forceWalk": false,
+          "fsmState": "Move",
+          "hasAnimator": true,
+          "hasUnitMono": true,
+          "hitStopped": false,
+          "groundMarkers": [
+            {
+              "name": "StatusRing",
+              "active": false
+            }
+          ],
+          "action": "Walk",
+          "actionTime": 0.463490665,
+          "animationPlaying": true,
+          "renderers": [
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            }
+          ],
+          "bonePose": [
+            {
+              "name": "Ribcage",
+              "x": -0.0468541458,
+              "y": 0.0197178349,
+              "z": 0.02713182,
+              "w": 0.9983385
+            },
+            {
+              "name": "RigSpine2",
+              "x": -0.0629442558,
+              "y": 0.0262519047,
+              "z": -0.151055291,
+              "w": 0.986169934
+            },
+            {
+              "name": "RigSpine1",
+              "x": -0.00118385558,
+              "y": 5.79155421e-05,
+              "z": 0.04576851,
+              "w": 0.9989514
+            },
+            {
+              "name": "RigHead",
+              "x": 0.03777207,
+              "y": -0.012478454,
+              "z": -0.105531171,
+              "w": 0.993620038
+            },
+            {
+              "name": "RigPelvis",
+              "x": 0.601383746,
+              "y": -0.409730464,
+              "z": -0.6093699,
+              "w": 0.3148444
+            },
+            {
+              "name": "RigRArm1",
+              "x": 0.3942922,
+              "y": 0.791771054,
+              "z": -0.356630474,
+              "w": -0.300744116
+            },
+            {
+              "name": "RigNeck",
+              "x": 0.0331151374,
+              "y": 0.0248257965,
+              "z": -0.264276564,
+              "w": 0.9635585
+            },
+            {
+              "name": "RigJaw",
+              "x": 2.7106802e-05,
+              "y": -9.090767e-05,
+              "z": -0.161134765,
+              "w": 0.9869324
+            },
+            {
+              "name": "RigRArm2",
+              "x": -0.239755124,
+              "y": -0.006349672,
+              "z": -0.509443,
+              "w": 0.8264049
+            },
+            {
+              "name": "RigRArmPalm",
+              "x": 0.8551825,
+              "y": -0.2480519,
+              "z": -0.277461827,
+              "w": 0.360760421
+            },
+            {
+              "name": "RigRArmThumb1",
+              "x": -0.272491485,
+              "y": -0.394680023,
+              "z": 0.394572973,
+              "w": 0.783765435
+            },
+            {
+              "name": "RigRArmFinger1",
+              "x": -0.008115816,
+              "y": -0.0200693365,
+              "z": 0.382595241,
+              "w": 0.9236624
+            },
+            {
+              "name": "RigRArmFinger2",
+              "x": 0.00678022252,
+              "y": 0.009991014,
+              "z": 0.5049316,
+              "w": 0.8630749
+            },
+            {
+              "name": "RigRArmFinger3",
+              "x": -0.0146126077,
+              "y": 0.0251537543,
+              "z": 0.376333028,
+              "w": 0.926027656
+            },
+            {
+              "name": "RigRArmThumb2",
+              "x": 0.037806578,
+              "y": 0.0650467947,
+              "z": 0.384598732,
+              "w": 0.9200127
+            },
+            {
+              "name": "RigRArmThumb3",
+              "x": 0.0006130628,
+              "y": 0.0611,
+              "z": 0.43241778,
+              "w": 0.8996007
+            },
+            {
+              "name": "RigRLeg1",
+              "x": -0.551626861,
+              "y": 0.7738834,
+              "z": -0.06384166,
+              "w": -0.304526776
+            },
+            {
+              "name": "RigRLeg2",
+              "x": -0.009395323,
+              "y": -0.0618137158,
+              "z": 0.925951958,
+              "w": 0.37242952
+            },
+            {
+              "name": "RigRLegAnkle",
+              "x": -0.167701647,
+              "y": -0.0454425849,
+              "z": -0.6701655,
+              "w": 0.721588135
+            },
+            {
+              "name": "RigRLegToes1",
+              "x": 0.07212394,
+              "y": -0.0997763947,
+              "z": -0.691731751,
+              "w": 0.7115828
+            },
+            {
+              "name": "RigRLegToes2",
+              "x": 1.45750478e-08,
+              "y": -1.11758709e-07,
+              "z": 1.49014472e-08,
+              "w": 1.0
+            },
+            {
+              "name": "RigTail4",
+              "x": -0.0098318,
+              "y": 0.08020733,
+              "z": -0.08535498,
+              "w": 0.993068337
+            },
+            {
+              "name": "RigTail5",
+              "x": 0.007449148,
+              "y": -0.008884576,
+              "z": 0.147084951,
+              "w": 0.989055932
+            },
+            {
+              "name": "RigTail3",
+              "x": -0.0321880355,
+              "y": 0.05294108,
+              "z": -0.03309266,
+              "w": 0.997530043
+            }
+          ],
+          "upperArm": []
+        },
+        {
+          "id": 1,
+          "role": "Knight",
+          "model": "Unit_Knight",
+          "active": true,
+          "x": 0.112085856,
+          "z": -2.39438265e-07,
+          "facingYaw": 90.00001,
+          "movementSpeed": 2.32384086,
+          "motionPaused": false,
+          "forceWalk": false,
+          "fsmState": "Move",
+          "hasAnimator": true,
+          "hasUnitMono": true,
+          "hitStopped": false,
+          "groundMarkers": [
+            {
+              "name": "StatusRing",
+              "active": false
+            }
+          ],
+          "action": "Walk",
+          "actionTime": 0.741280854,
+          "animationPlaying": true,
+          "renderers": [
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            },
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            },
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            },
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            },
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            },
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            },
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            },
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            },
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            }
+          ],
+          "bonePose": [
+            {
+              "name": "root",
+              "x": -2.18556924e-08,
+              "y": -1.19209275e-07,
+              "z": 2.60540135e-15,
+              "w": 1.0
+            },
+            {
+              "name": "hips",
+              "x": 0.117819838,
+              "y": 1.18378985e-07,
+              "z": -1.40452165e-08,
+              "w": 0.993035
+            },
+            {
+              "name": "spine",
+              "x": 0.0195507351,
+              "y": -7.10406956e-15,
+              "z": 1.38916355e-16,
+              "w": 0.9998089
+            },
+            {
+              "name": "chest",
+              "x": 0.0139974765,
+              "y": -0.00246555987,
+              "z": -0.0110184159,
+              "w": 0.9998383
+            },
+            {
+              "name": "upperarm.l",
+              "x": -0.631357968,
+              "y": -0.0445917323,
+              "z": 0.5181507,
+              "w": 0.5752553
+            },
+            {
+              "name": "lowerarm.l",
+              "x": -2.13646256e-08,
+              "y": 7.03682e-08,
+              "z": 0.513297558,
+              "w": 0.8582107
+            },
+            {
+              "name": "wrist.l",
+              "x": 1.21396382e-09,
+              "y": 2.76742684e-10,
+              "z": -0.026658101,
+              "w": 0.999644637
+            },
+            {
+              "name": "hand.l",
+              "x": -0.121025972,
+              "y": 0.3677741,
+              "z": 0.406455219,
+              "w": 0.8275803
+            },
+            {
+              "name": "handslot.l",
+              "x": -0.05450545,
+              "y": -0.0545054264,
+              "z": 0.5391622,
+              "w": 0.838667035
+            },
+            {
+              "name": "upperarm.r",
+              "x": 0.621755,
+              "y": 0.3107176,
+              "z": 0.624516,
+              "w": -0.356167316
+            },
+            {
+              "name": "lowerarm.r",
+              "x": -1.65147329e-09,
+              "y": -9.499156e-08,
+              "z": -0.607327342,
+              "w": 0.7944517
+            },
+            {
+              "name": "wrist.r",
+              "x": 1.21396415e-09,
+              "y": -2.76742879e-10,
+              "z": 0.026658101,
+              "w": 0.999644637
+            },
+            {
+              "name": "hand.r",
+              "x": -0.0214440152,
+              "y": -0.414026856,
+              "z": 0.112437777,
+              "w": 0.903039157
+            },
+            {
+              "name": "handslot.r",
+              "x": -0.0545054525,
+              "y": 0.0545054376,
+              "z": -0.5391622,
+              "w": 0.838667035
+            },
+            {
+              "name": "head",
+              "x": -0.118265972,
+              "y": -0.002858187,
+              "z": 0.000663109939,
+              "w": 0.9929777
+            },
+            {
+              "name": "upperleg.l",
+              "x": 0.755884469,
+              "y": 1.94339531e-08,
+              "z": -6.96916658e-09,
+              "w": 0.654705048
+            },
+            {
+              "name": "lowerleg.l",
+              "x": 0.615039647,
+              "y": -5.36845057e-08,
+              "z": 4.343672e-08,
+              "w": 0.788496256
+            },
+            {
+              "name": "foot.l",
+              "x": -0.593074441,
+              "y": -1.92957312e-08,
+              "z": 1.16898612e-07,
+              "w": 0.805147648
+            },
+            {
+              "name": "toes.l",
+              "x": -1.46512127e-08,
+              "y": 0.921225667,
+              "z": -0.3890287,
+              "w": -1.38357336e-07
+            },
+            {
+              "name": "upperleg.r",
+              "x": 0.8858394,
+              "y": -2.18845244e-07,
+              "z": 3.581904e-08,
+              "w": -0.46399197
+            },
+            {
+              "name": "lowerleg.r",
+              "x": -0.0179785173,
+              "y": 1.689431e-07,
+              "z": -2.22322782e-07,
+              "w": 0.9998384
+            },
+            {
+              "name": "foot.r",
+              "x": -0.458637983,
+              "y": -2.83867081e-07,
+              "z": 1.18078887e-07,
+              "w": 0.888623238
+            },
+            {
+              "name": "toes.r",
+              "x": -1.56267053e-08,
+              "y": 0.913556039,
+              "z": -0.406712919,
+              "w": -1.38800971e-07
+            }
+          ],
+          "upperArm": [
+            {
+              "x": 317.1428,
+              "y": 285.7352,
+              "z": 117.1218
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "result": {
+    "width": 540,
+    "height": 960,
+    "selected": 0,
+    "modal": false,
+    "skin": {
+      "theme": "fantasy-rpg-indigo-gold",
+      "loadedSprites": 15,
+      "missingSprites": 0
+    },
+    "recruitment": {
+      "dockAlwaysVisible": true,
+      "battleControls": "persistent_tiles_no_pause_or_speed",
+      "open": false,
+      "visibility": 0.0,
+      "revealing": false,
+      "shadeAlpha": 0.0,
+      "modal": {
+        "minX": 0.07,
+        "minY": 0.34,
+        "width": 0.86,
+        "height": 0.395
+      },
+      "reserveTile": {
+        "minX": 0.025,
+        "minY": 0.205,
+        "width": 0.95,
+        "height": 0.09
+      }
+    },
+    "panels": {
+      "damageScope": "wave",
+      "layout": {
+        "headerBottom": 0.85,
+        "damageTop": 0.85,
+        "damageWidth": 0.311126977,
+        "damageAreaRatio": 0.49999997,
+        "synergyTop": 0.85
+      },
+      "damageRows": [
+        {
+          "visible": true,
+          "hero": "Knight",
+          "value": "138"
+        },
+        {
+          "visible": false,
+          "hero": "Rogue",
+          "value": "426"
+        },
+        {
+          "visible": false,
+          "hero": "Ranger",
+          "value": "350"
+        },
+        {
+          "visible": false,
+          "hero": "Knight",
+          "value": "247"
+        },
+        {
+          "visible": false,
+          "hero": "Skeleton_Warrior",
+          "value": "77"
+        },
+        {
+          "visible": false,
+          "hero": "Helmet",
+          "value": ""
+        },
+        {
+          "visible": false,
+          "hero": "Helmet",
+          "value": ""
+        },
+        {
+          "visible": false,
+          "hero": "Helmet",
+          "value": ""
+        }
+      ],
+      "synergies": [
+        {
+          "visible": true,
+          "count": "1/2"
+        },
+        {
+          "visible": true,
+          "count": "1/2"
+        },
+        {
+          "visible": false,
+          "count": "2/2"
+        },
+        {
+          "visible": false,
+          "count": "1/2"
+        },
+        {
+          "visible": false,
+          "count": "1/2"
+        },
+        {
+          "visible": false,
+          "count": "1/2"
+        },
+        {
+          "visible": false,
+          "count": ""
+        },
+        {
+          "visible": false,
+          "count": ""
+        }
+      ],
+      "progress": 0.0,
+      "population": "1/3"
+    },
+    "tip": {
+      "text": "战斗中不能招募、移动或合成",
+      "isError": true,
+      "active": false
+    },
+    "reserveDropArea": {
+      "x": 0.5,
+      "y": 0.25
+    },
+    "recruitAnimating": false,
+    "buttons": [
+      {
+        "id": "damage_wave",
+        "unitId": 0,
+        "x": 0.844882965,
+        "y": 0.826500058,
+        "width": 0.0622253977,
+        "height": 0.04699993
+      },
+      {
+        "id": "damage_run",
+        "unitId": 0,
+        "x": 0.9133309,
+        "y": 0.826500058,
+        "width": 0.06222534,
+        "height": 0.04699993
+      },
+      {
+        "id": "restart",
+        "unitId": 0,
+        "x": 0.8925,
+        "y": 0.967,
+        "width": 0.144999981,
+        "height": 0.0460000373
+      },
+      {
+        "id": "next_wave",
+        "unitId": 0,
+        "x": 0.7425,
+        "y": 0.06849996,
+        "width": 0.465,
+        "height": 0.08500001
+      }
+    ],
+    "cells": [
+      {
+        "lane": 0,
+        "row": 0,
+        "x": 0.337825269,
+        "y": 0.5665267
+      },
+      {
+        "lane": 0,
+        "row": 1,
+        "x": 0.1881654,
+        "y": 0.5665267
+      },
+      {
+        "lane": 0,
+        "row": 2,
+        "x": 0.0385055542,
+        "y": 0.5665267
+      },
+      {
+        "lane": 1,
+        "row": 0,
+        "x": 0.337825269,
+        "y": 0.511679769
+      },
+      {
+        "lane": 1,
+        "row": 1,
+        "x": 0.1881654,
+        "y": 0.511679769
+      },
+      {
+        "lane": 1,
+        "row": 2,
+        "x": 0.0385055542,
+        "y": 0.511679769
+      },
+      {
+        "lane": 2,
+        "row": 0,
+        "x": 0.337825269,
+        "y": 0.456832856
+      },
+      {
+        "lane": 2,
+        "row": 1,
+        "x": 0.1881654,
+        "y": 0.456832856
+      },
+      {
+        "lane": 2,
+        "row": 2,
+        "x": 0.0385055542,
+        "y": 0.456832856
+      }
+    ],
+    "troops": [
+      {
+        "id": 1,
+        "x": 0.560274065,
+        "y": 0.5288543
+      }
+    ],
+    "enemies": [],
+    "camera": {
+      "x": 0.0,
+      "y": 0.0,
+      "width": 1.0,
+      "height": 1.0
+    },
+    "message": "战斗中不能招募、移动或合成",
+    "presentation": {
+      "framework": {
+        "resourceMode": "EditorSimulateMode",
+        "aotStarted": true,
+        "mainLaunched": true,
+        "mvcInitialized": true,
+        "battleModuleOpen": true,
+        "qualityInitialized": true,
+        "qualityTier": "HighFidelity",
+        "packages": [
+          {
+            "name": "LaunchPackage",
+            "manifestReady": true
+          },
+          {
+            "name": "CodePackage",
+            "manifestReady": true
+          },
+          {
+            "name": "MainPackage",
+            "manifestReady": true
+          },
+          {
+            "name": "ModulePackage",
+            "manifestReady": true
+          },
+          {
+            "name": "UnitPackage",
+            "manifestReady": true
+          },
+          {
+            "name": "EffectPackage",
+            "manifestReady": true
+          },
+          {
+            "name": "ScenePackage",
+            "manifestReady": true
+          }
+        ],
+        "resourceEntries": [
+          {
+            "Key": "ModulePackage|SOConfig/QualitySOConfig",
+            "PackageName": "ModulePackage",
+            "Path": "SOConfig/QualitySOConfig",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Grunt/Grunt",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Grunt/Grunt",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Runner/Runner",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Runner/Runner",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Armored/Armored",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Armored/Armored",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Giant/Giant",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Giant/Giant",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Healer/Healer",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Healer/Healer",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Knight/Knight",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Knight/Knight",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Skeleton_Warrior/Skeleton_Warrior",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Skeleton_Warrior/Skeleton_Warrior",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Ranger/Ranger",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Ranger/Ranger",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Skeleton_Minion/Skeleton_Minion",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Skeleton_Minion/Skeleton_Minion",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Mage/Mage",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Mage/Mage",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Skeleton_Mage/Skeleton_Mage",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Skeleton_Mage/Skeleton_Mage",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Rogue/Rogue",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Rogue/Rogue",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Unit/Low/Skeleton_Rogue/Skeleton_Rogue",
+            "PackageName": "UnitPackage",
+            "Path": "Unit/Low/Skeleton_Rogue/Skeleton_Rogue",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_enemy_hit",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_enemy_hit",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_hit_enemy",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_hit_enemy",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_shield_bash",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_shield_bash",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_hit_heavy",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_hit_heavy",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_boss_slam_wave",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_boss_slam_wave",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_boss_slam_burst",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_boss_slam_burst",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_boss_charge",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_boss_charge",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_heal_ring",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_heal_ring",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_heal_orb",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_heal_orb",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_freeze_ring",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_freeze_ring",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_ice_lance",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_ice_lance",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_hit_ice",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_hit_ice",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_shield_slash",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_shield_slash",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_hit_physical",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_hit_physical",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_pierce_flash",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_pierce_flash",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_arrow_basic",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_arrow_basic",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_hit_arrow",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_hit_arrow",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_wind_burst",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_wind_burst",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_arrow_wind",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_arrow_wind",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_hit_wind",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_hit_wind",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_lightning_orb",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_lightning_orb",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_hit_lightning",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_hit_lightning",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_storm_zone",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_storm_zone",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_lightning_strike",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_lightning_strike",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_freeze_aura",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_freeze_aura",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_ice_shard",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_ice_shard",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "EffectPackage|Effect/Low/fx_level_up",
+            "PackageName": "EffectPackage",
+            "Path": "Effect/Low/fx_level_up",
+            "RefCount": 2,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Appearance/Knight",
+            "PackageName": "UnitPackage",
+            "Path": "Appearance/Knight",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Portrait/Mage",
+            "PackageName": "UnitPackage",
+            "Path": "Portrait/Mage",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Portrait/Rogue",
+            "PackageName": "UnitPackage",
+            "Path": "Portrait/Rogue",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Portrait/Ranger",
+            "PackageName": "UnitPackage",
+            "Path": "Portrait/Ranger",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Portrait/Knight",
+            "PackageName": "UnitPackage",
+            "Path": "Portrait/Knight",
+            "RefCount": 1,
+            "HandleValid": true
+          },
+          {
+            "Key": "UnitPackage|Portrait/Skeleton_Warrior",
+            "PackageName": "UnitPackage",
+            "Path": "Portrait/Skeleton_Warrior",
+            "RefCount": 1,
+            "HandleValid": true
+          }
+        ],
+        "navigation": {
+          "backend": "unity_navmesh_agent_attack_slots",
+          "agents": 0,
+          "pooled": 3,
+          "pathRequests": 0,
+          "failedPaths": 0,
+          "buildMs": 7.2262,
+          "nativeAvoidance": "HighQualityRVO",
+          "meshTypes": 5,
+          "actors": []
+        },
+        "pool": {
+          "active": 1,
+          "idle": 42,
+          "prefabCount": 40,
+          "created": 43,
+          "reused": 18,
+          "prewarm": {
+            "ready": true,
+            "elapsedMs": 26.7328,
+            "models": [
+              "Grunt",
+              "Runner",
+              "Armored",
+              "Giant",
+              "Healer",
+              "Knight",
+              "Skeleton_Warrior",
+              "Ranger",
+              "Skeleton_Minion",
+              "Mage",
+              "Skeleton_Mage",
+              "Rogue",
+              "Skeleton_Rogue"
+            ],
+            "timelines": [
+              "enemy_melee_basic",
+              "shield_skill",
+              "giant_slam",
+              "giant_telegraph",
+              "healer_heal",
+              "frost_freeze",
+              "shield_basic",
+              "archer_basic",
+              "archer_skill",
+              "storm_basic",
+              "storm_pool",
+              "frost_basic",
+              "unit_upgrade"
+            ],
+            "effects": [
+              "fx_enemy_hit",
+              "fx_hit_enemy",
+              "fx_shield_bash",
+              "fx_hit_heavy",
+              "fx_boss_slam_wave",
+              "fx_boss_slam_burst",
+              "fx_boss_charge",
+              "fx_heal_ring",
+              "fx_heal_orb",
+              "fx_freeze_ring",
+              "fx_ice_lance",
+              "fx_hit_ice",
+              "fx_shield_slash",
+              "fx_hit_physical",
+              "fx_pierce_flash",
+              "fx_arrow_basic",
+              "fx_hit_arrow",
+              "fx_wind_burst",
+              "fx_arrow_wind",
+              "fx_hit_wind",
+              "fx_lightning_orb",
+              "fx_hit_lightning",
+              "fx_storm_zone",
+              "fx_lightning_strike",
+              "fx_freeze_aura",
+              "fx_ice_shard",
+              "fx_level_up"
+            ],
+            "instancesPerPrefab": 1
+          }
+        },
+        "windows": [
+          {
+            "name": "BattleWindow",
+            "opened": true
+          }
+        ],
+        "note": "这是当前 Unity 宿主的资源与框架状态；Editor 的 DLL 使用编译程序集，不代表手机 HybridCLR 注入通过"
+      },
+      "architecture": "Demo-Aligned:AOT->MainHotUpdate->MVC->ModuleMgr->BattleModule->BattleView(9 Controls)->BattleUnit(7 Controls+FSM)",
+      "cameraX": 0.64,
+      "cameraYaw": 0.0,
+      "cameraMode": "fixed-heading-horizontal-follow",
+      "cameraPitch": 30.0000019,
+      "orthographicSize": 9.8,
+      "cameraAspect": 0.5625,
+      "cameraBaseX": 0.25,
+      "cameraMaxX": 1.65,
+      "cameraRig": "CameraFollowRig->CameraRotatePivot->ShakeTrans->CombatCamera",
+      "environment": {
+        "theme": "kaykit-forest-ruins-road-horizontal",
+        "infiniteScrolling": true,
+        "entrance": "roadside-ruined-gate",
+        "chunkCount": 5,
+        "scrollSpeed": 1.56,
+        "scrollOffset": 7.18,
+        "modelInstances": 464,
+        "missingModels": 0,
+        "shader": "Scene/Simple",
+        "shaderSupported": true,
+        "renderers": 57,
+        "staticBatchedRenderers": 3,
+        "colliders": 0,
+        "missingMaterials": 0,
+        "note": "无限横向循环遗迹大道（含远景视差），无城墙无栅栏，不添加玩法碰撞"
+      },
+      "skillTimeline": {
+        "engine": "shared:TimelinePlayback/TimelinePlayer",
+        "loadedTimelines": 16,
+        "loadedBindings": 18,
+        "activeCount": 0,
+        "totalPlayed": 8,
+        "totalCancelled": 0,
+        "lastPlayedId": "shield_basic",
+        "active": []
+      },
+      "actors": [
+        {
+          "id": 1,
+          "role": "Knight",
+          "model": "Unit_Knight",
+          "active": true,
+          "x": 1.30249846,
+          "z": -0.00225784443,
+          "facingYaw": 270.052734,
+          "movementSpeed": -1.0,
+          "motionPaused": false,
+          "forceWalk": true,
+          "fsmState": "Move",
+          "hasAnimator": true,
+          "hasUnitMono": true,
+          "hitStopped": false,
+          "groundMarkers": [
+            {
+              "name": "StatusRing",
+              "active": false
+            }
+          ],
+          "action": "Walk",
+          "actionTime": 0.2851739,
+          "animationPlaying": true,
+          "renderers": [
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            },
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            },
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            },
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            },
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            },
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            },
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            },
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            },
+            {
+              "type": "SkinnedMeshRenderer",
+              "visible": true,
+              "shaders": [
+                "Roco/Character"
+              ],
+              "supported": true
+            }
+          ],
+          "bonePose": [
+            {
+              "name": "root",
+              "x": -2.18556924e-08,
+              "y": -1.19209275e-07,
+              "z": 2.60540135e-15,
+              "w": 1.0
+            },
+            {
+              "name": "hips",
+              "x": 0.139818847,
+              "y": 1.18038294e-07,
+              "z": -1.66677019e-08,
+              "w": 0.9901771
+            },
+            {
+              "name": "spine",
+              "x": 0.0391675569,
+              "y": -7.09997543e-15,
+              "z": 2.78302283e-16,
+              "w": 0.9992327
+            },
+            {
+              "name": "chest",
+              "x": -0.0335970744,
+              "y": -0.00298659666,
+              "z": -0.01088937,
+              "w": 0.9993717
+            },
+            {
+              "name": "upperarm.l",
+              "x": -0.660272539,
+              "y": 0.212550908,
+              "z": 0.573447645,
+              "w": 0.435913056
+            },
+            {
+              "name": "lowerarm.l",
+              "x": -2.986959e-08,
+              "y": 6.720074e-08,
+              "z": 0.615099549,
+              "w": 0.788449466
+            },
+            {
+              "name": "wrist.l",
+              "x": -1.67697713e-08,
+              "y": 1.8633084e-09,
+              "z": -0.0266581047,
+              "w": 0.999644637
+            },
+            {
+              "name": "hand.l",
+              "x": -0.05192174,
+              "y": 0.4475226,
+              "z": 0.07449122,
+              "w": 0.889650941
+            },
+            {
+              "name": "handslot.l",
+              "x": -0.05450545,
+              "y": -0.0545054264,
+              "z": 0.5391622,
+              "w": 0.838667035
+            },
+            {
+              "name": "upperarm.r",
+              "x": 0.6659092,
+              "y": 0.0458594561,
+              "z": 0.487336367,
+              "w": -0.5629966
+            },
+            {
+              "name": "lowerarm.r",
+              "x": -4.22738777e-09,
+              "y": -9.4911826e-08,
+              "z": -0.628652334,
+              "w": 0.7776865
+            },
+            {
+              "name": "wrist.r",
+              "x": -3.726615e-09,
+              "y": 3.72661457e-09,
+              "z": 0.02665808,
+              "w": 0.999644637
+            },
+            {
+              "name": "hand.r",
+              "x": -0.0867619,
+              "y": -0.424486935,
+              "z": -0.2792947,
+              "w": 0.856900036
+            },
+            {
+              "name": "handslot.r",
+              "x": -0.0545054525,
+              "y": 0.0545054376,
+              "z": -0.5391622,
+              "w": 0.838667035
+            },
+            {
+              "name": "head",
+              "x": -0.06228162,
+              "y": -0.00184678065,
+              "z": 0.00036603515,
+              "w": 0.9980569
+            },
+            {
+              "name": "upperleg.l",
+              "x": 0.9445981,
+              "y": 3.660713e-09,
+              "z": -2.031864e-08,
+              "w": -0.328229368
+            },
+            {
+              "name": "lowerleg.l",
+              "x": 0.00199192087,
+              "y": -6.90427342e-08,
+              "z": 1.36912093e-09,
+              "w": 0.999998033
+            },
+            {
+              "name": "foot.l",
+              "x": -0.6091297,
+              "y": -2.16402611e-08,
+              "z": 1.16487378e-07,
+              "w": 0.7930707
+            },
+            {
+              "name": "toes.l",
+              "x": -2.26807568e-08,
+              "y": 0.8970163,
+              "z": -0.4419976,
+              "w": -1.372698e-07
+            },
+            {
+              "name": "upperleg.r",
+              "x": 0.7085134,
+              "y": -9.986244e-08,
+              "z": -1.97999341e-07,
+              "w": 0.7056974
+            },
+            {
+              "name": "lowerleg.r",
+              "x": 0.709159553,
+              "y": -4.35151577e-08,
+              "z": -2.758181e-07,
+              "w": 0.7050481
+            },
+            {
+              "name": "foot.r",
+              "x": -0.411727,
+              "y": -2.77330969e-07,
+              "z": 1.3270521e-07,
+              "w": 0.9113073
+            },
+            {
+              "name": "toes.r",
+              "x": -1.27617374e-08,
+              "y": 0.921747,
+              "z": -0.387791783,
+              "w": -1.39093672e-07
+            }
+          ],
+          "upperArm": [
+            {
+              "x": 304.973572,
+              "y": 273.773621,
+              "z": 157.50975
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "nextWave": {
+    "schemaVersion": 9,
+    "economy": {
+      "gold": 13,
+      "shopRevision": 2,
+      "revealing": false,
+      "revealRemaining": 0.0,
+      "refreshCost": 2,
+      "freeRefreshes": 0,
+      "experienceCost": 4,
+      "experienceAmount": 4,
+      "population": 3,
+      "populationLimit": 7,
+      "populationExperience": 2,
+      "populationExperienceNeeded": 4,
+      "tierOdds": [
+        75,
+        25,
+        0
+      ],
+      "offers": [
+        {
+          "slot": 0,
+          "heroId": "Knight",
+          "sold": false,
+          "price": 1,
+          "tier": 1,
+          "canUpgrade": false
+        },
+        {
+          "slot": 1,
+          "heroId": "Ranger",
+          "sold": false,
+          "price": 1,
+          "tier": 1,
+          "canUpgrade": false
+        },
+        {
+          "slot": 2,
+          "heroId": "Mage",
+          "sold": false,
+          "price": 2,
+          "tier": 2,
+          "canUpgrade": false
+        }
+      ]
+    },
+    "waveRecovery": {
+      "restoreHealth": false,
+      "reviveFallen": false,
+      "clearTemporaryEffects": true,
+      "resetSkillCooldowns": true,
+      "startingMana": 0,
+      "fallenLeaveAfterWave": true
+    },
+    "skills": [],
+    "layout": "horizontal-free-deploy-navmesh",
+    "phase": "Preparation",
+    "seed": 24,
+    "wave": 2,
+    "totalWaves": 10,
+    "marchDistance": 25.0,
+    "aliveTroops": 1,
+    "regrouping": false,
+    "enraged": false,
+    "deployBox": {
+      "minX": -5.2,
+      "maxX": -0.35,
+      "minZ": -2.65,
+      "maxZ": 2.65
+    },
+    "deployedCount": 1,
+    "maxDeployed": 3,
+    "popExp": 2,
+    "popExpNeeded": 4,
+    "damageStatistics": [
+      {
+        "heroId": "Knight",
+        "star": 2,
+        "waveDamage": 138.0,
+        "totalDamage": 138.0
+      }
+    ],
+    "paused": false,
+    "speed": 1,
+    "battleTime": 0.0,
+    "forecast": [
+      {
+        "kind": "Grunt",
+        "name": "狼人",
+        "batch": 1,
+        "star": 1,
+        "lane": 1,
+        "at": 0.0
+      },
+      {
+        "kind": "Grunt",
+        "name": "狼人",
+        "batch": 1,
+        "star": 1,
+        "lane": 1,
+        "at": 0.0
+      },
+      {
+        "kind": "Runner",
+        "name": "疾行狼",
+        "batch": 2,
+        "star": 1,
+        "lane": 0,
+        "at": 3.4533
+      }
+    ],
+    "spawned": 0,
+    "synergies": [],
+    "enemySynergies": [],
+    "units": [
+      {
+        "id": 1,
+        "kind": "Warrior",
+        "name": "骑士",
+        "heroId": "Knight",
+        "race": "Human",
+        "job": "Warrior",
+        "star": 2,
+        "lane": 1,
+        "row": 0,
+        "homeX": -1.15,
+        "homeZ": 0.0,
+        "x": -1.15,
+        "z": 0.0,
+        "vx": 0.0,
+        "vz": 0.0,
+        "targetId": 0,
+        "aiState": "Idle",
+        "navigation": {
+          "status": "Holding",
+          "blockReason": "",
+          "blockedFor": 0.0,
+          "goalX": 0.0,
+          "goalZ": 0.0,
+          "revision": 0,
+          "remainingCorners": 0,
+          "corners": []
+        },
+        "facingYaw": 90.0,
+        "turnSpeed": 1080.0,
+        "moveSpeed": 2.4,
+        "canMerge": false,
+        "hp": 340.0,
+        "alive": true,
+        "maxHp": 630.0,
+        "shield": 0.0,
+        "cooldown": 0.0,
+        "combat": {
+          "mana": 0.0,
+          "maxMana": 100.0,
+          "jumped": false,
+          "jumping": false,
+          "properties": {
+            "health": 630.0,
+            "attack": 40.25,
+            "armor": 45.0,
+            "magicResist": 15.0,
+            "attackSpeed": 0.92,
+            "moveSpeed": 2.4,
+            "range": 1.2
+          },
+          "statuses": [],
+          "buffs": [
+            {
+              "stat": "Armor",
+              "source": "Resolve/1",
+              "amount": 15.0,
+              "until": null
+            }
+          ],
+          "skills": [
+            {
+              "slot": 1,
+              "id": "ShieldStrike",
+              "name": "盾锋",
+              "passive": false,
+              "unlocked": true,
+              "readyIn": 0.0
+            },
+            {
+              "slot": 2,
+              "id": "Resolve",
+              "name": "坚韧",
+              "passive": true,
+              "unlocked": true,
+              "readyIn": 0.0
+            },
+            {
+              "slot": 3,
+              "id": "Rally",
+              "name": "军旗号令",
+              "passive": false,
+              "unlocked": false,
+              "readyIn": 0.0
+            }
+          ]
+        }
+      }
+    ],
+    "enemies": [],
+    "pending": [],
+    "rewards": [],
+    "rewardOptions": [],
+    "bossTelegraph": {
+      "lane": -1,
+      "impactAt": -1.0
+    },
+    "lastEventSequence": 70,
+    "events": [
+      {
+        "Sequence": 36,
+        "Type": "hit",
+        "Message": "物理命中",
+        "Source": 1,
+        "Target": 4,
+        "Lane": 1,
+        "Amount": 36.0,
+        "Time": 3.04999828,
+        "SkillInstanceId": 3,
+        "TimelineId": "shield_basic",
+        "Trigger": "BasicAttack",
+        "CasterX": 2.67012787,
+        "CasterZ": 0.00346922269,
+        "TargetX": 3.753729,
+        "TargetZ": -0.00134230754,
+        "FacingYaw": 90.25441
+      },
+      {
+        "Sequence": 37,
+        "Type": "ai_state_changed",
+        "Message": "Engaging -> Dead",
+        "Source": 4,
+        "Target": 1,
+        "Lane": -1,
+        "Amount": 0.0,
+        "Time": 3.04999828,
+        "SkillInstanceId": 3,
+        "TimelineId": "shield_basic",
+        "Trigger": "BasicAttack",
+        "CasterX": 2.67012787,
+        "CasterZ": 0.00346922269,
+        "TargetX": 3.753729,
+        "TargetZ": -0.00134230754,
+        "FacingYaw": 90.25441
+      },
+      {
+        "Sequence": 38,
+        "Type": "enemy_killed",
+        "Message": "狼人",
+        "Source": 1,
+        "Target": 4,
+        "Lane": 1,
+        "Amount": 0.0,
+        "Time": 3.04999828,
+        "SkillInstanceId": 3,
+        "TimelineId": "shield_basic",
+        "Trigger": "BasicAttack",
+        "CasterX": 2.67012787,
+        "CasterZ": 0.00346922269,
+        "TargetX": 3.753729,
+        "TargetZ": -0.00134230754,
+        "FacingYaw": 90.25441
+      },
+      {
+        "Sequence": 39,
+        "Type": "cast_impact",
+        "Message": "BasicAttack",
+        "Source": 1,
+        "Target": 4,
+        "Lane": 1,
+        "Amount": 0.0,
+        "Time": 3.04999828,
+        "SkillInstanceId": 3,
+        "TimelineId": "shield_basic",
+        "Trigger": "BasicAttack",
+        "CasterX": 2.67012787,
+        "CasterZ": 0.00346922269,
+        "TargetX": 3.753729,
+        "TargetZ": -0.00134230754,
+        "FacingYaw": 90.25441
+      },
+      {
+        "Sequence": 40,
+        "Type": "cast_completed",
+        "Message": "BasicAttack",
+        "Source": 1,
+        "Target": 4,
+        "Lane": 1,
+        "Amount": 0.0,
+        "Time": 3.299998,
+        "SkillInstanceId": 3,
+        "TimelineId": "shield_basic",
+        "Trigger": "BasicAttack",
+        "CasterX": 2.67012787,
+        "CasterZ": 0.00346922269,
+        "TargetX": 3.753729,
+        "TargetZ": -0.00134230754,
+        "FacingYaw": 90.25441
+      },
+      {
+        "Sequence": 41,
+        "Type": "ai_state_changed",
+        "Message": "Engaging -> Waiting",
+        "Source": 1,
+        "Target": 5,
+        "Lane": -1,
+        "Amount": 0.0,
+        "Time": 3.299998,
+        "SkillInstanceId": 0,
+        "TimelineId": null,
+        "Trigger": null,
+        "CasterX": 0.0,
+        "CasterZ": 0.0,
+        "TargetX": 0.0,
+        "TargetZ": 0.0,
+        "FacingYaw": 0.0
+      },
+      {
+        "Sequence": 42,
+        "Type": "ai_state_changed",
+        "Message": "Waiting -> Pursuing",
+        "Source": 1,
+        "Target": 5,
+        "Lane": -1,
+        "Amount": 0.0,
+        "Time": 3.399998,
+        "SkillInstanceId": 0,
+        "TimelineId": null,
+        "Trigger": null,
+        "CasterX": 0.0,
+        "CasterZ": 0.0,
+        "TargetX": 0.0,
+        "TargetZ": 0.0,
+        "FacingYaw": 0.0
+      },
+      {
+        "Sequence": 43,
+        "Type": "ai_state_changed",
+        "Message": "Pursuing -> Engaging",
+        "Source": 1,
+        "Target": 5,
+        "Lane": -1,
+        "Amount": 0.0,
+        "Time": 3.59999776,
+        "SkillInstanceId": 0,
+        "TimelineId": null,
+        "Trigger": null,
+        "CasterX": 0.0,
+        "CasterZ": 0.0,
+        "TargetX": 0.0,
+        "TargetZ": 0.0,
+        "FacingYaw": 0.0
+      },
+      {
+        "Sequence": 44,
+        "Type": "ai_state_changed",
+        "Message": "Pursuing -> Engaging",
+        "Source": 5,
+        "Target": 1,
+        "Lane": -1,
+        "Amount": 0.0,
+        "Time": 3.74999762,
+        "SkillInstanceId": 0,
+        "TimelineId": null,
+        "Trigger": null,
+        "CasterX": 0.0,
+        "CasterZ": 0.0,
+        "TargetX": 0.0,
+        "TargetZ": 0.0,
+        "FacingYaw": 0.0
+      },
+      {
+        "Sequence": 45,
+        "Type": "cast_started",
+        "Message": "EnemyAttack",
+        "Source": 5,
+        "Target": 1,
+        "Lane": 1,
+        "Amount": 0.0,
+        "Time": 3.74999762,
+        "SkillInstanceId": 4,
+        "TimelineId": "enemy_melee_basic",
+        "Trigger": "EnemyAttack",
+        "CasterX": 3.48771143,
+        "CasterZ": -0.880212247,
+        "TargetX": 2.87233472,
+        "TargetZ": -0.00370308338,
+        "FacingYaw": -44.3407364
+      },
+      {
+        "Sequence": 46,
+        "Type": "cast_launched",
+        "Message": "EnemyAttack",
+        "Source": 5,
+        "Target": 1,
+        "Lane": 1,
+        "Amount": 0.0,
+        "Time": 3.89999747,
+        "SkillInstanceId": 4,
+        "TimelineId": "enemy_melee_basic",
+        "Trigger": "EnemyAttack",
+        "CasterX": 3.48771143,
+        "CasterZ": -0.880212247,
+        "TargetX": 2.87233472,
+        "TargetZ": -0.00370308338,
+        "FacingYaw": -44.3407364
+      },
+      {
+        "Sequence": 47,
+        "Type": "troop_hit",
+        "Message": "物理命中",
+        "Source": 5,
+        "Target": 1,
+        "Lane": 1,
+        "Amount": 7.0,
+        "Time": 3.94999743,
+        "SkillInstanceId": 4,
+        "TimelineId": "enemy_melee_basic",
+        "Trigger": "EnemyAttack",
+        "CasterX": 3.48771143,
+        "CasterZ": -0.880212247,
+        "TargetX": 2.87233472,
+        "TargetZ": -0.00370308338,
+        "FacingYaw": -44.3407364
+      },
+      {
+        "Sequence": 48,
+        "Type": "cast_impact",
+        "Message": "EnemyAttack",
+        "Source": 5,
+        "Target": 1,
+        "Lane": 1,
+        "Amount": 0.0,
+        "Time": 3.94999743,
+        "SkillInstanceId": 4,
+        "TimelineId": "enemy_melee_basic",
+        "Trigger": "EnemyAttack",
+        "CasterX": 3.48771143,
+        "CasterZ": -0.880212247,
+        "TargetX": 2.87233472,
+        "TargetZ": -0.00370308338,
+        "FacingYaw": -44.3407364
+      },
+      {
+        "Sequence": 49,
+        "Type": "cast_started",
+        "Message": "BasicAttack",
+        "Source": 1,
+        "Target": 5,
+        "Lane": 1,
+        "Amount": 0.0,
+        "Time": 3.99999738,
+        "SkillInstanceId": 5,
+        "TimelineId": "shield_basic",
+        "Trigger": "BasicAttack",
+        "CasterX": 2.87233472,
+        "CasterZ": -0.00370308338,
+        "TargetX": 3.48771143,
+        "TargetZ": -0.880212247,
+        "FacingYaw": 144.9282
+      },
+      {
+        "Sequence": 50,
+        "Type": "cast_launched",
+        "Message": "BasicAttack",
+        "Source": 1,
+        "Target": 5,
+        "Lane": 1,
+        "Amount": 0.0,
+        "Time": 4.09999752,
+        "SkillInstanceId": 5,
+        "TimelineId": "shield_basic",
+        "Trigger": "BasicAttack",
+        "CasterX": 2.87233472,
+        "CasterZ": -0.00370308338,
+        "TargetX": 3.48771143,
+        "TargetZ": -0.880212247,
+        "FacingYaw": 144.9282
+      },
+      {
+        "Sequence": 51,
+        "Type": "cast_completed",
+        "Message": "EnemyAttack",
+        "Source": 5,
+        "Target": 1,
+        "Lane": 1,
+        "Amount": 0.0,
+        "Time": 4.14999771,
+        "SkillInstanceId": 4,
+        "TimelineId": "enemy_melee_basic",
+        "Trigger": "EnemyAttack",
+        "CasterX": 3.48771143,
+        "CasterZ": -0.880212247,
+        "TargetX": 2.87233472,
+        "TargetZ": -0.00370308338,
+        "FacingYaw": -44.3407364
+      },
+      {
+        "Sequence": 52,
+        "Type": "hit",
+        "Message": "物理命中",
+        "Source": 1,
+        "Target": 5,
+        "Lane": 1,
+        "Amount": 39.0,
+        "Time": 4.14999771,
+        "SkillInstanceId": 5,
+        "TimelineId": "shield_basic",
+        "Trigger": "BasicAttack",
+        "CasterX": 2.87233472,
+        "CasterZ": -0.00370308338,
+        "TargetX": 3.48771143,
+        "TargetZ": -0.880212247,
+        "FacingYaw": 144.9282
+      },
+      {
+        "Sequence": 53,
+        "Type": "cast_impact",
+        "Message": "BasicAttack",
+        "Source": 1,
+        "Target": 5,
+        "Lane": 1,
+        "Amount": 0.0,
+        "Time": 4.14999771,
+        "SkillInstanceId": 5,
+        "TimelineId": "shield_basic",
+        "Trigger": "BasicAttack",
+        "CasterX": 2.87233472,
+        "CasterZ": -0.00370308338,
+        "TargetX": 3.48771143,
+        "TargetZ": -0.880212247,
+        "FacingYaw": 144.9282
+      },
+      {
+        "Sequence": 54,
+        "Type": "cast_completed",
+        "Message": "BasicAttack",
+        "Source": 1,
+        "Target": 5,
+        "Lane": 1,
+        "Amount": 0.0,
+        "Time": 4.39999866,
+        "SkillInstanceId": 5,
+        "TimelineId": "shield_basic",
+        "Trigger": "BasicAttack",
+        "CasterX": 2.87233472,
+        "CasterZ": -0.00370308338,
+        "TargetX": 3.48771143,
+        "TargetZ": -0.880212247,
+        "FacingYaw": 144.9282
+      },
+      {
+        "Sequence": 55,
+        "Type": "cast_started",
+        "Message": "EnemyAttack",
+        "Source": 5,
+        "Target": 1,
+        "Lane": 1,
+        "Amount": 0.0,
+        "Time": 4.85000038,
+        "SkillInstanceId": 6,
+        "TimelineId": "enemy_melee_basic",
+        "Trigger": "EnemyAttack",
+        "CasterX": 3.48771143,
+        "CasterZ": -0.880212247,
+        "TargetX": 2.87233472,
+        "TargetZ": -0.00370308338,
+        "FacingYaw": -35.0718
+      },
+      {
+        "Sequence": 56,
+        "Type": "cast_launched",
+        "Message": "EnemyAttack",
+        "Source": 5,
+        "Target": 1,
+        "Lane": 1,
+        "Amount": 0.0,
+        "Time": 5.000001,
+        "SkillInstanceId": 6,
+        "TimelineId": "enemy_melee_basic",
+        "Trigger": "EnemyAttack",
+        "CasterX": 3.48771143,
+        "CasterZ": -0.880212247,
+        "TargetX": 2.87233472,
+        "TargetZ": -0.00370308338,
+        "FacingYaw": -35.0718
+      },
+      {
+        "Sequence": 57,
+        "Type": "troop_hit",
+        "Message": "物理命中",
+        "Source": 5,
+        "Target": 1,
+        "Lane": 1,
+        "Amount": 7.0,
+        "Time": 5.050001,
+        "SkillInstanceId": 6,
+        "TimelineId": "enemy_melee_basic",
+        "Trigger": "EnemyAttack",
+        "CasterX": 3.48771143,
+        "CasterZ": -0.880212247,
+        "TargetX": 2.87233472,
+        "TargetZ": -0.00370308338,
+        "FacingYaw": -35.0718
+      },
+      {
+        "Sequence": 58,
+        "Type": "cast_impact",
+        "Message": "EnemyAttack",
+        "Source": 5,
+        "Target": 1,
+        "Lane": 1,
+        "Amount": 0.0,
+        "Time": 5.050001,
+        "SkillInstanceId": 6,
+        "TimelineId": "enemy_melee_basic",
+        "Trigger": "EnemyAttack",
+        "CasterX": 3.48771143,
+        "CasterZ": -0.880212247,
+        "TargetX": 2.87233472,
+        "TargetZ": -0.00370308338,
+        "FacingYaw": -35.0718
+      },
+      {
+        "Sequence": 59,
+        "Type": "cast_started",
+        "Message": "BasicAttack",
+        "Source": 1,
+        "Target": 5,
+        "Lane": 1,
+        "Amount": 0.0,
+        "Time": 5.10000134,
+        "SkillInstanceId": 7,
+        "TimelineId": "shield_basic",
+        "Trigger": "BasicAttack",
+        "CasterX": 2.87233472,
+        "CasterZ": -0.00370308338,
+        "TargetX": 3.48771143,
+        "TargetZ": -0.880212247,
+        "FacingYaw": 144.9282
+      },
+      {
+        "Sequence": 60,
+        "Type": "cast_launched",
+        "Message": "BasicAttack",
+        "Source": 1,
+        "Target": 5,
+        "Lane": 1,
+        "Amount": 0.0,
+        "Time": 5.20000172,
+        "SkillInstanceId": 7,
+        "TimelineId": "shield_basic",
+        "Trigger": "BasicAttack",
+        "CasterX": 2.87233472,
+        "CasterZ": -0.00370308338,
+        "TargetX": 3.48771143,
+        "TargetZ": -0.880212247,
+        "FacingYaw": 144.9282
+      },
+      {
+        "Sequence": 61,
+        "Type": "cast_completed",
+        "Message": "EnemyAttack",
+        "Source": 5,
+        "Target": 1,
+        "Lane": 1,
+        "Amount": 0.0,
+        "Time": 5.250002,
+        "SkillInstanceId": 6,
+        "TimelineId": "enemy_melee_basic",
+        "Trigger": "EnemyAttack",
+        "CasterX": 3.48771143,
+        "CasterZ": -0.880212247,
+        "TargetX": 2.87233472,
+        "TargetZ": -0.00370308338,
+        "FacingYaw": -35.0718
+      },
+      {
+        "Sequence": 62,
+        "Type": "hit",
+        "Message": "物理命中",
+        "Source": 1,
+        "Target": 5,
+        "Lane": 1,
+        "Amount": 24.0,
+        "Time": 5.250002,
+        "SkillInstanceId": 7,
+        "TimelineId": "shield_basic",
+        "Trigger": "BasicAttack",
+        "CasterX": 2.87233472,
+        "CasterZ": -0.00370308338,
+        "TargetX": 3.48771143,
+        "TargetZ": -0.880212247,
+        "FacingYaw": 144.9282
+      },
+      {
+        "Sequence": 63,
+        "Type": "ai_state_changed",
+        "Message": "Engaging -> Dead",
+        "Source": 5,
+        "Target": 1,
+        "Lane": -1,
+        "Amount": 0.0,
+        "Time": 5.250002,
+        "SkillInstanceId": 7,
+        "TimelineId": "shield_basic",
+        "Trigger": "BasicAttack",
+        "CasterX": 2.87233472,
+        "CasterZ": -0.00370308338,
+        "TargetX": 3.48771143,
+        "TargetZ": -0.880212247,
+        "FacingYaw": 144.9282
+      },
+      {
+        "Sequence": 64,
+        "Type": "enemy_killed",
+        "Message": "疾行狼",
+        "Source": 1,
+        "Target": 5,
+        "Lane": 1,
+        "Amount": 0.0,
+        "Time": 5.250002,
+        "SkillInstanceId": 7,
+        "TimelineId": "shield_basic",
+        "Trigger": "BasicAttack",
+        "CasterX": 2.87233472,
+        "CasterZ": -0.00370308338,
+        "TargetX": 3.48771143,
+        "TargetZ": -0.880212247,
+        "FacingYaw": 144.9282
+      },
+      {
+        "Sequence": 65,
+        "Type": "cast_impact",
+        "Message": "BasicAttack",
+        "Source": 1,
+        "Target": 5,
+        "Lane": 1,
+        "Amount": 0.0,
+        "Time": 5.250002,
+        "SkillInstanceId": 7,
+        "TimelineId": "shield_basic",
+        "Trigger": "BasicAttack",
+        "CasterX": 2.87233472,
+        "CasterZ": -0.00370308338,
+        "TargetX": 3.48771143,
+        "TargetZ": -0.880212247,
+        "FacingYaw": 144.9282
+      },
+      {
+        "Sequence": 66,
+        "Type": "gold_income",
+        "Message": "波次补给 +6金币",
+        "Source": 0,
+        "Target": 0,
+        "Lane": -1,
+        "Amount": 6.0,
+        "Time": 5.250002,
+        "SkillInstanceId": 0,
+        "TimelineId": null,
+        "Trigger": null,
+        "CasterX": 0.0,
+        "CasterZ": 0.0,
+        "TargetX": 0.0,
+        "TargetZ": 0.0,
+        "FacingYaw": 0.0
+      },
+      {
+        "Sequence": 67,
+        "Type": "wave_cleared",
+        "Message": "本波告捷！保留剩余生命，状态与冷却重置，阵亡不复活，人口经验 +2",
+        "Source": 0,
+        "Target": 0,
+        "Lane": -1,
+        "Amount": 0.0,
+        "Time": 5.250002,
+        "SkillInstanceId": 0,
+        "TimelineId": null,
+        "Trigger": null,
+        "CasterX": 0.0,
+        "CasterZ": 0.0,
+        "TargetX": 0.0,
+        "TargetZ": 0.0,
+        "FacingYaw": 0.0
+      },
+      {
+        "Sequence": 68,
+        "Type": "shop_refreshed",
+        "Message": "本波招募英雄已准备",
+        "Source": 0,
+        "Target": 0,
+        "Lane": -1,
+        "Amount": 0.0,
+        "Time": 0.0,
+        "SkillInstanceId": 0,
+        "TimelineId": null,
+        "Trigger": null,
+        "CasterX": 0.0,
+        "CasterZ": 0.0,
+        "TargetX": 0.0,
+        "TargetZ": 0.0,
+        "FacingYaw": 0.0
+      },
+      {
+        "Sequence": 69,
+        "Type": "wave_prepared",
+        "Message": "军团保留剩余生命，推进至下一战区",
+        "Source": 0,
+        "Target": 0,
+        "Lane": -1,
+        "Amount": 0.0,
+        "Time": 0.0,
+        "SkillInstanceId": 0,
+        "TimelineId": null,
+        "Trigger": null,
+        "CasterX": 0.0,
+        "CasterZ": 0.0,
+        "TargetX": 0.0,
+        "TargetZ": 0.0,
+        "FacingYaw": 0.0
+      },
+      {
+        "Sequence": 70,
+        "Type": "shop_revealed",
+        "Message": "招募英雄揭晓完成",
+        "Source": 0,
+        "Target": 0,
+        "Lane": -1,
+        "Amount": 0.0,
+        "Time": 0.0,
+        "SkillInstanceId": 0,
+        "TimelineId": null,
+        "Trigger": null,
+        "CasterX": 0.0,
+        "CasterZ": 0.0,
+        "TargetX": 0.0,
+        "TargetZ": 0.0,
+        "FacingYaw": 0.0
+      }
+    ],
+    "availableActions": [
+      "deploy",
+      "restart",
+      "refresh_recruitment",
+      "buy_recruit",
+      "buy_population_experience",
+      "start_wave"
+    ]
+  }
+}

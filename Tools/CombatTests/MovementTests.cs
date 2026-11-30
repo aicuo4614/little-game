@@ -23,7 +23,8 @@ static class MovementTests
         State(CombatAiState.Dead, true, false, false, 0, CombatAiState.Idle);
 
         var s = NavigationTests.AttachStub(new BattleSession(173));
-        s.Execute(new BattleCommand { Kind = CommandKind.Spin });
+        s.AdvancePreparation(1);
+        s.Execute(new BattleCommand { Kind = CommandKind.BuyRecruit, Slot = 0 });
         var troop = s.Troops[0];
         s.Execute(new BattleCommand { Kind = CommandKind.Deploy, UnitId = troop.Id, Lane = 1, Row = 0 });
         s.Execute(new BattleCommand { Kind = CommandKind.StartWave });

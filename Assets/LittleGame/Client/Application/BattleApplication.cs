@@ -19,11 +19,11 @@ namespace LittleGame.Client
         public LittleGame.Client.Battle.BattleNavMeshNavigation Navigation { get; private set; }
         private readonly IFacade facade;
         public BattleSession Session { get; private set; }
-        public CommandResult LastResult { get; private set; } = new CommandResult(true, "先看三路敌情，再转盘招募");
+        public CommandResult LastResult { get; private set; } = new CommandResult(true, "选择英雄，组建军团");
         public bool SaveAvailable { get; private set; } = true;
         public event Action<string> PersistenceError;
         public static int FreshSeed() => unchecked((int)DateTime.UtcNow.Ticks ^ Environment.TickCount);
-        public BattleApplication(IRunStore store)
+        public BattleApplication(IRunStore store, bool resumeSavedRun = false)
         {
             this.store = store;
             BattleTables.Configure(name =>
@@ -32,7 +32,9 @@ namespace LittleGame.Client
                 return source != null ? source.text : throw new System.IO.FileNotFoundException("找不到战斗配表：" + name);
             });
             facade = MVC.Facade ?? throw new InvalidOperationException("MVC 必须先完成初始化");
-            try { var save = store?.Load(); Session = save == null ? new BattleSession(FreshSeed()) : BattleSession.Restore(save); }
+            // 默认进入新远征，不能把自动化验收或上一局军团悄悄带入开局。
+            // 恢复检查点必须由调用方显式请求，存档本身仍保持原有格式。
+            try { var save = resumeSavedRun ? store?.Load() : null; Session = save == null ? new BattleSession(FreshSeed()) : BattleSession.Restore(save); }
             catch (Exception e) { Session = new BattleSession(); SaveAvailable = false; LastResult = new CommandResult(true, "旧档无法恢复，已开新局；原档保留：" + e.Message); }
             BindNavigation();
         }
@@ -52,7 +54,7 @@ namespace LittleGame.Client
             var phase = Session.Phase;
             Navigation.PrepareFrame(phase == RunPhase.Fighting, Session.Paused, Session.Speed);
             if (phase == RunPhase.Fighting) Session.Advance(dt);
-            else Session.StepRegroup(dt);
+            else { Session.AdvancePreparation(dt); Session.StepRegroup(dt); }
             if (Session.Phase != phase) { SaveCheckpoint(); facade.SendNotification(Changed); }
         }
         public void SaveCheckpoint()

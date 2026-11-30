@@ -223,6 +223,7 @@ namespace LittleGame.Client.Editor
                     AddBladeArc(root, fallbackShader, spec.EffectId == "fx_shield_bash" ? 0.8f : 0.62f);
                 }
                 SkillEffectAccentBuilder.Add(root, instance, spec.EffectId, fallbackShader);
+                ProjectilePresentationBuilder.Add(root, spec.EffectId);
                 int expectedParticleCount = root.GetComponentsInChildren<ParticleSystem>(true).Length;
                 PrefabUtility.SaveAsPrefabAsset(root, outPath);
                 int savedParticleCount = AssetDatabase.LoadAssetAtPath<GameObject>(outPath).GetComponentsInChildren<ParticleSystem>(true).Length;

@@ -98,6 +98,7 @@ public class TimelineControl
         {
             clips[i].Init(this, clips[i].Config);
         }
+        SetOriginCamera(resetSceneView);
     }
 
     public void OnDrawGizmos()
@@ -138,11 +139,6 @@ public class TimelineControl
 
     private void SetOriginCamera(bool resetSceneView)
     {
-        if (resetSceneView && SceneView.lastActiveSceneView != null)
-        {
-            TimelinePortraitPreview.FrameSceneView();
-        }
-
         var battleCameraGo = EditorTimelineUtil.FindBattleCameraGameObject();
         if (battleCameraGo == null)
         {
@@ -151,7 +147,11 @@ public class TimelineControl
         }
 
         var battleCamera = BattleCameraMonoBinder.EnsureBound(battleCameraGo);
-        TimelinePortraitPreview.ApplyCamera(battleCamera);
+        TimelinePortraitPreview.ApplyCamera(battleCamera, this);
+        if (resetSceneView && SceneView.lastActiveSceneView != null)
+        {
+            TimelinePortraitPreview.FrameSceneView();
+        }
     }
 
 
@@ -1798,7 +1798,6 @@ public class TimelineControl
         sharedPlayback.Stop();
         previewRefresh.Cancel();
         SceneDarkenUtil.SetMultiplyColor(Color.white);
-        SetOriginCamera(resetSceneView);
         targetControl.OnStopPreView();
         unitsControl.OnStopPreView();
         for (int i = 0; i < clips.Count; i++)
@@ -1806,6 +1805,7 @@ public class TimelineControl
             clips[i].OnStopPreview();
         }
         unitBindings.Restore();
+        SetOriginCamera(resetSceneView);
     }
 
 
