@@ -1,0 +1,690 @@
+fileFormatVersion: 2
+guid: 3d5a5b9934f1570f7add92c1801db896
+ModelImporter:
+  serializedVersion: 22200
+  internalIDToNameTable: []
+  externalObjects: {}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    rigImportErrors: 
+    rigImportWarnings: "Copied Avatar Rig Configuration mis-match. Inbetween bone
+      rotation in copied configuration does not match rotation in animation file:\n\t'RigRibcage'
+      : rotation error = 0.662998 deg\n\t'RigNeck2' : rotation error = 9.493331 deg\n"
+    animationImportErrors: 
+    animationImportWarnings: "\nClip 'Take 001' has import animation warnings that
+      might lower retargeting quality:\nNote: Activate translation DOF on avatar
+      to improve retargeting quality.\n\t'RigRibcage' is inbetween humanoid transforms
+      and has rotation animation that will be discarded.\n\t'RigLThumb2' has scale
+      animation that will be discarded.\n\t'RigLThumb3' has scale animation that
+      will be discarded.\n\t'RigLIndex1' has scale animation that will be discarded.\n\t'RigLIndex2'
+      has scale animation that will be discarded.\n\t'RigLIndex3' has scale animation
+      that will be discarded.\n\t'RigLPinky1' has scale animation that will be discarded.\n\t'RigLPinky2'
+      has scale animation that will be discarded.\n\t'RigLPinky3' has scale animation
+      that will be discarded.\n\t'RigNeck2' is inbetween humanoid transforms and
+      has rotation animation that will be discarded.\n"
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 3
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations:
+    - serializedVersion: 16
+      name: Cast Spell 01
+      takeName: Take 001
+      internalID: 1827226128182048838
+      firstFrame: 0
+      lastFrame: 30
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 0
+      loopBlend: 0
+      loopBlendOrientation: 1
+      loopBlendPositionY: 1
+      loopBlendPositionXZ: 1
+      keepOriginalOrientation: 1
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 1
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 1
+  humanDescription:
+    serializedVersion: 3
+    human:
+    - boneName: RigPelvis
+      humanName: Hips
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RigLThigh
+      humanName: LeftUpperLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RigRThigh
+      humanName: RightUpperLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RigLCalf
+      humanName: LeftLowerLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RigRCalf
+      humanName: RightLowerLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RigLFoot
+      humanName: LeftFoot
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RigRFoot
+      humanName: RightFoot
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RigSpine1
+      humanName: Spine
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RigSpine2
+      humanName: Chest
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RigNeck1
+      humanName: Neck
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RigHead
+      humanName: Head
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RigLUpperarm
+      humanName: LeftUpperArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RigRUpperarm
+      humanName: RightUpperArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RigLForearm
+      humanName: LeftLowerArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RigRForearm
+      humanName: RightLowerArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RigLPalm
+      humanName: LeftHand
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RigRPalm
+      humanName: RightHand
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RigLToes1
+      humanName: LeftToes
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RigRToes1
+      humanName: RightToes
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RigLThumb1
+      humanName: Left Thumb Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RigLThumb2
+      humanName: Left Thumb Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RigLThumb3
+      humanName: Left Thumb Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RigLIndex1
+      humanName: Left Index Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RigLIndex2
+      humanName: Left Index Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RigLIndex3
+      humanName: Left Index Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RigLPinky1
+      humanName: Left Little Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RigLPinky2
+      humanName: Left Little Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RigLPinky3
+      humanName: Left Little Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RigRThumb1
+      humanName: Right Thumb Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RigRThumb2
+      humanName: Right Thumb Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RigRThumb3
+      humanName: Right Thumb Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RigRIndex1
+      humanName: Right Index Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RigRIndex2
+      humanName: Right Index Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RigRIndex3
+      humanName: Right Index Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RigRPinky1
+      humanName: Right Little Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RigRPinky2
+      humanName: Right Little Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RigRPinky3
+      humanName: Right Little Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: RigSpine3
+      humanName: UpperChest
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    skeleton:
+    - name: Fish Merman(Clone)
+      parentName: 
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Fish Merman
+      parentName: Fish Merman(Clone)
+      position: {x: -0, y: 0, z: -0.000000024816476}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Rig
+      parentName: Fish Merman(Clone)
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0.50000006, y: -0.50000006, z: -0.49999997, w: 0.49999997}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RigLPlatform
+      parentName: Fish Merman(Clone)
+      position: {x: -0.1531465, y: -0.000000002309171, z: 0.023993153}
+      rotation: {x: 0.50000006, y: -0.50000006, z: -0.49999997, w: 0.49999997}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RigRPlatform
+      parentName: Fish Merman(Clone)
+      position: {x: 0.1531465, y: -0.0000000023091793, z: 0.023993202}
+      rotation: {x: 0.50000006, y: -0.50000006, z: -0.49999997, w: 0.49999997}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RigPelvis
+      parentName: Fish Merman(Clone)
+      position: {x: 0.000000050697636, y: 0.7640273, z: -0.12551759}
+      rotation: {x: 0.52049965, y: -0.47862327, z: -0.5204995, w: 0.47862318}
+      scale: {x: 0.99999994, y: 1, z: 1}
+    - name: RigRThigh
+      parentName: RigPelvis
+      position: {x: -0.0006324005, y: 0.023016814, z: -0.15237693}
+      rotation: {x: -0.098954245, y: 0.995066, z: 0.0071509182, w: -0.0008661747}
+      scale: {x: 0.99999976, y: 1, z: 0.9999999}
+    - name: RigRCalf
+      parentName: RigRThigh
+      position: {x: -0.38152742, y: -0.00000011920929, z: 0.0000004863739}
+      rotation: {x: 0.027679546, y: 0.002049423, z: 0.14116274, w: 0.98959726}
+      scale: {x: 1.0000019, y: 0.9999994, z: 1.0000005}
+    - name: RigRFoot
+      parentName: RigRCalf
+      position: {x: -0.34232554, y: 0.000000019073486, z: 0}
+      rotation: {x: -0.015135047, y: -0.013705382, z: -0.6611741, w: 0.74995464}
+      scale: {x: 1.0000017, y: 0.99999756, z: 1.0000002}
+    - name: RigRToes1
+      parentName: RigRFoot
+      position: {x: -0.1186549, y: 0.000000013113022, z: 0}
+      rotation: {x: 0.000019209454, y: -0.00040547355, z: -0.14671378, w: 0.98917896}
+      scale: {x: 1.0000004, y: 1, z: 1.0000002}
+    - name: RigSpine1
+      parentName: RigPelvis
+      position: {x: -0.050328597, y: -0.0038506698, z: -0.000000009556743}
+      rotation: {x: 0.000000074505806, y: 0.00000010430813, z: 0.15110865, w: -0.9885172}
+      scale: {x: 0.9999999, y: 1, z: 1.0000002}
+    - name: RigSpine2
+      parentName: RigSpine1
+      position: {x: -0.06980988, y: 0, z: 0}
+      rotation: {x: -0.0000015251152, y: -0.0000002762498, z: 0.15509038, w: 0.9879004}
+      scale: {x: 1.0000004, y: 1.0000002, z: 1.0000002}
+    - name: RigSpine3
+      parentName: RigSpine2
+      position: {x: -0.13329132, y: 0.000000019073486, z: -1.8189894e-14}
+      rotation: {x: -0.0000018477441, y: -0, z: -0.05733094, w: -0.99835527}
+      scale: {x: 1.0000002, y: 1.0000001, z: 1}
+    - name: RigRibcage
+      parentName: RigSpine3
+      position: {x: -0.13867263, y: 0, z: 0}
+      rotation: {x: -0.00000020861626, y: 0.000000029802322, z: -0.063094124, w: 0.9980076}
+      scale: {x: 1, y: 1.0000002, z: 1}
+    - name: RigRCollarbone
+      parentName: RigRibcage
+      position: {x: 0.019114302, y: 0.111772165, z: -0.033160273}
+      rotation: {x: 0.08544849, y: 0.7256469, z: -0.19477218, w: -0.65436906}
+      scale: {x: 1.0000005, y: 0.99999994, z: 1.0000002}
+    - name: RigRUpperarm
+      parentName: RigRCollarbone
+      position: {x: -0.19374935, y: -0.000000019073486, z: -0.00000015258789}
+      rotation: {x: -0.059951268, y: 0.022891449, z: -0.19731906, w: 0.9782367}
+      scale: {x: 1.0000012, y: 1.0000002, z: 1}
+    - name: RigRForearm
+      parentName: RigRUpperarm
+      position: {x: -0.24726997, y: -0.000000076293944, z: 0.0000016021728}
+      rotation: {x: 0.025346687, y: 0.017762894, z: -0.04192616, w: 0.9986412}
+      scale: {x: 1.0000002, y: 1.0000001, z: 0.99999934}
+    - name: RigRPalm
+      parentName: RigRForearm
+      position: {x: -0.21051036, y: 0.00000041007993, z: 0.0000009155273}
+      rotation: {x: 0.70002824, y: -0.028661605, z: 0.060304046, w: 0.710987}
+      scale: {x: 0.9999992, y: 1.000001, z: 0.99999994}
+    - name: RigRIndex1
+      parentName: RigRPalm
+      position: {x: -0.1497493, y: -0.0050427243, z: -0.03747447}
+      rotation: {x: -0.005217014, y: 0.016046612, z: -0.0009342345, w: 0.9998572}
+      scale: {x: 0.9999958, y: 1.0000038, z: 1.0000006}
+    - name: RigRIndex2
+      parentName: RigRIndex1
+      position: {x: -0.041296422, y: -0.00000015258789, z: 0.00000007390976}
+      rotation: {x: 0.0006024155, y: 0.00016130872, z: 0.040131267, w: 0.99919426}
+      scale: {x: 0.9999969, y: 1.0000031, z: 1.0000002}
+    - name: RigRIndex3
+      parentName: RigRIndex2
+      position: {x: -0.042572364, y: -0.00000022888183, z: 0.000000076293944}
+      rotation: {x: 0.0040540327, y: 0.0012915076, z: 0.012602806, w: 0.99991155}
+      scale: {x: 0.9999976, y: 1.0000027, z: 1.0000007}
+    - name: RigRThumb1
+      parentName: RigRPalm
+      position: {x: -0.033392105, y: 0.013448715, z: -0.0695267}
+      rotation: {x: -0.05754706, y: -0.39168093, z: -0.006820153, w: 0.91827446}
+      scale: {x: 1, y: 1.0000018, z: 0.9999988}
+    - name: RigRThumb2
+      parentName: RigRThumb1
+      position: {x: -0.056683652, y: 0.00000015258789, z: -0.000000095367426}
+      rotation: {x: -0.08727631, y: 0.015695836, z: -0.021656869, w: 0.995825}
+      scale: {x: 1.0000001, y: 1.0000005, z: 0.9999995}
+    - name: RigRThumb3
+      parentName: RigRThumb2
+      position: {x: -0.04527542, y: 0.000000076293944, z: -0.000000076293944}
+      rotation: {x: 0.013289219, y: -0.0020866073, z: 0.104934774, w: 0.9943881}
+      scale: {x: 0.99999934, y: 1.0000015, z: 0.9999994}
+    - name: RigRPinky1
+      parentName: RigRPalm
+      position: {x: -0.1500072, y: -0.00527771, z: 0.043252457}
+      rotation: {x: -0.005216775, y: 0.016047437, z: -0.00093688676, w: 0.99985725}
+      scale: {x: 0.99999607, y: 1.0000038, z: 1.0000005}
+    - name: RigRPinky2
+      parentName: RigRPinky1
+      position: {x: -0.041296422, y: -0.00000015258789, z: 0.0000000667572}
+      rotation: {x: 0.00060228555, y: 0.0001614298, z: 0.04013163, w: 0.9991942}
+      scale: {x: 0.9999976, y: 1.0000032, z: 1.000001}
+    - name: RigRPinky3
+      parentName: RigRPinky2
+      position: {x: -0.042572327, y: -0.00000022888183, z: 0.000000076293944}
+      rotation: {x: 0.00405395, y: 0.0012915384, z: 0.0126030315, w: 0.99991155}
+      scale: {x: 0.9999968, y: 1.0000025, z: 0.99999994}
+    - name: RigNeck1
+      parentName: RigRibcage
+      position: {x: -0.0030726623, y: 0.021274948, z: -0.000000012287192}
+      rotation: {x: 0.00000016832226, y: 0.000000018380307, z: -0.123203725, w: 0.99238145}
+      scale: {x: 1.0000002, y: 1.0000002, z: 1.0000001}
+    - name: RigNeck2
+      parentName: RigNeck1
+      position: {x: -0.054766614, y: 0.000000038146972, z: 0}
+      rotation: {x: -0.00000020861623, y: -0.00000017881392, z: -0.12387918, w: 0.9922973}
+      scale: {x: 0.99999994, y: 0.9999998, z: 0.99999994}
+    - name: RigHead
+      parentName: RigNeck2
+      position: {x: -0.063675076, y: -0.000000076293944, z: 0}
+      rotation: {x: -0.000000029802322, y: -0.00000010430813, z: -0.28724456, w: -0.9578573}
+      scale: {x: 0.99999994, y: 0.99999994, z: 1.0000001}
+    - name: RigLCollarbone
+      parentName: RigRibcage
+      position: {x: 0.019114302, y: 0.11177215, z: 0.03316027}
+      rotation: {x: 0.08544849, y: 0.72564673, z: 0.19477205, w: 0.6543693}
+      scale: {x: 1, y: 0.9999998, z: 0.99999976}
+    - name: RigLUpperarm
+      parentName: RigLCollarbone
+      position: {x: -0.19374938, y: 0.000000028610229, z: 0}
+      rotation: {x: 0.059949357, y: -0.022897683, z: -0.19731931, w: 0.9782367}
+      scale: {x: 1.0000002, y: 1.0000002, z: 1.0000005}
+    - name: RigLForearm
+      parentName: RigLUpperarm
+      position: {x: -0.2472699, y: 0.000000057220458, z: 0.0000016021728}
+      rotation: {x: -0.025347654, y: -0.017762925, z: -0.041928645, w: 0.9986411}
+      scale: {x: 0.9999991, y: 0.99999994, z: 1.0000005}
+    - name: RigLPalm
+      parentName: RigLForearm
+      position: {x: -0.21051018, y: -0.0000004005432, z: 0.0000009155273}
+      rotation: {x: -0.70002866, y: 0.02866134, z: 0.060304146, w: 0.71098655}
+      scale: {x: 1.000001, y: 0.9999991, z: 0.9999996}
+    - name: RigLIndex1
+      parentName: RigLPalm
+      position: {x: -0.14974944, y: -0.0050439453, z: 0.0374739}
+      rotation: {x: 0.0052354, y: -0.016050356, z: -0.00092495914, w: 0.99985707}
+      scale: {x: 1.0000045, y: 0.9999956, z: 0.9999999}
+    - name: RigLIndex2
+      parentName: RigLIndex1
+      position: {x: -0.041296843, y: 0.00000015258789, z: 0.000000077486035}
+      rotation: {x: -0.0006497122, y: -0.00016125843, z: 0.040132478, w: 0.9991942}
+      scale: {x: 1.0000027, y: 0.9999968, z: 0.9999998}
+    - name: RigLIndex3
+      parentName: RigLIndex2
+      position: {x: -0.042572554, y: 0.00000019073485, z: 0.00000007987022}
+      rotation: {x: -0.004044721, y: -0.0012922001, z: 0.012602584, w: 0.99991167}
+      scale: {x: 1.0000029, y: 0.9999974, z: 1}
+    - name: RigLThumb1
+      parentName: RigLPalm
+      position: {x: -0.03339172, y: 0.013448486, z: 0.06952657}
+      rotation: {x: 0.05755529, y: 0.39168197, z: -0.006818366, w: 0.9182735}
+      scale: {x: 1, y: 0.99999785, z: 1.0000015}
+    - name: RigLThumb2
+      parentName: RigLThumb1
+      position: {x: -0.056683693, y: -0.00000015258789, z: -0.000000076293944}
+      rotation: {x: 0.08727553, y: -0.01569563, z: -0.021656768, w: 0.9958252}
+      scale: {x: 1.0000001, y: 0.9999997, z: 1.0000005}
+    - name: RigLThumb3
+      parentName: RigLThumb2
+      position: {x: -0.04527544, y: -0.00000015258789, z: 0}
+      rotation: {x: -0.013288611, y: 0.0020863498, z: 0.10493459, w: 0.99438816}
+      scale: {x: 1.0000008, y: 0.99999857, z: 1.0000004}
+    - name: RigLPinky1
+      parentName: RigLPalm
+      position: {x: -0.15000767, y: -0.005279007, z: -0.043253027}
+      rotation: {x: 0.0052360273, y: -0.01604916, z: -0.0009243754, w: 0.9998571}
+      scale: {x: 1.0000043, y: 0.99999547, z: 0.99999976}
+    - name: RigLPinky2
+      parentName: RigLPinky1
+      position: {x: -0.04129677, y: 0.00000015258789, z: 0.0000000667572}
+      rotation: {x: -0.0006497108, y: -0.00016137392, z: 0.04013369, w: 0.9991941}
+      scale: {x: 1.0000029, y: 0.99999684, z: 0.9999998}
+    - name: RigLPinky3
+      parentName: RigLPinky2
+      position: {x: -0.042572554, y: 0.00000019073485, z: 0.000000095367426}
+      rotation: {x: -0.0040446487, y: -0.0012922604, z: 0.012602869, w: 0.9999116}
+      scale: {x: 1.000003, y: 0.9999972, z: 1}
+    - name: RigLThigh
+      parentName: RigPelvis
+      position: {x: -0.0006324005, y: 0.023016835, z: 0.15237693}
+      rotation: {x: -0.09895207, y: 0.99506617, z: -0.0071510673, w: 0.0008662939}
+      scale: {x: 1.0000001, y: 1.0000002, z: 1.0000002}
+    - name: RigLCalf
+      parentName: RigLThigh
+      position: {x: -0.38152733, y: -0.00000012397766, z: -0.00000050544736}
+      rotation: {x: -0.027679717, y: -0.0020492785, z: 0.14116359, w: 0.9895972}
+      scale: {x: 0.9999989, y: 1.0000012, z: 1.0000002}
+    - name: RigLFoot
+      parentName: RigLCalf
+      position: {x: -0.3423255, y: 0, z: -0.000000009536743}
+      rotation: {x: 0.015135139, y: 0.013705343, z: -0.66117626, w: 0.74995273}
+      scale: {x: 0.99999833, y: 1.0000017, z: 1.0000001}
+    - name: RigLToes1
+      parentName: RigLFoot
+      position: {x: -0.11865491, y: -0.000000010728836, z: 0.000000009536743}
+      rotation: {x: -0.000019188039, y: 0.0004056897, z: -0.14671393, w: 0.98917896}
+      scale: {x: 0.9999999, y: 1.0000001, z: 1.0000004}
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 1
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {fileID: 9000000, guid: d5ea05cae35ed2b022834cc76cf9308e,
+    type: 3}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 3
+  humanoidOversampling: 1
+  avatarSetup: 2
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

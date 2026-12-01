@@ -1,0 +1,685 @@
+{
+  "date": "2026-12-01",
+  "scope": "28 local candidates; appearance review only",
+  "assessed": 28,
+  "visibleModelCandidates": 27,
+  "failedSourceCandidates": [
+    "B03"
+  ],
+  "allIdentitiesAccepted": false,
+  "candidates": [
+    {
+      "id": "H01",
+      "name": "赤蔷骑士",
+      "raceProposal": "人类",
+      "jobProposal": "骑士",
+      "status": "retain_existing",
+      "appearance": "人类面容、钢甲与红色胸饰清楚；唯一已确认展示名为赤蔷骑士。",
+      "limitations": "本预制体静态图未见剑盾；武器装配和新技能不能凭此图判定通过。",
+      "images": {
+        "reference": "Reports/Design/20261201-unit-roster/unity/local/H01-reference.png",
+        "idle": "Reports/Design/20261201-unit-roster/unity/local/H01-idle.png",
+        "walk": "Reports/Design/20261201-unit-roster/unity/local/H01-walk.png",
+        "attack": "Reports/Design/20261201-unit-roster/unity/local/H01-attack.png"
+      },
+      "renderSource": "Assets/Package_Unit/Low/Base/Knight/Knight.prefab",
+      "sourceStatus": "isolated_pose_review_not_animation_acceptance",
+      "userAppearanceApproval": "pending",
+      "fullAnimationAcceptance": false,
+      "runtimeIntegratedAsNewHero": false
+    },
+    {
+      "id": "H02",
+      "name": "游侠",
+      "raceProposal": "人类",
+      "jobProposal": "射手",
+      "status": "equipment_review",
+      "appearance": "人类面容、皮甲与蓝围巾；与TinyHero备用弓手不同源模型。",
+      "limitations": "本次仍未显示弓；不能把已有Ranger.prefab当作持弓装配已修复。",
+      "images": {
+        "reference": "Reports/Design/20261201-unit-roster/unity/local/H02-reference.png",
+        "idle": "Reports/Design/20261201-unit-roster/unity/local/H02-idle.png",
+        "walk": "Reports/Design/20261201-unit-roster/unity/local/H02-walk.png",
+        "attack": "Reports/Design/20261201-unit-roster/unity/local/H02-attack.png"
+      },
+      "renderSource": "Assets/Package_Unit/Low/Base/Ranger/Ranger.prefab",
+      "sourceStatus": "isolated_pose_review_not_animation_acceptance",
+      "userAppearanceApproval": "pending",
+      "fullAnimationAcceptance": false,
+      "runtimeIntegratedAsNewHero": false
+    },
+    {
+      "id": "H03",
+      "name": "雷法师",
+      "raceProposal": "人类",
+      "jobProposal": "法师",
+      "status": "equipment_review",
+      "appearance": "人类、紫色尖帽与法袍，施法者轮廓成立。",
+      "limitations": "本图未见法杖；雷系技能主题和新费用仍待设计。",
+      "images": {
+        "reference": "Reports/Design/20261201-unit-roster/unity/local/H03-reference.png",
+        "idle": "Reports/Design/20261201-unit-roster/unity/local/H03-idle.png",
+        "walk": "Reports/Design/20261201-unit-roster/unity/local/H03-walk.png",
+        "attack": "Reports/Design/20261201-unit-roster/unity/local/H03-attack.png"
+      },
+      "renderSource": "Assets/Package_Unit/Low/Base/Mage/Mage.prefab",
+      "sourceStatus": "isolated_pose_review_not_animation_acceptance",
+      "userAppearanceApproval": "pending",
+      "fullAnimationAcceptance": false,
+      "runtimeIntegratedAsNewHero": false
+    },
+    {
+      "id": "H04",
+      "name": "无帽盗贼",
+      "raceProposal": "人类",
+      "jobProposal": "刺客",
+      "status": "retain_candidate",
+      "appearance": "无帽人类、绿衣轻甲，符合已确认的无帽方向。",
+      "limitations": "本图未见匕首；与游侠共用KayKit风格和相近头脸，职业区分仍需武器、动作和定位。",
+      "images": {
+        "reference": "Reports/Design/20261201-unit-roster/unity/local/H04-reference.png",
+        "idle": "Reports/Design/20261201-unit-roster/unity/local/H04-idle.png",
+        "walk": "Reports/Design/20261201-unit-roster/unity/local/H04-walk.png",
+        "attack": "Reports/Design/20261201-unit-roster/unity/local/H04-attack.png"
+      },
+      "renderSource": "Assets/Package_Unit/Low/Base/Rogue/Rogue.prefab",
+      "sourceStatus": "isolated_pose_review_not_animation_acceptance",
+      "userAppearanceApproval": "pending",
+      "fullAnimationAcceptance": false,
+      "runtimeIntegratedAsNewHero": false
+    },
+    {
+      "id": "H05",
+      "name": "圣殿卫士",
+      "raceProposal": "人类",
+      "jobProposal": "骑士",
+      "status": "material_and_equipment_review",
+      "appearance": "短棕发、白胸甲、红衣的人形，区别于封闭头盔重甲。",
+      "limitations": "本轮采用源目录PolyArtTex临时补嵌入材质缺失，脸部偏暗；没有盾剑，骑士身份尚不能验收；动作采样轴向不正确。",
+      "images": {
+        "reference": "Reports/Design/20261201-unit-roster/unity/local/H05-reference.png",
+        "idle": "Reports/Design/20261201-unit-roster/unity/local/H05-idle.png",
+        "walk": "Reports/Design/20261201-unit-roster/unity/local/H05-walk.png",
+        "attack": "Reports/Design/20261201-unit-roster/unity/local/H05-attack.png"
+      },
+      "renderSource": "Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/Zelda/Model/TemplarSK.FBX",
+      "sourceStatus": "isolated_pose_review_not_animation_acceptance",
+      "userAppearanceApproval": "pending",
+      "fullAnimationAcceptance": false,
+      "runtimeIntegratedAsNewHero": false
+    },
+    {
+      "id": "H06",
+      "name": "重铠卫士",
+      "raceProposal": "人类",
+      "jobProposal": "骑士",
+      "status": "material_and_equipment_review",
+      "appearance": "封闭头盔、金边蓝衣与厚甲，重甲轮廓可继续比较。",
+      "limitations": "同样需确认贴图映射、补盾剑/重武器；不能因名字HeavyKnight就算骑士已通过；动作轴向待校准。",
+      "images": {
+        "reference": "Reports/Design/20261201-unit-roster/unity/local/H06-reference.png",
+        "idle": "Reports/Design/20261201-unit-roster/unity/local/H06-idle.png",
+        "walk": "Reports/Design/20261201-unit-roster/unity/local/H06-walk.png",
+        "attack": "Reports/Design/20261201-unit-roster/unity/local/H06-attack.png"
+      },
+      "renderSource": "Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/Zelda/Model/HeavyKnightSK.FBX",
+      "sourceStatus": "isolated_pose_review_not_animation_acceptance",
+      "userAppearanceApproval": "pending",
+      "fullAnimationAcceptance": false,
+      "runtimeIntegratedAsNewHero": false
+    },
+    {
+      "id": "H07",
+      "name": "铁锋战士",
+      "raceProposal": "人类",
+      "jobProposal": "战士",
+      "status": "material_and_equipment_review",
+      "appearance": "圆盔红缨、斜跨胸带和蓝衣，与H05/H06存在头部及装束差别。",
+      "limitations": "贴图为临时映射，近战武器未装；与H06的基础身体连续，独立身份仍需完整装配；动作轴向待校准。",
+      "images": {
+        "reference": "Reports/Design/20261201-unit-roster/unity/local/H07-reference.png",
+        "idle": "Reports/Design/20261201-unit-roster/unity/local/H07-idle.png",
+        "walk": "Reports/Design/20261201-unit-roster/unity/local/H07-walk.png",
+        "attack": "Reports/Design/20261201-unit-roster/unity/local/H07-attack.png"
+      },
+      "renderSource": "Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/Zelda/Model/WarriorSK.FBX",
+      "sourceStatus": "isolated_pose_review_not_animation_acceptance",
+      "userAppearanceApproval": "pending",
+      "fullAnimationAcceptance": false,
+      "runtimeIntegratedAsNewHero": false
+    },
+    {
+      "id": "H08",
+      "name": "奥术医师",
+      "raceProposal": "人类",
+      "jobProposal": "术士",
+      "status": "material_and_equipment_review",
+      "appearance": "金色刺发、紫长衣的人形施法者，源嵌入材质带贴图。",
+      "limitations": "没有治疗或吸血的实际证据；本次没有法杖，术士仅为职业提案；动作轴向待校准。",
+      "images": {
+        "reference": "Reports/Design/20261201-unit-roster/unity/local/H08-reference.png",
+        "idle": "Reports/Design/20261201-unit-roster/unity/local/H08-idle.png",
+        "walk": "Reports/Design/20261201-unit-roster/unity/local/H08-walk.png",
+        "attack": "Reports/Design/20261201-unit-roster/unity/local/H08-attack.png"
+      },
+      "renderSource": "Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/Zelda/Model/WizardSK.FBX",
+      "sourceStatus": "isolated_pose_review_not_animation_acceptance",
+      "userAppearanceApproval": "pending",
+      "fullAnimationAcceptance": false,
+      "runtimeIntegratedAsNewHero": false
+    },
+    {
+      "id": "H09",
+      "name": "战地咒医",
+      "raceProposal": "人类",
+      "jobProposal": "术士",
+      "status": "material_and_equipment_review",
+      "appearance": "尖帽、长发与紫白衣，头部不同于H08。",
+      "limitations": "源材质缺贴图，临时使用源目录调色板；需武器及正确施法动作。不是源包自动具有治疗技能。",
+      "images": {
+        "reference": "Reports/Design/20261201-unit-roster/unity/local/H09-reference.png",
+        "idle": "Reports/Design/20261201-unit-roster/unity/local/H09-idle.png",
+        "walk": "Reports/Design/20261201-unit-roster/unity/local/H09-walk.png",
+        "attack": "Reports/Design/20261201-unit-roster/unity/local/H09-attack.png"
+      },
+      "renderSource": "Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/Zelda/Model/BattleMageSK.FBX",
+      "sourceStatus": "isolated_pose_review_not_animation_acceptance",
+      "userAppearanceApproval": "pending",
+      "fullAnimationAcceptance": false,
+      "runtimeIntegratedAsNewHero": false
+    },
+    {
+      "id": "U01",
+      "name": "骷髅战士",
+      "raceProposal": "亡灵",
+      "jobProposal": "战士",
+      "status": "retain_existing",
+      "appearance": "外露骨骼、角盔与护甲，亡灵近战轮廓明确。",
+      "limitations": "静态图未见近战武器；新技能和费用未验收。",
+      "images": {
+        "reference": "Reports/Design/20261201-unit-roster/unity/local/U01-reference.png",
+        "idle": "Reports/Design/20261201-unit-roster/unity/local/U01-idle.png",
+        "walk": "Reports/Design/20261201-unit-roster/unity/local/U01-walk.png",
+        "attack": "Reports/Design/20261201-unit-roster/unity/local/U01-attack.png"
+      },
+      "renderSource": "Assets/Package_Unit/Low/Base/Skeleton_Warrior/Skeleton_Warrior.prefab",
+      "sourceStatus": "isolated_pose_review_not_animation_acceptance",
+      "userAppearanceApproval": "pending",
+      "fullAnimationAcceptance": false,
+      "runtimeIntegratedAsNewHero": false
+    },
+    {
+      "id": "U02",
+      "name": "骷髅弩手",
+      "raceProposal": "亡灵",
+      "jobProposal": "射手",
+      "status": "retain_existing",
+      "appearance": "外露骨骼、棕色围领与可见手弩，亡灵射手外观依据清楚。",
+      "limitations": "手弩相对面向偏侧，弹体挂点和发射时序仍按后续完整动作验证。",
+      "images": {
+        "reference": "Reports/Design/20261201-unit-roster/unity/local/U02-reference.png",
+        "idle": "Reports/Design/20261201-unit-roster/unity/local/U02-idle.png",
+        "walk": "Reports/Design/20261201-unit-roster/unity/local/U02-walk.png",
+        "attack": "Reports/Design/20261201-unit-roster/unity/local/U02-attack.png"
+      },
+      "renderSource": "Assets/Package_Unit/Low/Base/Skeleton_Minion/Skeleton_Minion.prefab",
+      "sourceStatus": "isolated_pose_review_not_animation_acceptance",
+      "userAppearanceApproval": "pending",
+      "fullAnimationAcceptance": false,
+      "runtimeIntegratedAsNewHero": false
+    },
+    {
+      "id": "U03",
+      "name": "骷髅冰法",
+      "raceProposal": "亡灵",
+      "jobProposal": "法师",
+      "status": "retain_existing",
+      "appearance": "骷髅脸、红尖帽和法袍，亡灵施法者轮廓清楚。",
+      "limitations": "静态图未见法杖；冰系新能力及数值仍待设计。",
+      "images": {
+        "reference": "Reports/Design/20261201-unit-roster/unity/local/U03-reference.png",
+        "idle": "Reports/Design/20261201-unit-roster/unity/local/U03-idle.png",
+        "walk": "Reports/Design/20261201-unit-roster/unity/local/U03-walk.png",
+        "attack": "Reports/Design/20261201-unit-roster/unity/local/U03-attack.png"
+      },
+      "renderSource": "Assets/Package_Unit/Low/Base/Skeleton_Mage/Skeleton_Mage.prefab",
+      "sourceStatus": "isolated_pose_review_not_animation_acceptance",
+      "userAppearanceApproval": "pending",
+      "fullAnimationAcceptance": false,
+      "runtimeIntegratedAsNewHero": false
+    },
+    {
+      "id": "U04",
+      "name": "骷髅盗贼",
+      "raceProposal": "亡灵",
+      "jobProposal": "刺客",
+      "status": "retain_existing",
+      "appearance": "骷髅脸、红兜帽与轻甲，区别于U01角盔。",
+      "limitations": "静态图未见匕首；不能把动作文件存在视作刺客跳后排与命中验收。",
+      "images": {
+        "reference": "Reports/Design/20261201-unit-roster/unity/local/U04-reference.png",
+        "idle": "Reports/Design/20261201-unit-roster/unity/local/U04-idle.png",
+        "walk": "Reports/Design/20261201-unit-roster/unity/local/U04-walk.png",
+        "attack": "Reports/Design/20261201-unit-roster/unity/local/U04-attack.png"
+      },
+      "renderSource": "Assets/Package_Unit/Low/Base/Skeleton_Rogue/Skeleton_Rogue.prefab",
+      "sourceStatus": "isolated_pose_review_not_animation_acceptance",
+      "userAppearanceApproval": "pending",
+      "fullAnimationAcceptance": false,
+      "runtimeIntegratedAsNewHero": false
+    },
+    {
+      "id": "U05",
+      "name": "骨盾卫士",
+      "raceProposal": "亡灵",
+      "jobProposal": "骑士",
+      "status": "static_mesh_only",
+      "appearance": "蓝甲骷髅、刀盾俱全，亡灵骑士的视觉方向可保留。",
+      "limitations": "原ModelNew/BoneGuard使用AnimatedMesh相关组件，本次剥离业务脚本后是静态网格，无骨骼动作采样；需另接骨骼源或适配原动画方案。",
+      "images": {
+        "reference": "Reports/Design/20261201-unit-roster/unity/local/U05-reference.png",
+        "idle": "Reports/Design/20261201-unit-roster/unity/local/U05-idle.png",
+        "walk": "Reports/Design/20261201-unit-roster/unity/local/U05-walk.png",
+        "attack": "Reports/Design/20261201-unit-roster/unity/local/U05-attack.png"
+      },
+      "renderSource": "Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/ModelNew/BoneGuard.prefab",
+      "sourceStatus": "isolated_pose_review_not_animation_acceptance",
+      "userAppearanceApproval": "pending",
+      "fullAnimationAcceptance": false,
+      "runtimeIntegratedAsNewHero": false
+    },
+    {
+      "id": "U06",
+      "name": "巫妖",
+      "raceProposal": "亡灵",
+      "jobProposal": "法师",
+      "status": "retain_candidate",
+      "appearance": "红兜帽骷髅、长杖，区别于KayKit红尖帽冰法。",
+      "limitations": "有idle/run/attack采样；控制/爆发和法师属性仍是待设计。",
+      "images": {
+        "reference": "Reports/Design/20261201-unit-roster/unity/local/U06-reference.png",
+        "idle": "Reports/Design/20261201-unit-roster/unity/local/U06-idle.png",
+        "walk": "Reports/Design/20261201-unit-roster/unity/local/U06-walk.png",
+        "attack": "Reports/Design/20261201-unit-roster/unity/local/U06-attack.png"
+      },
+      "renderSource": "Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/Characters/004_Undead_Lich/004_Undead_Lich.prefab",
+      "sourceStatus": "isolated_pose_review_not_animation_acceptance",
+      "userAppearanceApproval": "pending",
+      "fullAnimationAcceptance": false,
+      "runtimeIntegratedAsNewHero": false
+    },
+    {
+      "id": "U07",
+      "name": "游魂",
+      "raceProposal": "亡灵",
+      "jobProposal": "术士",
+      "status": "retain_candidate",
+      "appearance": "绿色圆头、张口与短幽魂身体，与U08的长披风持剑形态不同。",
+      "limitations": "亡灵方向成立；术士需要生命吸取或治疗的独立能力证据，当前没有。",
+      "images": {
+        "reference": "Reports/Design/20261201-unit-roster/unity/local/U07-reference.png",
+        "idle": "Reports/Design/20261201-unit-roster/unity/local/U07-idle.png",
+        "walk": "Reports/Design/20261201-unit-roster/unity/local/U07-walk.png",
+        "attack": "Reports/Design/20261201-unit-roster/unity/local/U07-attack.png"
+      },
+      "renderSource": "Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/Ghost Cute Series/Prefabs/Ghost.prefab",
+      "sourceStatus": "isolated_pose_review_not_animation_acceptance",
+      "userAppearanceApproval": "pending",
+      "fullAnimationAcceptance": false,
+      "runtimeIntegratedAsNewHero": false
+    },
+    {
+      "id": "U08",
+      "name": "怨灵",
+      "raceProposal": "亡灵",
+      "jobProposal": "术士",
+      "status": "job_and_assembly_review",
+      "appearance": "无脸长披风、长臂和巨剑；与圆头Ghost不是单纯换色。",
+      "limitations": "原Prefab骨骼装配呈异常姿态；改拍同源SpecterMesh及原材质得到清晰静态图。持剑外观更偏近战，术士需重新论证；尚未修复原Prefab。",
+      "images": {
+        "reference": "Reports/Design/20261201-unit-roster/unity/local/U08-reference.png",
+        "idle": "Reports/Design/20261201-unit-roster/unity/local/U08-idle.png",
+        "walk": "Reports/Design/20261201-unit-roster/unity/local/U08-walk.png",
+        "attack": "Reports/Design/20261201-unit-roster/unity/local/U08-attack.png"
+      },
+      "renderSource": "Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/RPGMonsterWave02Polyart/Meshes/SpecterMesh.fbx",
+      "sourceStatus": "isolated_pose_review_not_animation_acceptance",
+      "userAppearanceApproval": "pending",
+      "fullAnimationAcceptance": false,
+      "runtimeIntegratedAsNewHero": false
+    },
+    {
+      "id": "S01",
+      "name": "甲壳斗士",
+      "raceProposal": "海族",
+      "jobProposal": "战士",
+      "status": "retain_candidate",
+      "appearance": "紫色螺壳、橙红双钳，寄居蟹轮廓成立，与S03的扁平蟹身不同。",
+      "limitations": "按海族战士候选；壳硬不自动算骑士。已有咬刺/行走采样，完整命中未接入。",
+      "images": {
+        "reference": "Reports/Design/20261201-unit-roster/unity/local/S01-reference.png",
+        "idle": "Reports/Design/20261201-unit-roster/unity/local/S01-idle.png",
+        "walk": "Reports/Design/20261201-unit-roster/unity/local/S01-walk.png",
+        "attack": "Reports/Design/20261201-unit-roster/unity/local/S01-attack.png"
+      },
+      "renderSource": "Assets/LittleGame/Art/LocalRosterSources/20261201/pelib/Art/3D/Monsters Ultimate Pack 02 Cute Series/Spike/Hermit King Cute Series/Prefabs/Hermit King.prefab",
+      "sourceStatus": "isolated_pose_review_not_animation_acceptance",
+      "userAppearanceApproval": "pending",
+      "fullAnimationAcceptance": false,
+      "runtimeIntegratedAsNewHero": false
+    },
+    {
+      "id": "S02",
+      "name": "潮汐蛇妖",
+      "raceProposal": "海族",
+      "jobProposal": "刺客",
+      "status": "race_mismatch_risk",
+      "appearance": "实图是橙黑色三头蛇、红爪和尖尾，没有装备或明确水生标识。",
+      "limitations": "不能凭Snake Naga名称认定海族；建议暂列种族待定储备，不改标签补人数。源Slither Forward In Place已用于移动采样。",
+      "images": {
+        "reference": "Reports/Design/20261201-unit-roster/unity/local/S02-reference.png",
+        "idle": "Reports/Design/20261201-unit-roster/unity/local/S02-idle.png",
+        "walk": "Reports/Design/20261201-unit-roster/unity/local/S02-walk.png",
+        "attack": "Reports/Design/20261201-unit-roster/unity/local/S02-attack.png"
+      },
+      "renderSource": "Assets/LittleGame/Art/LocalRosterSources/20261201/pelib/Art/3D/Monsters Ultimate Pack 02 Cute Series/Snake/Snake Naga Cute Series/Prefabs/Snake Naga.prefab",
+      "sourceStatus": "isolated_pose_review_not_animation_acceptance",
+      "userAppearanceApproval": "pending",
+      "fullAnimationAcceptance": false,
+      "runtimeIntegratedAsNewHero": false
+    },
+    {
+      "id": "S03",
+      "name": "深潮钳卫",
+      "raceProposal": "海族",
+      "jobProposal": "战士",
+      "status": "retain_candidate",
+      "appearance": "红色扁平甲壳、金腹与一大一小双钳，区别于背高螺壳的S01。",
+      "limitations": "海族战士方向合理，需独立功能；不靠大小或高低费复制S01技能。",
+      "images": {
+        "reference": "Reports/Design/20261201-unit-roster/unity/local/S03-reference.png",
+        "idle": "Reports/Design/20261201-unit-roster/unity/local/S03-idle.png",
+        "walk": "Reports/Design/20261201-unit-roster/unity/local/S03-walk.png",
+        "attack": "Reports/Design/20261201-unit-roster/unity/local/S03-attack.png"
+      },
+      "renderSource": "Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/RPGMonsterWave02Polyart/Prefabs/CrabMonsterDefault.prefab",
+      "sourceStatus": "isolated_pose_review_not_animation_acceptance",
+      "userAppearanceApproval": "pending",
+      "fullAnimationAcceptance": false,
+      "runtimeIntegratedAsNewHero": false
+    },
+    {
+      "id": "B01",
+      "name": "月牙猎手",
+      "raceProposal": "野兽",
+      "jobProposal": "刺客",
+      "status": "retain_candidate",
+      "appearance": "四肢狼兽、獠牙、背毛和青色长爪；野兽外形成立。",
+      "limitations": "近战采样选Right Slash Attack，另有扑击；刺客突袭仍须完整入场与命中验证。三阶段不另计身份。",
+      "images": {
+        "reference": "Reports/Design/20261201-unit-roster/unity/local/B01-reference.png",
+        "idle": "Reports/Design/20261201-unit-roster/unity/local/B01-idle.png",
+        "walk": "Reports/Design/20261201-unit-roster/unity/local/B01-walk.png",
+        "attack": "Reports/Design/20261201-unit-roster/unity/local/B01-attack.png"
+      },
+      "renderSource": "Assets/LittleGame/Art/LocalRosterSources/20261201/pelib/Art/3D/Monsters Ultimate Pack 02 Cute Series/T/Werewolf Cute Series/Prefabs/Werewolf.prefab",
+      "sourceStatus": "isolated_pose_review_not_animation_acceptance",
+      "userAppearanceApproval": "pending",
+      "fullAnimationAcceptance": false,
+      "runtimeIntegratedAsNewHero": false
+    },
+    {
+      "id": "B02",
+      "name": "沟渠潜猎者",
+      "raceProposal": "野兽",
+      "jobProposal": "刺客",
+      "status": "retain_candidate",
+      "appearance": "鼠脸、长尾、伏身与手持匕首，野兽刺客依据清楚。",
+      "limitations": "与新包无手持武器的掘地兽在轮廓和装备上有区别；仍需正常突袭与绑点验证。",
+      "images": {
+        "reference": "Reports/Design/20261201-unit-roster/unity/local/B02-reference.png",
+        "idle": "Reports/Design/20261201-unit-roster/unity/local/B02-idle.png",
+        "walk": "Reports/Design/20261201-unit-roster/unity/local/B02-walk.png",
+        "attack": "Reports/Design/20261201-unit-roster/unity/local/B02-attack.png"
+      },
+      "renderSource": "Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/RPGMonsterWave02Polyart/Prefabs/RatAssassinDefault.prefab",
+      "sourceStatus": "isolated_pose_review_not_animation_acceptance",
+      "userAppearanceApproval": "pending",
+      "fullAnimationAcceptance": false,
+      "runtimeIntegratedAsNewHero": false
+    },
+    {
+      "id": "B03",
+      "name": "血翼蝠",
+      "raceProposal": "野兽",
+      "jobProposal": "术士",
+      "status": "broken_source",
+      "appearance": "Prefab含Bat Renderer但sharedMesh为空，未生成有效外观证据。",
+      "limitations": "源Avatar、网格和多段动作GUID失效；本轮不能计作可用素材。保留原候选记录，不用空白截图冒充模型图。",
+      "images": {},
+      "renderSource": "Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/RPG Monster Wave Polyart/Prefabs/PolyartDefault/Bat.prefab",
+      "sourceStatus": "failed",
+      "userAppearanceApproval": "pending",
+      "fullAnimationAcceptance": false,
+      "runtimeIntegratedAsNewHero": false
+    },
+    {
+      "id": "O01",
+      "name": "兽人酋长",
+      "raceProposal": "兽人",
+      "jobProposal": "战士",
+      "status": "identity_overlap_review",
+      "appearance": "绿皮、长耳獠牙、蓝肩甲和重锤/斧装配，兽人近战方向成立。",
+      "limitations": "与O03头脸、蓝肩甲和棕腰甲非常接近；模型来源不同仍不足以确认两名独立身份。需并列审阅或更强装配差异。",
+      "images": {
+        "reference": "Reports/Design/20261201-unit-roster/unity/local/O01-reference.png",
+        "idle": "Reports/Design/20261201-unit-roster/unity/local/O01-idle.png",
+        "walk": "Reports/Design/20261201-unit-roster/unity/local/O01-walk.png",
+        "attack": "Reports/Design/20261201-unit-roster/unity/local/O01-attack.png"
+      },
+      "renderSource": "Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/Characters/011_Orc_Chieftain/Prefabs/011_orc_chieftain.prefab",
+      "sourceStatus": "isolated_pose_review_not_animation_acceptance",
+      "userAppearanceApproval": "pending",
+      "fullAnimationAcceptance": false,
+      "runtimeIntegratedAsNewHero": false
+    },
+    {
+      "id": "O02",
+      "name": "狂刃斗士",
+      "raceProposal": "兽人",
+      "jobProposal": "战士",
+      "status": "body_recovered_equipment_review",
+      "appearance": "同目录orc_warrior2_new身体可见绿皮、裸胸、腕带、顶髻，区别于O01/O03蓝肩甲。",
+      "limitations": "原Berserker.prefab只有剑Renderer；本轮用独立身体FBX及orc_mat补拍，没有修复原Prefab或装回双刃；动作与挂点待接。",
+      "images": {
+        "reference": "Reports/Design/20261201-unit-roster/unity/local/O02-reference.png",
+        "idle": "Reports/Design/20261201-unit-roster/unity/local/O02-idle.png",
+        "walk": "Reports/Design/20261201-unit-roster/unity/local/O02-walk.png",
+        "attack": "Reports/Design/20261201-unit-roster/unity/local/O02-attack.png"
+      },
+      "renderSource": "Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/Characters/012_Orc_Berserker/Models/orc_warrior2_new.FBX",
+      "sourceStatus": "isolated_pose_review_not_animation_acceptance",
+      "userAppearanceApproval": "pending",
+      "fullAnimationAcceptance": false,
+      "runtimeIntegratedAsNewHero": false
+    },
+    {
+      "id": "O03",
+      "name": "兽人步战",
+      "raceProposal": "兽人",
+      "jobProposal": "战士",
+      "status": "identity_overlap_review",
+      "appearance": "绿皮、蓝肩甲、棕色腰甲和单手锤，兽人战士方向成立。",
+      "limitations": "与O01的头脸和护甲连续；先维持原候选，不能仅以酋长/步兵称号分成两名已验收角色。",
+      "images": {
+        "reference": "Reports/Design/20261201-unit-roster/unity/local/O03-reference.png",
+        "idle": "Reports/Design/20261201-unit-roster/unity/local/O03-idle.png",
+        "walk": "Reports/Design/20261201-unit-roster/unity/local/O03-walk.png",
+        "attack": "Reports/Design/20261201-unit-roster/unity/local/O03-attack.png"
+      },
+      "renderSource": "Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/Characters/013_Orc_Grunt/Prefabs/013_Orc_Grunt.prefab",
+      "sourceStatus": "isolated_pose_review_not_animation_acceptance",
+      "userAppearanceApproval": "pending",
+      "fullAnimationAcceptance": false,
+      "runtimeIntegratedAsNewHero": false
+    },
+    {
+      "id": "O04",
+      "name": "猎头者",
+      "raceProposal": "兽人",
+      "jobProposal": "射手",
+      "status": "retain_candidate",
+      "appearance": "绿皮、蓝兜帽、弓与箭袋，兽人射手外观清楚。",
+      "limitations": "源弓箭可见，射击采样已应用；弹体、准确出手及命中仍未接入。",
+      "images": {
+        "reference": "Reports/Design/20261201-unit-roster/unity/local/O04-reference.png",
+        "idle": "Reports/Design/20261201-unit-roster/unity/local/O04-idle.png",
+        "walk": "Reports/Design/20261201-unit-roster/unity/local/O04-walk.png",
+        "attack": "Reports/Design/20261201-unit-roster/unity/local/O04-attack.png"
+      },
+      "renderSource": "Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/Characters/015_Orc_HeadHunter/Prefabs/Orc_archer_withBow.prefab",
+      "sourceStatus": "isolated_pose_review_not_animation_acceptance",
+      "userAppearanceApproval": "pending",
+      "fullAnimationAcceptance": false,
+      "runtimeIntegratedAsNewHero": false
+    },
+    {
+      "id": "O05",
+      "name": "荒原巫医",
+      "raceProposal": "兽人",
+      "jobProposal": "术士",
+      "status": "retain_candidate",
+      "appearance": "绿皮、兽骨头饰与骷髅法杖，区别于红袍O06。",
+      "limitations": "可继续作为兽人施法者；术士回血仍需新技能设计，不附带残血攻速。",
+      "images": {
+        "reference": "Reports/Design/20261201-unit-roster/unity/local/O05-reference.png",
+        "idle": "Reports/Design/20261201-unit-roster/unity/local/O05-idle.png",
+        "walk": "Reports/Design/20261201-unit-roster/unity/local/O05-walk.png",
+        "attack": "Reports/Design/20261201-unit-roster/unity/local/O05-attack.png"
+      },
+      "renderSource": "Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/Characters/014_Orc_Warlock/Prefabs/Warlock.prefab",
+      "sourceStatus": "isolated_pose_review_not_animation_acceptance",
+      "userAppearanceApproval": "pending",
+      "fullAnimationAcceptance": false,
+      "runtimeIntegratedAsNewHero": false
+    }
+  ],
+  "conditionalCounts": [
+    {
+      "condition": "原43席提案；未全部通过",
+      "status": "analysis_only_not_approved",
+      "total": 43,
+      "races": {
+        "人类": 9,
+        "亡灵": 8,
+        "精灵": 7,
+        "海族": 7,
+        "野兽": 6,
+        "兽人": 6
+      },
+      "jobs": {
+        "骑士": 6,
+        "射手": 6,
+        "法师": 7,
+        "刺客": 6,
+        "战士": 11,
+        "术士": 7
+      },
+      "gaps": {
+        "races": {},
+        "jobs": {}
+      }
+    },
+    {
+      "condition": "暂排除S02海族归属不明与B03缺网格两席",
+      "status": "analysis_only_not_approved",
+      "total": 41,
+      "races": {
+        "人类": 9,
+        "亡灵": 8,
+        "精灵": 7,
+        "海族": 6,
+        "野兽": 5,
+        "兽人": 6
+      },
+      "jobs": {
+        "骑士": 6,
+        "射手": 6,
+        "法师": 7,
+        "刺客": 5,
+        "战士": 11,
+        "术士": 6
+      },
+      "gaps": {
+        "races": {
+          "野兽": 1
+        },
+        "jobs": {
+          "刺客": 1
+        }
+      }
+    },
+    {
+      "condition": "再假设O01/O03只能保留一个独立身份",
+      "status": "analysis_only_not_approved",
+      "total": 40,
+      "races": {
+        "人类": 9,
+        "亡灵": 8,
+        "精灵": 7,
+        "海族": 6,
+        "野兽": 5,
+        "兽人": 5
+      },
+      "jobs": {
+        "骑士": 6,
+        "射手": 6,
+        "法师": 7,
+        "刺客": 5,
+        "战士": 10,
+        "术士": 6
+      },
+      "gaps": {
+        "races": {
+          "野兽": 1,
+          "兽人": 1
+        },
+        "jobs": {
+          "刺客": 1
+        }
+      }
+    },
+    {
+      "condition": "再假设U08改为战士（尚未决定）",
+      "status": "analysis_only_not_approved",
+      "total": 40,
+      "races": {
+        "人类": 9,
+        "亡灵": 8,
+        "精灵": 7,
+        "海族": 6,
+        "野兽": 5,
+        "兽人": 5
+      },
+      "jobs": {
+        "骑士": 6,
+        "射手": 6,
+        "法师": 7,
+        "刺客": 5,
+        "战士": 11,
+        "术士": 5
+      },
+      "gaps": {
+        "races": {
+          "野兽": 1,
+          "兽人": 1
+        },
+        "jobs": {
+          "刺客": 1,
+          "术士": 1
+        }
+      }
+    }
+  ],
+  "note": "E04/E05合并加H10的旧条件方案独立保留；不据本表自动移除或转职。H05/H06骑士装配未过，也不包含在上述排除情景中。"
+}

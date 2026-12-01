@@ -36,7 +36,7 @@ namespace LittleGame.Client
             image.preserveAspect = !sliced; return image;
         }
         public static string TroopIcon(int kind) => new[] { "Shield", "Archer", "Storm", "Assassin" }[kind];
-        public static object Snapshot() => new { theme = "fantasy-rpg-indigo-gold", loadedSprites = sprites.Count, missingSprites = MissingSprites() };
+        public static object Snapshot() => new { theme = "fantasy-rpg-navy-bronze", loadedSprites = sprites.Count, missingSprites = MissingSprites() };
         private static int MissingSprites() { int count = 0; foreach (var sprite in sprites.Values) if (sprite == null) count++; return count; }
     }
 }

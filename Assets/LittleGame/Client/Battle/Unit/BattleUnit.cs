@@ -252,6 +252,13 @@ namespace LittleGame.Client.Battle
                 fsmState = StateControl.CurrentStateType.ToString(),
                 hasAnimator = AnimatorControl.HasValidController,
                 hasUnitMono = ModelControl.UnitMono != null,
+                normalizationBodyHeight = ModelControl.NormalizationBodyHeight,
+                normalizationEquipmentSkipped = ModelControl.NormalizationEquipmentSkipped,
+                modelScale = model != null ? new { x = model.localScale.x, y = model.localScale.y, z = model.localScale.z } : null,
+                equipment = model != null ? model.GetComponentsInChildren<Transform>(true)
+                    .Where(t => t.name.StartsWith("Equipped_", StringComparison.Ordinal))
+                    .Select(t => new { name = t.name, slot = t.parent.name, active = t.gameObject.activeInHierarchy,
+                        offset = t.localPosition.magnitude }).ToArray() : Array.Empty<object>(),
                 hitStopped = AnimatorControl.IsHitStopped,
                 groundMarkers = tr != null
                     ? tr.GetComponentsInChildren<MeshRenderer>(true)

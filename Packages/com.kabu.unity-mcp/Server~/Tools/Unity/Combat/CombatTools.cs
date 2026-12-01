@@ -14,7 +14,7 @@ public sealed class CombatTools(UnityWebSocketHub hub)
     public Task<CallToolResult> State() => Send("get_state", new { }, false);
 
     [McpServerTool(Name = "unity_combat_get_view", ReadOnly = true)]
-    [Description("读取UI主题/缺失素材、按钮坐标与宽高、军团和阵位坐标（左下原点0到1），以及单位模型、动作/播放时间和Shader支持，用于共用输入与表现验证。")]
+    [Description("读取Canvas Overlay模式、Gamma混合状态、Render Scale、AssetKit/Generated界面素材方案、来源与九宫格布局，以及UI主题/缺失素材、按钮坐标与宽高、军团和阵位坐标（左下原点0到1），以及artwork素材方案/来源、九宫格UI布局、单位模型、手持装备和身体归一缩放、动作/播放时间和Shader支持，用于共用输入与表现验证。")]
     public Task<CallToolResult> View() => Send("get_view", new { }, false);
 
     [McpServerTool(Name = "unity_combat_get_events", ReadOnly = true)]
@@ -53,7 +53,7 @@ public sealed class CombatTools(UnityWebSocketHub hub)
     public Task<CallToolResult> Restart(int seed = 173) => Send("restart", new { seed });
 
     [McpServerTool(Name = "unity_combat_refresh_recruitment")]
-    [Description("准备阶段花金币刷新独立英雄卡，没有三同和空转；揭晓期间禁止重复操作。")]
+    [Description("远征中随时花金币刷新独立英雄卡，没有三同和空转；揭晓期间禁止重复操作。")]
     public Task<CallToolResult> RefreshRecruitment() => Send("refresh_recruitment", new { });
 
     [McpServerTool(Name = "unity_combat_buy_recruit")]
@@ -89,7 +89,7 @@ public sealed class CombatTools(UnityWebSocketHub hub)
     public Task<CallToolResult> Reward(string reward) => Send("choose_reward", new { reward });
 
     [McpServerTool(Name = "unity_combat_pointer")]
-    [Description("玩家共用触屏/鼠标入口，phase为begin/move/end/cancel，x/y为左下原点0到1。包含羁绊长按0.32秒显示tips及松手收起、命中、起拖、取消与松手验证。")]
+    [Description("玩家共用触屏/鼠标入口，phase为begin/move/end/cancel，x/y为左下原点0到1。羁绊点击显示tips，点击其他位置收起；包含命中、起拖、取消与松手验证。")]
     public Task<CallToolResult> Pointer(string phase, float x, float y) => Send("pointer", new { phase, x, y });
 
     private async Task<CallToolResult> Send(string operation, object arguments, bool allowWrite = true)

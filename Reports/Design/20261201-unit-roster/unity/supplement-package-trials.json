@@ -1,0 +1,143 @@
+{
+  "scope": "Isolated Unity URP Game-camera renders with shared courtyard geometry and battle light; not GameView, phone or normal recruitment validation",
+  "pipeline": "MobilePipeline",
+  "colorSpace": "Linear",
+  "existingSourceComparisons": [],
+  "samples": [
+    {
+      "id": "SkeletonMageReserve",
+      "source": "Assets/LittleGame/Art/ExpansionSources/20261201/pack03/Monsters Ultimate Pack 03 Cute Series/Skeleton Mage Cute Series/Prefabs/Skeleton Mage.prefab",
+      "prefab": "Assets/LittleGame/Art/ExpansionTrials/Prefabs/SkeletonMageReserve.prefab",
+      "height": 1.3,
+      "renderers": 1,
+      "triangles": 2054,
+      "bones": 35,
+      "meshParts": [
+        "Skeleton Mage:Skeleton Mage:dbc68f8eca391c72926277ab6aa2336e:5035809019361579406"
+      ],
+      "materials": [
+        "Skeleton Mage_82ef89c5:Roco/Character"
+      ],
+      "animations": [
+        {
+          "node": "SkeletonMageReserve",
+          "humanoid": false,
+          "validAvatar": true,
+          "clips": [
+            "Idle",
+            "Fly Forward In Place",
+            "Fly Forward W Root",
+            "Projectile Attack",
+            "Cast Spell",
+            "Die",
+            "Left Slash Attack",
+            "Right Slash Attack",
+            "Spawn",
+            "Spin Attack",
+            "Take Damage",
+            "Turn Left",
+            "Turn Right"
+          ]
+        }
+      ],
+      "sampledActions": {
+        "idle": "Idle",
+        "attack": "Projectile Attack",
+        "walk": "Fly Forward In Place"
+      }
+    },
+    {
+      "id": "OrcHeavyReserve",
+      "source": "Assets/LittleGame/Art/ExpansionSources/20261201/orcs/Toon_RTS/Orcs/prefabs/ORC_Heavy_Infantry.prefab",
+      "prefab": "Assets/LittleGame/Art/ExpansionTrials/Prefabs/OrcHeavyReserve.prefab",
+      "height": 1.3,
+      "renderers": 7,
+      "triangles": 586,
+      "bones": 33,
+      "meshParts": [
+        "ORC_Shield_C:ORC_Shield_C:fb75cdd75359ab1803ca431ea195d36c:1705137882118255843",
+        "ORC_weapon_Axe_C:ORC_weapon_Axe_C:fb75cdd75359ab1803ca431ea195d36c:-1027236595960095396",
+        "ORC_Units_Arms_C:ORC_Units_Arms_C:fb75cdd75359ab1803ca431ea195d36c:4300054",
+        "ORC_Units_Body_E:ORC_Units_Body_E:fb75cdd75359ab1803ca431ea195d36c:4300040",
+        "ORC_Units_Head_F:ORC_Units_Head_F:fb75cdd75359ab1803ca431ea195d36c:4300072",
+        "ORC_Units_Legs_D:ORC_Units_Legs_D:fb75cdd75359ab1803ca431ea195d36c:-2574277385841619422",
+        "ORC_Units_Shoulderpads_C:ORC_Units_Shoulderpads_C:fb75cdd75359ab1803ca431ea195d36c:-4228490414159599151"
+      ],
+      "materials": [
+        "ORC_Standard_Units_ea5df476:Roco/Character"
+      ],
+      "animations": [
+        {
+          "node": "OrcHeavyReserve",
+          "humanoid": true,
+          "validAvatar": true,
+          "clips": [
+            "ORC_infantry_01_idle",
+            "ORC_infantry_02_walk",
+            "ORC_infantry_07_attack_A"
+          ]
+        }
+      ],
+      "sampledActions": {
+        "idle": "ORC_infantry_01_idle",
+        "attack": "ORC_infantry_07_attack_A",
+        "walk": "ORC_infantry_02_walk"
+      }
+    },
+    {
+      "id": "OrcLightReserve",
+      "source": "Assets/LittleGame/Art/ExpansionSources/20261201/orcs/Toon_RTS/Orcs/prefabs/ORC_Light_Infantry.prefab",
+      "prefab": "Assets/LittleGame/Art/ExpansionTrials/Prefabs/OrcLightReserve.prefab",
+      "height": 1.3,
+      "renderers": 7,
+      "triangles": 568,
+      "bones": 41,
+      "meshParts": [
+        "ORC_Shield_A:ORC_Shield_A:fb75cdd75359ab1803ca431ea195d36c:1138492896256599191",
+        "ORC_weapon_Mace_A:ORC_weapon_Mace_A:fb75cdd75359ab1803ca431ea195d36c:8787081088936641627",
+        "ORC_Units_Arms_A:ORC_Units_Arms_A:fb75cdd75359ab1803ca431ea195d36c:4300060",
+        "ORC_Units_Body_A:ORC_Units_Body_A:fb75cdd75359ab1803ca431ea195d36c:4300030",
+        "ORC_Units_Head_B:ORC_Units_Head_B:fb75cdd75359ab1803ca431ea195d36c:4300066",
+        "ORC_Units_Legs_A:ORC_Units_Legs_A:fb75cdd75359ab1803ca431ea195d36c:4300058",
+        "ORC_Units_Shoulderpads_A:ORC_Units_Shoulderpads_A:fb75cdd75359ab1803ca431ea195d36c:4300052"
+      ],
+      "materials": [
+        "ORC_Standard_Units_ea5df476:Roco/Character"
+      ],
+      "animations": [
+        {
+          "node": "OrcLightReserve",
+          "humanoid": true,
+          "validAvatar": true,
+          "clips": [
+            "ORC_infantry_01_idle",
+            "ORC_infantry_02_walk",
+            "ORC_infantry_07_attack_A"
+          ]
+        }
+      ],
+      "sampledActions": {
+        "idle": "ORC_infantry_01_idle",
+        "attack": "ORC_infantry_07_attack_A",
+        "walk": "ORC_infantry_02_walk"
+      }
+    }
+  ],
+  "shaders": [
+    {
+      "shader": "Roco/Character",
+      "supported": true,
+      "messages": [
+        "Warning:use of potentially uninitialized variable (RocoToonShadeByAngle)"
+      ]
+    },
+    {
+      "shader": "Roco/CharacterCutout",
+      "supported": true,
+      "messages": [
+        "Warning:use of potentially uninitialized variable (RocoToonShadeByAngle)"
+      ]
+    }
+  ],
+  "materialCount": 2
+}

@@ -12,6 +12,7 @@ public sealed class AOTUiRoot : MonoBehaviour
     private static AOTUiRoot instance;
     private readonly Dictionary<UiSortingLayer, RectTransform> layerRoots = new Dictionary<UiSortingLayer, RectTransform>();
     private Canvas rootCanvas;
+    private Material overlayMaterial;
 
     public static AOTUiRoot Instance
     {
@@ -83,6 +84,22 @@ public sealed class AOTUiRoot : MonoBehaviour
             rootCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
             rootCanvas.worldCamera = null;
         }
+    }
+
+    public void UseOverlayMaterial(Graphic graphic)
+    {
+        if (overlayMaterial == null)
+        {
+            var shader = Resources.Load<Shader>("Shaders/BattleOverlayUI");
+            if (shader == null) return;
+            overlayMaterial = new Material(shader) { name = "Battle Overlay UGUI" };
+        }
+        graphic.material = overlayMaterial;
+    }
+
+    private void OnDestroy()
+    {
+        if (overlayMaterial != null) Destroy(overlayMaterial);
     }
 
     /// <summary>获取或创建指定 <see cref="UiSortingLayer"/> 对应的 UGUI 容器节点。</summary>

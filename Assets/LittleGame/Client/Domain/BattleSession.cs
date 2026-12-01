@@ -152,7 +152,7 @@ namespace LittleGame.Combat
         {
             navigation?.Reset();
             Seed = seed; random = new BattleRandom(seed); nextId = 1; Wave = 1; MarchDistance = 0f; Spins = 3;
-            WaveVictoryRemaining = 0f;
+            WaveVictoryRemaining = 0f; WaveVictoryDelayRemaining = 0f; VictoryActionsPending = false;
             maxDeployed = Economy["InitialPopulation"]; popExp = 0; Gold = Economy["InitialGold"]; ShopRevision = 0; FreeRecruitRefreshes = 0; lastWinRowMid = lastWinColMid = enraged = false;
             misses = spinCount = spawnCursor = 0; LastSpinSequence = 0; Phase = RunPhase.Preparation; Paused = false; Speed = 1; BattleTime = accumulator = 0;
             damageStatistics.Clear();
@@ -233,7 +233,7 @@ namespace LittleGame.Combat
         /// </summary>
         public void StepRegroup(float dt)
         {
-            if (Phase == RunPhase.Fighting || dt <= 0f) return;
+            if (Phase == RunPhase.Fighting || VictoryBuffering || dt <= 0f) return;
             float clampedDt = Math.Min(0.1f, dt);
             foreach (var t in troops)
             {
@@ -278,7 +278,7 @@ namespace LittleGame.Combat
             if (c.Kind == CommandKind.Pause) { if (Phase != RunPhase.Fighting) return Reject("仅战斗中可暂停"); Paused = c.Flag; return new CommandResult(true, Paused ? "已暂停" : "继续战斗"); }
             if (c.Kind == CommandKind.NextWave)
             {
-                if (Phase != RunPhase.WaveResult || WaveVictoryRemaining > 0f) return Reject("胜利展示结束后自动推进，请先完成奖励选择");
+                if (Phase != RunPhase.WaveResult || (WaveVictoryRemaining > 0f || VictoryBuffering)) return Reject("胜利展示结束后自动推进，请先完成奖励选择");
                 Wave++; FreeRecruitRefreshes = rewards.Contains(RewardKind.Reinforcements) ? 1 : 0; spawns = null; spawnCursor = 0; Phase = RunPhase.Preparation; Spins = SpinsPerWave; BattleTime = 0; Paused = false;
                 lastWinRowMid = lastWinColMid = enraged = false;
                 MarchDistance += 25f;
@@ -295,6 +295,14 @@ namespace LittleGame.Combat
                 rewards.Add(c.Reward); Phase = RunPhase.WaveResult; Emit("reward_chosen", BattleDefinitions.Name(c.Reward));
                 Execute(new BattleCommand { Kind = CommandKind.NextWave });
                 return new CommandResult(true, "奖励已生效");
+            }
+            if (c.Kind == CommandKind.RefreshRecruitment || c.Kind == CommandKind.BuyRecruit || c.Kind == CommandKind.BuyPopulationExperience)
+            {
+                if (!CanUseRecruitment) return Reject("远征已结束");
+                if (RecruitBusy) return Reject("英雄正在揭晓，请稍候");
+                if (c.Kind == CommandKind.RefreshRecruitment) return RefreshRecruitment();
+                if (c.Kind == CommandKind.BuyRecruit) return BuyRecruit(c.Slot);
+                return BuyPopulationExperience();
             }
             if (Phase == RunPhase.Fighting) return CombatCommand(c);
             if (Phase != RunPhase.Preparation) return Reject("当前阶段不能操作军团");
@@ -437,7 +445,7 @@ namespace LittleGame.Combat
             host.Star++;
             troops.Remove(donor);
             if (secondDonor != null) troops.Remove(secondDonor);
-            ResetTroop(host, snapToHome: true);
+            if (Phase != RunPhase.Fighting) ResetTroop(host, snapToHome: true);
             Emit("merged", $"{host.Definition.Name}升为{host.Star}星！", host.Id, 0, host.Lane, host.Star);
         }
 
@@ -446,7 +454,6 @@ namespace LittleGame.Combat
         /// </summary>
         private void TryAutoMerge()
         {
-            if (Phase != RunPhase.Preparation) return;
             bool mergedAny;
             do
             {
@@ -536,7 +543,7 @@ namespace LittleGame.Combat
         {
             schemaVersion = 9,
             economy = EconomySnapshot(),
-            waveVictory = new { duration = WaveVictoryDuration, remaining = WaveVictoryRemaining, automatic = true },
+            waveVictory = new { duration = WaveVictoryDuration, remaining = WaveVictoryRemaining, delay = WaveVictoryDelay, delayRemaining = WaveVictoryDelayRemaining, buffering = VictoryBuffering, automatic = true },
             waveRecovery = new { restoreHealth = false, reviveFallen = false, clearTemporaryEffects = true, resetSkillCooldowns = true, startingMana = 0, fallenLeaveAfterWave = true },
             skills = skillInstances.Select(a => new { id = a.Id, source = a.Source, target = a.Target, skill = a.Skill?.Id, trigger = a.Trigger, timelineId = a.TimelineId, phase = a.Phase.ToString(), startedAt = a.StartedAt, launchAt = a.LaunchAt, impactAt = a.ImpactAt, endAt = a.EndAt, targetX = a.TargetX, targetZ = a.TargetZ, facingYaw = a.FacingYaw, cancelReason = a.CancelReason,
                 timingMode = a.Definition.ProjectileSpeed > 0 ? "distance-at-cast" : "timeline", projectileSpeed = a.Definition.ProjectileSpeed }),

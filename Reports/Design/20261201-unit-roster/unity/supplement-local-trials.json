@@ -1,0 +1,144 @@
+{
+  "scope": "Isolated Game-camera Roco renders, normalized height for identity comparison; no gameplay, navigation or phone validation",
+  "pipeline": "MobilePipeline",
+  "colorSpace": "Linear",
+  "samples": [
+    {
+      "id": "B07",
+      "source": "Assets/LittleGame/Art/RosterSupplementSources/20261201/autoclash/Assets/Spider King Cute Series/Prefabs/Spider King.prefab",
+      "runtimeIntegratedAsNewHero": false,
+      "fullAnimationAcceptance": false,
+      "renderSource": "Assets/LittleGame/Art/RosterSupplementSources/20261201/autoclash/Assets/Spider King Cute Series/Prefabs/Spider King.prefab",
+      "materialNotes": [
+        {
+          "source": "Assets/LittleGame/Art/RosterSupplementSources/20261201/autoclash/Assets/Spider King Cute Series/Materials/Spider King.mat:Spider King",
+          "texture": "Assets/LittleGame/Art/RosterSupplementSources/20261201/autoclash/Assets/Spider King Cute Series/Textures/Spider King.psd",
+          "cutout": false,
+          "transparentSource": false,
+          "missingMaterial": false
+        }
+      ],
+      "rigs": [
+        {
+          "node": "B07",
+          "humanoid": false,
+          "validAvatar": true
+        }
+      ],
+      "availableClips": [
+        {
+          "name": "Crawl Forward Slow In Place",
+          "file": "Assets/LittleGame/Art/RosterSupplementSources/20261201/autoclash/Assets/Spider King Cute Series/FBX/Spider King@Crawl Forward Slow In Place.FBX",
+          "length": 1.16666675,
+          "humanMotion": false
+        },
+        {
+          "name": "Crawl Forward Slow W Root",
+          "file": "Assets/LittleGame/Art/RosterSupplementSources/20261201/autoclash/Assets/Spider King Cute Series/FBX/Spider King@Crawl Forward Slow W Root.FBX",
+          "length": 1.16666675,
+          "humanMotion": false
+        },
+        {
+          "name": "Crawl Forward Fast W Root",
+          "file": "Assets/LittleGame/Art/RosterSupplementSources/20261201/autoclash/Assets/Spider King Cute Series/FBX/Spider King@Crawl Forward Fast W Root.FBX",
+          "length": 0.6666667,
+          "humanMotion": false
+        },
+        {
+          "name": "Crawl Forward Fast In Place",
+          "file": "Assets/LittleGame/Art/RosterSupplementSources/20261201/autoclash/Assets/Spider King Cute Series/FBX/Spider King@Crawl Forward Fast In Place.FBX",
+          "length": 0.6666667,
+          "humanMotion": false
+        },
+        {
+          "name": "Idle",
+          "file": "Assets/LittleGame/Art/RosterSupplementSources/20261201/autoclash/Assets/Spider King Cute Series/FBX/Spider King@Idle.FBX",
+          "length": 1.0,
+          "humanMotion": false
+        },
+        {
+          "name": "Bite Attack",
+          "file": "Assets/LittleGame/Art/RosterSupplementSources/20261201/autoclash/Assets/Spider King Cute Series/FBX/Spider King@Bite Attack.FBX",
+          "length": 0.8333334,
+          "humanMotion": false
+        },
+        {
+          "name": "Cast Spell",
+          "file": "Assets/LittleGame/Art/RosterSupplementSources/20261201/autoclash/Assets/Spider King Cute Series/FBX/Spider King@Cast Spell.FBX",
+          "length": 1.0,
+          "humanMotion": false
+        },
+        {
+          "name": "Claw Left Attack",
+          "file": "Assets/LittleGame/Art/RosterSupplementSources/20261201/autoclash/Assets/Spider King Cute Series/FBX/Spider King@Claw Left Attack.FBX",
+          "length": 0.8333334,
+          "humanMotion": false
+        },
+        {
+          "name": "Claw Right Attack",
+          "file": "Assets/LittleGame/Art/RosterSupplementSources/20261201/autoclash/Assets/Spider King Cute Series/FBX/Spider King@Claw Right Attack.FBX",
+          "length": 0.8333334,
+          "humanMotion": false
+        },
+        {
+          "name": "Die",
+          "file": "Assets/LittleGame/Art/RosterSupplementSources/20261201/autoclash/Assets/Spider King Cute Series/FBX/Spider King@Die.FBX",
+          "length": 1.66666675,
+          "humanMotion": false
+        },
+        {
+          "name": "Projectile Attack",
+          "file": "Assets/LittleGame/Art/RosterSupplementSources/20261201/autoclash/Assets/Spider King Cute Series/FBX/Spider King@Projectile Attack.FBX",
+          "length": 0.8333334,
+          "humanMotion": false
+        },
+        {
+          "name": "Take Damage",
+          "file": "Assets/LittleGame/Art/RosterSupplementSources/20261201/autoclash/Assets/Spider King Cute Series/FBX/Spider King@Take Damage.FBX",
+          "length": 0.6666667,
+          "humanMotion": false
+        },
+        {
+          "name": "Turn Left",
+          "file": "Assets/LittleGame/Art/RosterSupplementSources/20261201/autoclash/Assets/Spider King Cute Series/FBX/Spider King@Turn Left.FBX",
+          "length": 0.5,
+          "humanMotion": false
+        },
+        {
+          "name": "Turn Right",
+          "file": "Assets/LittleGame/Art/RosterSupplementSources/20261201/autoclash/Assets/Spider King Cute Series/FBX/Spider King@Turn Right.FBX",
+          "length": 0.5,
+          "humanMotion": false
+        }
+      ],
+      "meshParts": [
+        "Spider King:Spider King:f64729c14a45fe349ae0d59bf59cc528:4300000"
+      ],
+      "materials": [
+        "Assets/LittleGame/Art/LocalRosterTrials/Materials/b44af0da1313c1f92ec102c23baedf5a.mat:Roco/Character"
+      ],
+      "prefab": "Assets/LittleGame/Art/LocalRosterTrials/Prefabs/B07.prefab",
+      "actions": {
+        "idle": {
+          "clip": "Idle",
+          "file": "Assets/LittleGame/Art/RosterSupplementSources/20261201/autoclash/Assets/Spider King Cute Series/FBX/Spider King@Idle.FBX",
+          "sampled": true,
+          "image": "Reports/Design/20261201-unit-roster/unity/local/B07-idle.png"
+        },
+        "walk": {
+          "clip": "Crawl Forward Slow In Place",
+          "file": "Assets/LittleGame/Art/RosterSupplementSources/20261201/autoclash/Assets/Spider King Cute Series/FBX/Spider King@Crawl Forward Slow In Place.FBX",
+          "sampled": true,
+          "image": "Reports/Design/20261201-unit-roster/unity/local/B07-walk.png"
+        },
+        "attack": {
+          "clip": "Bite Attack",
+          "file": "Assets/LittleGame/Art/RosterSupplementSources/20261201/autoclash/Assets/Spider King Cute Series/FBX/Spider King@Bite Attack.FBX",
+          "sampled": true,
+          "image": "Reports/Design/20261201-unit-roster/unity/local/B07-attack.png"
+        }
+      },
+      "status": "isolated_pose_review_not_animation_acceptance"
+    }
+  ]
+}

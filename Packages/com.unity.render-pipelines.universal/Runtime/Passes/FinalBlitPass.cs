@@ -13,6 +13,7 @@ namespace UnityEngine.Rendering.Universal.Internal
     public class FinalBlitPass : ScriptableRenderPass
     {
         RTHandle m_Source;
+        RTHandle m_GammaTarget;
         private PassData m_PassData;
 
         // Use specialed URP fragment shader pass for debug draw support and color space conversion/encoding support.
@@ -88,9 +89,10 @@ namespace UnityEngine.Rendering.Universal.Internal
         /// </summary>
         /// <param name="baseDescriptor"></param>
         /// <param name="colorHandle"></param>
-        public void Setup(RenderTextureDescriptor baseDescriptor, RTHandle colorHandle)
+        public void Setup(RenderTextureDescriptor baseDescriptor, RTHandle colorHandle, RTHandle gammaTarget = null)
         {
             m_Source = colorHandle;
+            m_GammaTarget = gammaTarget;
         }
 
         static void SetupHDROutput(ColorGamut hdrDisplayColorGamut, Material material, HDROutputUtils.Operation hdrOperation, Vector4 hdrOutputParameters)
@@ -148,7 +150,7 @@ namespace UnityEngine.Rendering.Universal.Internal
                 debugHandler?.UpdateShaderGlobalPropertiesForFinalValidationPass(cmd, ref cameraData, !resolveToDebugScreen);
 
                 CoreUtils.SetKeyword(cmd, ShaderKeywordStrings.LinearToSRGBConversion,
-                    m_PassData.requireSrgbConversion);
+                    m_GammaTarget != null || m_PassData.requireSrgbConversion);
 
                 if (outputsToHDR)
                 {
@@ -169,7 +171,13 @@ namespace UnityEngine.Rendering.Universal.Internal
                     SetupHDROutput(cameraData.hdrDisplayColorGamut, m_PassData.blitMaterialData.material, hdrOperation, hdrOutputLuminanceParams);
                 }
 
-                if (resolveToDebugScreen)
+                if (m_GammaTarget != null)
+                {
+                    int pass = m_Source.rt?.filterMode == FilterMode.Bilinear ? m_PassData.blitMaterialData.bilinearSamplerPass : m_PassData.blitMaterialData.nearestSamplerPass;
+                    Blitter.BlitCameraTexture(cmd, m_Source, m_GammaTarget, RenderBufferLoadAction.DontCare,
+                        RenderBufferStoreAction.Store, m_PassData.blitMaterialData.material, pass);
+                }
+                else if (resolveToDebugScreen)
                 {
                     int shaderPassIndex = m_Source.rt?.filterMode == FilterMode.Bilinear ? m_PassData.blitMaterialData.bilinearSamplerPass : m_PassData.blitMaterialData.nearestSamplerPass;
 

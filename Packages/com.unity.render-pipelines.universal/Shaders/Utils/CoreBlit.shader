@@ -22,6 +22,8 @@ Shader "Hidden/Universal/CoreBlit"
 
             #ifdef _LINEAR_TO_SRGB_CONVERSION
             color = LinearToSRGB(color);
+            #elif defined(_LITTLE_GAME_GAMMA_TO_LINEAR)
+            color.rgb = SRGBToLinear(color.rgb);
             #endif
 
             #if defined(DEBUG_DISPLAY)
@@ -311,7 +313,7 @@ Shader "Hidden/Universal/CoreBlit"
             HLSLPROGRAM
             #pragma vertex Vert
             #pragma fragment FragmentURPBlitBilinearSampler
-            #pragma multi_compile_fragment _ _LINEAR_TO_SRGB_CONVERSION
+            #pragma multi_compile_fragment _ _LINEAR_TO_SRGB_CONVERSION _LITTLE_GAME_GAMMA_TO_LINEAR
             #pragma multi_compile_fragment _ DEBUG_DISPLAY
 
             half4 FragmentURPBlitBilinearSampler(Varyings input) : SV_Target
@@ -330,7 +332,7 @@ Shader "Hidden/Universal/CoreBlit"
             HLSLPROGRAM
             #pragma vertex Vert
             #pragma fragment FragmentURPBlitPointSampler
-            #pragma multi_compile_fragment _ _LINEAR_TO_SRGB_CONVERSION
+            #pragma multi_compile_fragment _ _LINEAR_TO_SRGB_CONVERSION _LITTLE_GAME_GAMMA_TO_LINEAR
             #pragma multi_compile_fragment _ DEBUG_DISPLAY
 
             half4 FragmentURPBlitPointSampler(Varyings input) : SV_Target

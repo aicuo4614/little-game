@@ -1,0 +1,415 @@
+{
+  "plan": {
+    "id": "visual_review_optimized_42",
+    "status": "proposed_not_approved",
+    "description": "E04/E05按一名升星外观并补H10；S02归属待定、B03源失效暂不纳入；B07补野兽刺客；U09替U08术士位；O07替O03并列入兽人骑士；轻重装只计一名。",
+    "excludedPrimaryIds": [
+      "E05",
+      "S02",
+      "B03",
+      "O03",
+      "U08"
+    ],
+    "includedReserveIds": [
+      "H10",
+      "B07",
+      "U09",
+      "O07"
+    ],
+    "candidateCount": 42,
+    "raceCounts": {
+      "人类": 10,
+      "亡灵": 8,
+      "精灵": 6,
+      "海族": 6,
+      "野兽": 6,
+      "兽人": 6
+    },
+    "jobCounts": {
+      "骑士": 7,
+      "射手": 6,
+      "法师": 7,
+      "刺客": 6,
+      "战士": 10,
+      "术士": 6
+    },
+    "minimumSatisfiedNumerically": true,
+    "allIdentitiesAccepted": false,
+    "pendingRisks": [
+      "H05/H06已补隔离武器、材质和短段Animator检查；身份/实战/完整技能/星级未验收",
+      "B07野兽归类仍为提案",
+      "U09术士能力未设计",
+      "O02身体与武器未完整装配",
+      "所有新增角色未正常商店/技能/实战验收"
+    ],
+    "editableCandidates": [
+      {
+        "id": "H01",
+        "name": "赤蔷骑士",
+        "race": "人类",
+        "job": "骑士"
+      },
+      {
+        "id": "H02",
+        "name": "游侠",
+        "race": "人类",
+        "job": "射手"
+      },
+      {
+        "id": "H03",
+        "name": "雷法师",
+        "race": "人类",
+        "job": "法师"
+      },
+      {
+        "id": "H04",
+        "name": "无帽盗贼",
+        "race": "人类",
+        "job": "刺客"
+      },
+      {
+        "id": "H05",
+        "name": "圣殿卫士",
+        "race": "人类",
+        "job": "骑士"
+      },
+      {
+        "id": "H06",
+        "name": "重铠卫士",
+        "race": "人类",
+        "job": "骑士"
+      },
+      {
+        "id": "H07",
+        "name": "铁锋战士",
+        "race": "人类",
+        "job": "战士"
+      },
+      {
+        "id": "H08",
+        "name": "奥术医师",
+        "race": "人类",
+        "job": "术士"
+      },
+      {
+        "id": "H09",
+        "name": "战地咒医",
+        "race": "人类",
+        "job": "术士"
+      },
+      {
+        "id": "U01",
+        "name": "骷髅战士",
+        "race": "亡灵",
+        "job": "战士"
+      },
+      {
+        "id": "U02",
+        "name": "骷髅弩手",
+        "race": "亡灵",
+        "job": "射手"
+      },
+      {
+        "id": "U03",
+        "name": "骷髅冰法",
+        "race": "亡灵",
+        "job": "法师"
+      },
+      {
+        "id": "U04",
+        "name": "骷髅盗贼",
+        "race": "亡灵",
+        "job": "刺客"
+      },
+      {
+        "id": "U05",
+        "name": "骨盾卫士",
+        "race": "亡灵",
+        "job": "骑士"
+      },
+      {
+        "id": "U06",
+        "name": "巫妖",
+        "race": "亡灵",
+        "job": "法师"
+      },
+      {
+        "id": "U07",
+        "name": "游魂",
+        "race": "亡灵",
+        "job": "术士"
+      },
+      {
+        "id": "E01",
+        "name": "银盾守卫",
+        "race": "精灵",
+        "job": "骑士"
+      },
+      {
+        "id": "E02",
+        "name": "金叶枪骑",
+        "race": "精灵",
+        "job": "骑士"
+      },
+      {
+        "id": "E03",
+        "name": "林锋枪卫",
+        "race": "精灵",
+        "job": "战士"
+      },
+      {
+        "id": "E04",
+        "name": "翠林长弓",
+        "race": "精灵",
+        "job": "射手"
+      },
+      {
+        "id": "E06",
+        "name": "星辉法师",
+        "race": "精灵",
+        "job": "法师"
+      },
+      {
+        "id": "E07",
+        "name": "林泉祭司",
+        "race": "精灵",
+        "job": "术士"
+      },
+      {
+        "id": "S01",
+        "name": "甲壳斗士",
+        "race": "海族",
+        "job": "战士"
+      },
+      {
+        "id": "S03",
+        "name": "深潮钳卫",
+        "race": "海族",
+        "job": "战士"
+      },
+      {
+        "id": "S04",
+        "name": "礁甲巨龟",
+        "race": "海族",
+        "job": "战士"
+      },
+      {
+        "id": "S05",
+        "name": "潮叉投手",
+        "race": "海族",
+        "job": "射手"
+      },
+      {
+        "id": "S06",
+        "name": "鲨齿海盗",
+        "race": "海族",
+        "job": "战士"
+      },
+      {
+        "id": "S07",
+        "name": "深海咒师",
+        "race": "海族",
+        "job": "法师"
+      },
+      {
+        "id": "B01",
+        "name": "月牙猎手",
+        "race": "野兽",
+        "job": "刺客"
+      },
+      {
+        "id": "B02",
+        "name": "沟渠潜猎者",
+        "race": "野兽",
+        "job": "刺客"
+      },
+      {
+        "id": "B04",
+        "name": "雷纹灵猫",
+        "race": "野兽",
+        "job": "法师"
+      },
+      {
+        "id": "B05",
+        "name": "獠牙战犬",
+        "race": "野兽",
+        "job": "战士"
+      },
+      {
+        "id": "B06",
+        "name": "掘地潜猎",
+        "race": "野兽",
+        "job": "刺客"
+      },
+      {
+        "id": "O01",
+        "name": "兽人酋长",
+        "race": "兽人",
+        "job": "战士"
+      },
+      {
+        "id": "O02",
+        "name": "狂刃斗士",
+        "race": "兽人",
+        "job": "战士"
+      },
+      {
+        "id": "O04",
+        "name": "猎头者",
+        "race": "兽人",
+        "job": "射手"
+      },
+      {
+        "id": "O05",
+        "name": "荒原巫医",
+        "race": "兽人",
+        "job": "术士"
+      },
+      {
+        "id": "O06",
+        "name": "焰牙咒师",
+        "race": "兽人",
+        "job": "法师"
+      },
+      {
+        "id": "H10",
+        "name": "翎羽猎手",
+        "race": "人类",
+        "job": "射手"
+      },
+      {
+        "id": "B07",
+        "name": "织毒猎手",
+        "race": "野兽",
+        "job": "刺客"
+      },
+      {
+        "id": "U09",
+        "name": "幽焰咒师",
+        "race": "亡灵",
+        "job": "术士"
+      },
+      {
+        "id": "O07",
+        "name": "铁颚盾卫",
+        "race": "兽人",
+        "job": "骑士"
+      }
+    ]
+  },
+  "newReserves": [
+    {
+      "id": "B07",
+      "name": "织毒猎手",
+      "race": "野兽",
+      "job": "刺客",
+      "source": "Assets/LittleGame/Art/RosterSupplementSources/20261201/autoclash/Assets/Spider King Cute Series/Prefabs/Spider King.prefab",
+      "look": "多足、钳爪、尖牙的蜘蛛兽形，和狼兽、持匕首鼠、掘地兽无同模型关系。",
+      "work": "优先替补；可做单体毒伤与突袭，具体技能仍待设计。野兽包括此节肢兽形的归类仍待用户审阅。",
+      "availability": "local_source_visual_review",
+      "decision": "reserve_proposal",
+      "starAppearance": "same_model_allowed",
+      "userNotes": "",
+      "visualReview": {
+        "trialId": "B07",
+        "status": "isolated_editor_pose_review",
+        "trialPrefab": "Assets/LittleGame/Art/LocalRosterTrials/Prefabs/B07.prefab",
+        "images": {
+          "idle": "Reports/Design/20261201-unit-roster/unity/local/B07-idle.png",
+          "walk": "Reports/Design/20261201-unit-roster/unity/local/B07-walk.png",
+          "attack": "Reports/Design/20261201-unit-roster/unity/local/B07-attack.png"
+        },
+        "sampledActions": {
+          "idle": "Idle",
+          "walk": "Crawl Forward Slow In Place",
+          "attack": "Bite Attack"
+        },
+        "runtimeIntegrated": false,
+        "fullAnimationAcceptance": false,
+        "userAppearanceApproval": "pending"
+      }
+    },
+    {
+      "id": "U09",
+      "name": "幽焰咒师",
+      "race": "亡灵",
+      "job": "术士",
+      "source": "Assets/LittleGame/Art/ExpansionSources/20261201/pack03/Monsters Ultimate Pack 03 Cute Series/Skeleton Mage Cute Series/Prefabs/Skeleton Mage.prefab",
+      "look": "角冠兜帽、外露骷髅脸和浮空袍身，区别于KayKit尖帽骨法、圆头Ghost和持剑Specter。",
+      "work": "替代U08术士席的提案；已有施法/投射动作，生命吸取或治疗需本项目新设计，不是源素材自带能力。",
+      "availability": "local_source_visual_review",
+      "decision": "reserve_proposal",
+      "starAppearance": "same_model_allowed",
+      "userNotes": "",
+      "visualReview": {
+        "trialId": "SkeletonMageReserve",
+        "status": "isolated_editor_pose_review",
+        "trialPrefab": "Assets/LittleGame/Art/ExpansionTrials/Prefabs/SkeletonMageReserve.prefab",
+        "images": {
+          "idle": "Reports/Design/20261201-unit-roster/unity/SkeletonMageReserve-idle.png",
+          "walk": "Reports/Design/20261201-unit-roster/unity/SkeletonMageReserve-walk.png",
+          "attack": "Reports/Design/20261201-unit-roster/unity/SkeletonMageReserve-attack.png"
+        },
+        "sampledActions": {
+          "idle": "Idle",
+          "walk": "Fly Forward In Place",
+          "attack": "Projectile Attack"
+        },
+        "runtimeIntegrated": false,
+        "fullAnimationAcceptance": false,
+        "userAppearanceApproval": "pending"
+      }
+    },
+    {
+      "id": "O07",
+      "name": "铁颚盾卫",
+      "race": "兽人",
+      "job": "骑士",
+      "source": "Assets/LittleGame/Art/ExpansionSources/20261201/orcs/Toon_RTS/Orcs/prefabs/ORC_Heavy_Infantry.prefab",
+      "look": "獠牙绿皮、角盔厚肩甲、圆盾和长斧，区别于AutoClash蓝肩甲近战。",
+      "work": "替代O03近似身份的优先提案；盾与重甲支持骑士方向，保留O01一名旧蓝肩甲兽人。",
+      "availability": "local_source_visual_review",
+      "decision": "reserve_proposal",
+      "starAppearance": "same_model_allowed",
+      "userNotes": "",
+      "visualReview": {
+        "trialId": "OrcHeavyReserve",
+        "status": "isolated_editor_pose_review",
+        "trialPrefab": "Assets/LittleGame/Art/ExpansionTrials/Prefabs/OrcHeavyReserve.prefab",
+        "images": {
+          "idle": "Reports/Design/20261201-unit-roster/unity/OrcHeavyReserve-idle.png",
+          "walk": "Reports/Design/20261201-unit-roster/unity/OrcHeavyReserve-walk.png",
+          "attack": "Reports/Design/20261201-unit-roster/unity/OrcHeavyReserve-attack.png"
+        },
+        "sampledActions": {
+          "idle": "ORC_infantry_01_idle",
+          "walk": "ORC_infantry_02_walk",
+          "attack": "ORC_infantry_07_attack_A"
+        },
+        "runtimeIntegrated": false,
+        "fullAnimationAcceptance": false,
+        "userAppearanceApproval": "pending"
+      },
+      "starAppearanceOptions": {
+        "status": "proposed_not_approved",
+        "familyCount": 1,
+        "forms": [
+          "OrcLightReserve",
+          "OrcHeavyReserve"
+        ],
+        "notes": "轻装和重装按一名可选外观家族处理，不各计一名；未指定星级映射。"
+      }
+    }
+  ],
+  "appearanceOnlyForms": [
+    {
+      "trialId": "OrcLightReserve",
+      "identityFamily": "O07",
+      "independentCount": false
+    }
+  ],
+  "runtimeChanged": false,
+  "allIdentitiesAccepted": false,
+  "equipmentReviewUpdate": "Docs/Design/2026-12-01-human-equipment-repair.md",
+  "candidateAssemblyReviewUpdate": "Docs/Design/2026-12-01-zelda-candidate-repair.md"
+}

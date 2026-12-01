@@ -1,0 +1,414 @@
+{
+  "accepted": true,
+  "reason": "战斗开始",
+  "state": {
+    "schemaVersion": 9,
+    "economy": {
+      "gold": 0,
+      "shopRevision": 1,
+      "revealing": false,
+      "revealRemaining": 0.0,
+      "refreshCost": 2,
+      "freeRefreshes": 0,
+      "experienceCost": 4,
+      "experienceAmount": 4,
+      "population": 3,
+      "populationLimit": 7,
+      "populationExperience": 0,
+      "populationExperienceNeeded": 4,
+      "tierOdds": [
+        75,
+        25,
+        0
+      ],
+      "offers": [
+        {
+          "slot": 0,
+          "heroId": null,
+          "sold": true,
+          "price": 0,
+          "tier": 0,
+          "canUpgrade": false
+        },
+        {
+          "slot": 1,
+          "heroId": "Knight",
+          "sold": false,
+          "price": 1,
+          "tier": 1,
+          "canUpgrade": false
+        },
+        {
+          "slot": 2,
+          "heroId": "Ranger",
+          "sold": false,
+          "price": 1,
+          "tier": 1,
+          "canUpgrade": false
+        }
+      ]
+    },
+    "waveVictory": {
+      "duration": 1.8,
+      "remaining": 0.0,
+      "delay": 0.8,
+      "delayRemaining": 0.0,
+      "buffering": false,
+      "automatic": true
+    },
+    "waveRecovery": {
+      "restoreHealth": false,
+      "reviveFallen": false,
+      "clearTemporaryEffects": true,
+      "resetSkillCooldowns": true,
+      "startingMana": 0,
+      "fallenLeaveAfterWave": true
+    },
+    "skills": [],
+    "layout": "horizontal-free-deploy-navmesh",
+    "phase": "Fighting",
+    "seed": 463377183,
+    "wave": 1,
+    "totalWaves": 10,
+    "marchDistance": 0.0,
+    "aliveTroops": 1,
+    "regrouping": false,
+    "enraged": false,
+    "deployBox": {
+      "minX": -5.2,
+      "maxX": -0.35,
+      "minZ": -2.65,
+      "maxZ": 2.65
+    },
+    "deployedCount": 1,
+    "maxDeployed": 3,
+    "popExp": 0,
+    "popExpNeeded": 4,
+    "damageStatistics": [],
+    "paused": false,
+    "speed": 1,
+    "battleTime": 0.0,
+    "forecast": [
+      {
+        "kind": "Grunt",
+        "name": "狼人",
+        "batch": 1,
+        "star": 1,
+        "lane": 1,
+        "at": 0.0
+      },
+      {
+        "kind": "Runner",
+        "name": "疾行狼",
+        "batch": 2,
+        "star": 1,
+        "lane": 1,
+        "at": 2.2189
+      }
+    ],
+    "spawned": 1,
+    "synergies": [],
+    "enemySynergies": [],
+    "units": [
+      {
+        "id": 1,
+        "kind": "Warrior",
+        "name": "骑士",
+        "heroId": "Knight",
+        "race": "Human",
+        "job": "Warrior",
+        "star": 1,
+        "lane": 1,
+        "row": 0,
+        "homeX": -1.15,
+        "homeZ": 0.0,
+        "x": -1.15,
+        "z": 0.0,
+        "vx": 0.0,
+        "vz": 0.0,
+        "targetId": 0,
+        "aiState": "Idle",
+        "navigation": {
+          "status": "Holding",
+          "blockReason": "",
+          "blockedFor": 0.0,
+          "goalX": 0.0,
+          "goalZ": 0.0,
+          "revision": 0,
+          "remainingCorners": 0,
+          "corners": []
+        },
+        "facingYaw": 90.0,
+        "turnSpeed": 1080.0,
+        "moveSpeed": 2.4,
+        "canMerge": false,
+        "hp": 360.0,
+        "alive": true,
+        "maxHp": 360.0,
+        "shield": 0.0,
+        "cooldown": 0.0,
+        "combat": {
+          "mana": 0.0,
+          "maxMana": 100.0,
+          "jumped": false,
+          "jumping": false,
+          "properties": {
+            "health": 360.0,
+            "attack": 23.0,
+            "armor": 30.0,
+            "magicResist": 15.0,
+            "attackSpeed": 0.92,
+            "moveSpeed": 2.4,
+            "range": 1.2
+          },
+          "statuses": [],
+          "buffs": [],
+          "skills": [
+            {
+              "slot": 1,
+              "id": "ShieldStrike",
+              "name": "盾锋",
+              "passive": false,
+              "unlocked": true,
+              "readyIn": 0.0
+            },
+            {
+              "slot": 2,
+              "id": "Resolve",
+              "name": "坚韧",
+              "passive": true,
+              "unlocked": false,
+              "readyIn": 0.0
+            },
+            {
+              "slot": 3,
+              "id": "Rally",
+              "name": "军旗号令",
+              "passive": false,
+              "unlocked": false,
+              "readyIn": 0.0
+            }
+          ]
+        }
+      }
+    ],
+    "enemies": [
+      {
+        "id": 2,
+        "kind": "Grunt",
+        "lane": 1,
+        "x": 6.15,
+        "z": 0.0,
+        "vx": 0.0,
+        "vz": 0.0,
+        "targetId": 0,
+        "aiState": "Idle",
+        "navigation": {
+          "status": "Holding",
+          "blockReason": "",
+          "blockedFor": 0.0,
+          "goalX": 0.0,
+          "goalZ": 0.0,
+          "revision": 0,
+          "remainingCorners": 0,
+          "corners": []
+        },
+        "facingYaw": -90.0,
+        "turnSpeed": 1080.0,
+        "moveSpeed": 1.42,
+        "hp": 75.0,
+        "maxHp": 75.0,
+        "alive": true,
+        "grade": "Normal",
+        "star": 1,
+        "job": "Warrior",
+        "combat": {
+          "mana": 0.0,
+          "maxMana": 100.0,
+          "jumped": false,
+          "jumping": false,
+          "properties": {
+            "health": 75.0,
+            "attack": 10.0,
+            "armor": 3.0,
+            "magicResist": 3.0,
+            "attackSpeed": 0.8,
+            "moveSpeed": 1.42,
+            "range": 1.04
+          },
+          "statuses": [],
+          "buffs": [],
+          "skills": [
+            {
+              "slot": 1,
+              "id": "Claw",
+              "name": "撕咬",
+              "passive": false,
+              "unlocked": true,
+              "readyIn": 0.0
+            },
+            {
+              "slot": 2,
+              "id": "Resolve",
+              "name": "坚韧",
+              "passive": true,
+              "unlocked": false,
+              "readyIn": 0.0
+            },
+            {
+              "slot": 3,
+              "id": "ClawBurst",
+              "name": "猛扑",
+              "passive": false,
+              "unlocked": false,
+              "readyIn": 0.0
+            }
+          ]
+        },
+        "frozenUntil": 0.0,
+        "slowUntil": 0.0
+      }
+    ],
+    "pending": [],
+    "rewards": [],
+    "rewardOptions": [],
+    "bossTelegraph": {
+      "lane": -1,
+      "impactAt": -1.0
+    },
+    "lastEventSequence": 7,
+    "events": [
+      {
+        "Sequence": 1,
+        "Type": "run_started",
+        "Message": "军团集结：选择英雄组建军团",
+        "Source": 0,
+        "Target": 0,
+        "Lane": -1,
+        "Amount": 0.0,
+        "Time": 0.0,
+        "SkillInstanceId": 0,
+        "TimelineId": null,
+        "Trigger": null,
+        "CasterX": 0.0,
+        "CasterZ": 0.0,
+        "TargetX": 0.0,
+        "TargetZ": 0.0,
+        "FacingYaw": 0.0
+      },
+      {
+        "Sequence": 2,
+        "Type": "shop_refreshed",
+        "Message": "本波招募英雄已准备",
+        "Source": 0,
+        "Target": 0,
+        "Lane": -1,
+        "Amount": 0.0,
+        "Time": 0.0,
+        "SkillInstanceId": 0,
+        "TimelineId": null,
+        "Trigger": null,
+        "CasterX": 0.0,
+        "CasterZ": 0.0,
+        "TargetX": 0.0,
+        "TargetZ": 0.0,
+        "FacingYaw": 0.0
+      },
+      {
+        "Sequence": 3,
+        "Type": "shop_revealed",
+        "Message": "招募英雄揭晓完成",
+        "Source": 0,
+        "Target": 0,
+        "Lane": -1,
+        "Amount": 0.0,
+        "Time": 0.0,
+        "SkillInstanceId": 0,
+        "TimelineId": null,
+        "Trigger": null,
+        "CasterX": 0.0,
+        "CasterZ": 0.0,
+        "TargetX": 0.0,
+        "TargetZ": 0.0,
+        "FacingYaw": 0.0
+      },
+      {
+        "Sequence": 4,
+        "Type": "hero_recruited",
+        "Message": "骑士自动上场",
+        "Source": 1,
+        "Target": 0,
+        "Lane": -1,
+        "Amount": 1.0,
+        "Time": 0.0,
+        "SkillInstanceId": 0,
+        "TimelineId": null,
+        "Trigger": null,
+        "CasterX": 0.0,
+        "CasterZ": 0.0,
+        "TargetX": 0.0,
+        "TargetZ": 0.0,
+        "FacingYaw": 0.0
+      },
+      {
+        "Sequence": 5,
+        "Type": "wave_started",
+        "Message": "全军接敌：自由转向迎战",
+        "Source": 0,
+        "Target": 0,
+        "Lane": -1,
+        "Amount": 0.0,
+        "Time": 0.0,
+        "SkillInstanceId": 0,
+        "TimelineId": null,
+        "Trigger": null,
+        "CasterX": 0.0,
+        "CasterZ": 0.0,
+        "TargetX": 0.0,
+        "TargetZ": 0.0,
+        "FacingYaw": 0.0
+      },
+      {
+        "Sequence": 6,
+        "Type": "spawn_batch",
+        "Message": "第 1 批怪物入场",
+        "Source": 0,
+        "Target": 0,
+        "Lane": -1,
+        "Amount": 1.0,
+        "Time": 0.0,
+        "SkillInstanceId": 0,
+        "TimelineId": null,
+        "Trigger": null,
+        "CasterX": 0.0,
+        "CasterZ": 0.0,
+        "TargetX": 0.0,
+        "TargetZ": 0.0,
+        "FacingYaw": 0.0
+      },
+      {
+        "Sequence": 7,
+        "Type": "enemy_spawned",
+        "Message": "狼人",
+        "Source": 0,
+        "Target": 2,
+        "Lane": 1,
+        "Amount": 0.0,
+        "Time": 0.0,
+        "SkillInstanceId": 0,
+        "TimelineId": null,
+        "Trigger": null,
+        "CasterX": 0.0,
+        "CasterZ": 0.0,
+        "TargetX": 0.0,
+        "TargetZ": 0.0,
+        "FacingYaw": 0.0
+      }
+    ],
+    "availableActions": [
+      "pause",
+      "set_speed",
+      "restart"
+    ]
+  }
+}

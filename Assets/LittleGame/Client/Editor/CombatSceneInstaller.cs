@@ -54,7 +54,8 @@ namespace LittleGame.Client.Editor
             AssetDatabase.SaveAssets();
         }
         [MenuItem("Little Game/Combat/Set Portrait Preview")]
-        public static void SetPortrait()
+        public static void SetPortrait() => SetPreviewSize(540, 960);
+        public static void SetPreviewSize(int width, int height)
         {
             var assembly = typeof(EditorWindow).Assembly;
             var sizesType = assembly.GetType("UnityEditor.GameViewSizes");
@@ -64,8 +65,8 @@ namespace LittleGame.Client.Editor
             var groupType = sizesType.GetProperty("currentGroupType", flags).GetValue(sizes);
             var group = sizesType.GetMethod("GetGroup").Invoke(sizes, new[] { groupType });
             var cls = group.GetType(); int count = (int)cls.GetMethod("GetTotalCount").Invoke(group, null); int index = -1;
-            for (int i = 0; i < count; i++) { var size = cls.GetMethod("GetGameViewSize").Invoke(group, new object[] { i }); var type = size.GetType(); if ((int)type.GetProperty("width", flags).GetValue(size) == 540 && (int)type.GetProperty("height", flags).GetValue(size) == 960) { index = i; break; } }
-            if (index < 0) { var kind = assembly.GetType("UnityEditor.GameViewSizeType"); var type = assembly.GetType("UnityEditor.GameViewSize"); var size = Activator.CreateInstance(type, flags, null, new object[] { Enum.Parse(kind, "FixedResolution"), 540, 960, "Combat Portrait" }, null); cls.GetMethod("AddCustomSize").Invoke(group, new[] { size }); index = count; }
+            for (int i = 0; i < count; i++) { var size = cls.GetMethod("GetGameViewSize").Invoke(group, new object[] { i }); var type = size.GetType(); if ((int)type.GetProperty("width", flags).GetValue(size) == width && (int)type.GetProperty("height", flags).GetValue(size) == height) { index = i; break; } }
+            if (index < 0) { var kind = assembly.GetType("UnityEditor.GameViewSizeType"); var type = assembly.GetType("UnityEditor.GameViewSize"); var size = Activator.CreateInstance(type, flags, null, new object[] { Enum.Parse(kind, "FixedResolution"), width, height, "Combat " + width + "x" + height }, null); cls.GetMethod("AddCustomSize").Invoke(group, new[] { size }); index = count; }
             var window = EditorWindow.GetWindow(assembly.GetType("UnityEditor.GameView")); window.GetType().GetProperty("selectedSizeIndex", flags).SetValue(window, index); window.Repaint();
         }
     }

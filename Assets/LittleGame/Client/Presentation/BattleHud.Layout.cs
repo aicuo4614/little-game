@@ -14,18 +14,18 @@ namespace LittleGame.Client
         {
             foreach (Transform child in dynamic) { child.gameObject.SetActive(false); Destroy(child.gameObject); }
             targets.Clear();
+            reserveDropBg = null;
             recruitmentPanel = null; recruitmentGroup = null; recruitmentShade = null;
             Array.Clear(recruitmentCards, 0, recruitmentCards.Length);
             statusPanel.RegisterTargets();
-            footer.anchorMax = new Vector2(1, .20f);
-            footer.gameObject.SetActive(true);
             Array.Clear(reelCardImages, 0, 9);
             Array.Clear(reelIconImages, 0, 9);
             Array.Clear(reelTileRects, 0, 9);
             Array.Clear(reserveSlotRects, 0, 6);
 
             var s = app.Session;
-            Button("restart", "重开", new Rect(.82f, .944f, .145f, .046f), () => { confirmRestart = true; Refresh(); });
+            var restart = RecruitTile(dynamic, "restart", new Rect(.87f, .94f, .09f, .05f), "ButtonDark", () => { confirmRestart = true; Refresh(); });
+            Icon(restart, "Restart", new Rect(.22f, .22f, .56f, .56f), CombatUiSkin.Gold);
 
             BuildPreparationTiles(s);
             if (s.Phase == RunPhase.Preparation)
@@ -89,7 +89,7 @@ namespace LittleGame.Client
             }
             var text = Text(rect, label, id.StartsWith("unit_") ? new Rect(.04f, .02f, .92f, .44f) : iconBtn ? new Rect(.35f, .05f, .61f, .9f) : new Rect(.05f, .05f, .9f, .9f), id.StartsWith("unit_") ? 10 : id == "spin" || id == "start_wave" ? 19 : 14, iconBtn && !id.StartsWith("unit_") ? TextAnchor.MiddleLeft : TextAnchor.MiddleCenter, textColor);
             if (id == "spin" || id == "start_wave" || id == "confirm_accept") text.fontStyle = FontStyle.Bold;
-            targets.Add(new HudTarget { Id = id, Rect = rect, Click = click, UnitId = unitId, UiCamera = uiCamera });
+            targets.Add(new HudTarget { Id = id, Rect = rect, Click = click, UnitId = unitId });
             return rect;
         }
 
@@ -101,6 +101,7 @@ namespace LittleGame.Client
             var rect = go.GetComponent<RectTransform>();
             rect.anchorMin = area.min; rect.anchorMax = area.max; rect.offsetMin = rect.offsetMax = Vector2.zero;
             var image = go.GetComponent<Image>();
+            AOTUiRoot.Instance.UseOverlayMaterial(image);
             image.sprite = CombatUiSkin.Sprite(key);
             image.preserveAspect = true;
             image.color = tint ?? Color.white;
@@ -116,6 +117,7 @@ namespace LittleGame.Client
             var rect = go.GetComponent<RectTransform>();
             rect.anchorMin = area.min; rect.anchorMax = area.max; rect.offsetMin = rect.offsetMax = Vector2.zero;
             var img = go.GetComponent<Image>();
+            AOTUiRoot.Instance.UseOverlayMaterial(img);
             img.sprite = radialRingSprite;
             img.preserveAspect = true;
             img.color = color;
@@ -156,8 +158,10 @@ namespace LittleGame.Client
             go.transform.SetParent(parent, false);
             var rect = go.GetComponent<RectTransform>();
             rect.anchorMin = area.min; rect.anchorMax = area.max; rect.offsetMin = rect.offsetMax = Vector2.zero;
-            go.GetComponent<Image>().color = color;
-            go.GetComponent<Image>().raycastTarget = false;
+            var image = go.GetComponent<Image>();
+            AOTUiRoot.Instance.UseOverlayMaterial(image);
+            image.color = color;
+            image.raycastTarget = false;
             return rect;
         }
 
@@ -172,6 +176,7 @@ namespace LittleGame.Client
             text.text = content; text.fontSize = size; text.alignment = align;
             text.color = color ?? new Color(.95f, .96f, .91f);
             text.font = font; text.raycastTarget = false;
+            AOTUiRoot.Instance.UseOverlayMaterial(text);
             return text;
         }
 

@@ -1,5 +1,48 @@
 # little-game 项目规则
 
+- 2026-12-01 继续H05～H09隔离素材修复：源五模型均Generic/NoAvatar，旧预览叠加外层GO与动作root各−90°导致倒地；源待机630曲线/模型均无缺路径。新ZeldaCandidateTrials仅在派生试样去外层重复轴向、生成Generic Avatar，精确选Idle/Walk/NormalAttack01_SwordShield或MagicWand；源Rig/FBX/Clip不改。补原包Sword01/02、Shield01/02、Axe01、Wand01/02，剔除UCX/UBX碰撞壳显示、盾局部X90°校准。H08用源Ally色板，其余PolyArt；H05/H09保留原深棕脸，另给可选FaceReadable暖棕面部材质槽（原色板偏移，不重画贴图、不改顶点UV权重bindpose索引集合，不算用户定肤色）。5席推荐15动作图，Walk/Attack各0～0.6s每0.1s检查，共70姿态/40渲染帧；均站立、外层根稳定、每状态7不同姿态，非完整循环/脚滑/技能时序/逐星级或实战验收。原43/42方案、称号归属用户备注保留，新增candidateAssemblyReview，建议H05/H06继续双骑士候选，仍非批准身份；H07持斧战士、H08/H09术士技能待论证。20使用源资产及此前138配表/绑点JSON/Clip哈希未变，无正常角色接入/玩法/MCP接口/手机构建/提交推送。图文Docs/Design/2026-12-01-zelda-candidate-repair.md，机器Reports/Design/20261201-zelda-candidates；新菜单Probe Zelda Candidate Rigs/Build Zelda Candidate Trials/Validate Zelda Candidate Playback由现有MCP调用。旧28席菜单报告保留历史，不拿旧倒地图作最新结论。
+
+- 2026-12-01 继续修复既有人类武器装配：确认原Knight/Ranger/Mage/Rogue的Prefab缺剑盾/弓/杖/匕首且运行没有额外挂载；从已有授权KayKit adventurers-free-2.0.zip只读提取5件原配FBX，按作者handslot.l/r零偏移挂载并复用角色Roco材质，直接修4个既有UnitPackage Prefab；生成器同步，未重建角色/改Rig/改绑点JSON或动作。弓使Ranger总包围盒增高约4.9%，修正身体归一化跳过Equipped_装备；4人实战归一身体高仍1.18，不改导航/射程/属性。MCP3.4.1/schema9兼容，get_view演员增equipment、normalizationBodyHeight/EquipmentSkipped、modelScale，静态工具源码说明同步，无新增玩法操作。24张前后待机/移动/攻击对照；正常共用pointer购买、双击部署及前三波自然通过，游侠archer_basic有命中，停在第4波准备后退出Play；Console四类0，Combat场景未脏，138份配表/绑点JSON/动画哈希未变。图文Docs/Design/2026-12-01-human-equipment-repair.md，证据Reports/Design/20261201-unit-equipment。仅修既有4人装备，不把H05～H09动作/材质、候选42席身份、完整技能时序或逐星级验收写成通过；未新增招募角色、手机构建或提交推送。
+
+- 2026-12-01 用户要求继续优化，补拍B07蜘蛛王（织毒猎手，野兽/刺客提案）、U09新包角冠骷髅法师（幽焰咒师，亡灵/术士提案）、O07新兽人斧盾重装（铁颚盾卫，兽人/骑士提案），另轻装兽人只作O07同身份外观选项，不另计人数，具体星级未定。新包3形态9动作采样、蜘蛛4参考/动作图；未视为完整动作或实战通过。建议42席：原43席暂不纳入E05/S02/B03/O03/U08，补H10/B07/U09/O07，人类10/亡灵8/精灵6/海族6/野兽6/兽人6；骑士7/战士10/射手6/法师7/刺客6/术士6。只是待审条件方案，B07野兽归类、U09术士技能、原H05/H06等装配仍待验收，不能宣称42席全部独立身份通过。原43席及旧条件方案/用户备注保留，expanded-roster.json新增3储备及visual_review_optimized_42；图文Docs/Design/2026-12-01-roster-optimization-proposal.md，机器roster-optimization-proposal.json与unity/roster-optimization-validation.json。来源沿用四新包和AutoClash授权库；新增包内依赖清单27项含复用，蜘蛛20项约14.6MiB，源只读、Rig保留。菜单Build Supplement Package Trials/Build Supplement Local Trials；补fly/crawl采样名称识别，原报告保留。未新增正常招募角色/技能/数值/羁绊，未手机构建或提交推送。
+
+- 2026-12-01 继续原28个本地角色候选的隔离审阅：8个已有Prefab、20个从已授权AutoClash/PELibDemo只读提取，27席取得可见模型参考，B03蝙蝠源网格/Avatar/多动作GUID失效，不能算可用。S02实图为橙黑三头蛇，海族依据不足；O01/O03头脸蓝肩甲接近，独立身份仍待审；U08长披风持剑，与U07圆头幽魂不同但术士归属待论证。O02原Berserker.prefab仅剑Renderer，补拍同目录身体FBX与orc_mat，未修原装配；U08原Prefab姿态异常，改拍同源SpecterMesh，未修原Prefab。H05～H09部分材质临时映射且动作轴向未过，U05只有静态AnimatedMesh网格；108张有效图含静态参考及动作槽截图，不是81段动作通过。暂排S02/B03会缺野兽1、刺客1；再合并O01/O03会缺兽人1，若U08转战士则还缺术士1，均仅条件演算。原43席/旧条件方案及用户备注保留，新增localReview字段。图文Docs/Design/2026-12-01-local-roster-visual-review.md，机器local-source-manifest.json、local-review-assessment.json与unity/local-review.json。新增源模型/共用动作/依赖754项约539.5MiB，保留Rig、隔离GUID并去源业务脚本；没有改运行商店/技能/属性/羁绊，没有手机构建或提交推送。
+
+- 2026-12-01 继续角色素材审阅：新包试样现22形态，覆盖原15个新包候选及星级/替补，66张动作图；另补拍已有TinyHero Archer三动作及与KayKit游侠的等高外观对照。18转换材质、359依赖资产718文件约358MiB，编译及Console四类均0；没有新的运行角色/技能/数值或手机构建。战犬和掘地兽三阶段各只计一名，科技装甲TitanTurtle不推荐，普通Turtle保留。E04步行弓手/E05骑射高度连续，建议一名英雄升星但尚未确认合并；若合并，射手少一名，优先H10「翎羽猎手」现有人类不同模型补位，E08「日耀弓卫」头盔精灵弓手仅次选。建议43席为人类10/亡灵8/精灵6/海族7/野兽6/兽人6，职业仍骑士6/战士11/射手6/法师7/刺客6/术士7；只是待审提案，不能认定全部身份或实战已验收。原43席、两个替补和条件方案分别保留于expanded-roster.json，star-appearance-review.json记录星级选项；图文Docs/Design/2026-12-01-star-appearance-and-roster-review.md。前次用户看的金甲步行→骑乘属于E02可选星级，不是原E01暗甲盾卫；E01有不同头盔肩甲网格。
+
+- 2026-12-01 用户认可部分角色可采用步行→骑乘等明显造型变化表现升星；允许同模型的既有规则继续有效。不意味着指定精灵盾卫/骑乘已最终合并，也未确认统一一星步行三星骑乘或替换赤蔷骑士。升星外观只计同一名角色，继续按独立身份核查每族每职至少6名，不以骑乘、配色或进化阶段凑数。
+
+- 2026-12-01 用户提醒核对Demo美术工程角色Cutout并授权继续。实际找到Scene/Cutout，未找到独立Roco角色Cutout实现；本项目补Roco/CharacterCutout，复用Roco光照、Forward/Shadow/Depth/Normals同步裁切，面片无外壳描边；17项Editor GPU像素检查通过，半透明不混作裁切。四包已提取105个依赖资产，生成精灵盾卫/骑乘/弓手、兽人萨满、鱼人、猫兽、章鱼七个隔离试样，21张动作采样与骑士方向对照。Game类型相机覆盖既有描边，MobilePipeline/URP14/Linear。精灵兽人Prefab原无控制器，试样绑定包内对应动作，保留原Rig。正常首波到第二波准备、Console四类均0，GameView恢复540×960、退出Play。仍未新增正常招募角色、技能Timeline或手机构建，不能将七个试样或43席草案写成已可运行。可修改图文与边界见Docs/Design/2026-12-01-character-render-trials.md，机器证据Reports/Design/20261201-unit-roster/unity。MCP已确认连本工程，可继续用MCP，不需Computer Use。
+
+- 2026-12-01 用户提供E:/Art/plugins四个角色包并要求开始工作、先分析接下来做什么；指定角色沿用本项目Shader并匹配当前管线。实际为Elves1.1、Orcs1.3.1、Cute Pack03 v1.0、Cute Pro Pack10 1.0，源包只读。已完成归档与Roco/Character、URP14.0.12/Linear静态核查，15个候选由未获取改为源包已到待提取；尚未新模型导入/Shader修改/玩法或手机验证。先做精灵步盾/枪骑、弓手、兽人萨满、鱼人和猫类试样，对照现有角色；按材质槽映射贴图与颜色，处理透明表情/配件及不同Rig，不沿用素材原渲染效果或无条件强转Generic。计划见Docs/Design/2026-12-01-unit-import-and-render-plan.md，包清单Reports/Design/20261201-unit-roster/downloaded-package-inventory.json，来源已登记资源目录。
+
+- 2026-12-01 用户进一步确认每个种族、每个职业均至少6名，必须按实际外形匹配，人类必须有人形，不够时继续查Asset Store和作者官网；不能只改标签凑数。星级可用同一模型、小幅体型变化与星级标识，有三阶造型更好但不强求。撤回稻草人/花仙/植物默认归精灵，保留储备。用户附图认可重甲盾枪与骑乘可作为骑士方向，仅为想法，不等于已决定替换赤蔷骑士或全体美术。新候选覆盖为43席（人类9/亡灵8/精灵7/海族7/野兽6/兽人6；骑士6/战士11/射手6/法师7/刺客6/术士7），28个已定位本地模型、15个外部候选，未全部通过外观/动作验收，不能宣称43名已可运行。最新可编辑汇总 Docs/Design/2026-12-01-expanded-unit-roster.md，机器清单 Reports/Design/20261201-unit-roster/expanded-roster.json；来源及兼容限制见资源目录。无新模型接入、运行配表修改或手机构建。
+
+- 2026-12-01 用户确认射手羁绊增加攻击距离、法师降低敌方魔抗、兽人增加攻速，不附加助手先前的残血条件；各档数值和受益范围待定。进一步明确每个种族和每个职业至少6名不同可招募角色，星级外观和配色不重复计数，须继续盘点本地与外部候选；旧24名草案不满足新目标。尚未修改运行配表。
+
+- 2026-12-01 用户将暂名林地改为精灵，羁绊方向为闪避；野兽倾向增加攻击力。具体概率、档位、受益范围及闪避判定仍待讨论，稻草人等成员归属仍为候选。兽人残血增加攻速是助手提案，尚未确认。当前运行2射手增加17%攻速，不等于新版射手已定案。设计草案已同步，未改运行配表。
+
+- 2026-12-01 用户要求先仔细盘点授权素材、扩充非人形英雄与种族职业，并汇总讨论；明确海螺/寄居蟹、稻草人等怪物可招募，利用原有三阶段做一至三星。设计方向为人类加法力、术士回血、骑士加护甲、战士加生命、亡灵概率复活一次、海族加魔抗；档位、范围、数值、复活按每波还是整局一次仍待确认。高档羁绊可能作用全体，须权衡阵容空间。本轮盘点和24名候选见 Docs/Design/2026-12-01-unit-roster-and-synergies.md，事实清单见 Reports/Design/20261201-unit-roster/source-inventory.json。当前人口7不支持9人档；旧四职业/战士加护甲仅为当前运行基线，不覆盖新讨论。亡灵待复活须阻止最后单位胜负结算，不能用胜利表现延迟代替。允许按缺口筛选Asset Store或作者官网付费候选，由用户决定/提供；本轮未采购、迁入模型、修改玩法或构建手机。来源登记于 Docs/Art-Resource-Catalog.md。
+
+- 2026-12-01 角色逐个讨论：用户认可接近刀塔/多多自走棋的称号式命名，Knight 展示名确认采用「赤蔷骑士」；后续讨论每个角色须附本项目实际模型图。此前助手提出的盾击/坚韧/守护号令不视为已确认新方案。用户指定人类羁绊改向增加法力，具体回蓝方式、作用对象、档位与数值仍待讨论，尚未修改运行配表。新增多多自走棋/战歌竞技场只读机制参考见 Docs/Art-Resource-Catalog.md；不能将战歌的人类回蓝规则标成多多当前规则。
+
+- 2026-12-01 用户修正：远征进行中招募可随时打开并消费（含交战、过波与奖励阶段），布阵仍限定准备期。过波先停止行军与归队，等待配置 `WaveVictoryDelayMilliseconds`（默认800ms）且实际攻击Timeline收招结束，再显示上方半透明小结；进入小结/下波准备后继续行军。羁绊改为点击显示、点击其他位置关闭，覆盖此前长按规则。沿固定概念图加厚招募倒角、内框暗槽、卡片凹槽和按钮边缘，保持透明与Overlay/Gamma。验证和截图见 `Reports/Combat/20261201-hud-interactions`，未构建手机。
+
+
+- 2026-12-01 用户要求永久保存已认可的整体战斗 UI 概念图，并以此持续优化 UI。固定视觉基准：`Docs/Design/References/combat-hud-concept-v2.png`（左收起、右展开），配套生成提示词同目录 `combat-hud-concept-v2-prompt.txt`，原始报告保留。后续 UI 修改必须对照该图校准整体构图、面板分层、深蓝/暖棕铜金配色、红色开战战旗、圆形招募入口、凹槽与字体层级；重点精修九宫格、边框厚度、位置、间距、图标和文字对齐。按实际安全区适配，保持半透明招募与 Gamma 混合；图内示例文字、数据、角色与场景不替代正式玩法、配表和授权资产。每轮用 Unity 实际截图与基准对照验收；后续明确的用户修正优先，不擅自另换视觉方向。说明见 `Docs/Design/2026-12-01-hud-style-v2.md`。
+
+- 2026-12-01 用户确认金币图标简化：顶部与招募钱包统一改用已授权 PELibDemo GUI PRO Kit 单枚金币 pictogram（GoldCoin.png），金色 tint，安全留白及数字对齐，招募钱包移除重复“金币”文字。Unity 三种竖屏尺寸、真实购买归零及自然过波金币更新已验证，Console Error/Exception 均0；记录与来源见 Reports/Combat/20261201-gold-wallet。本次未构建手机。
+
+- 2026-12-01 用户确认执行 UGUI Overlay 和 Gamma 混合。战斗 HUD 已使用 Screen Space - Overlay，3D 保持 Linear。战斗 SDR 输出使用原生尺寸 UNorm 目标做 Gamma UI 混合；原生 Overlay 对照 188、修复后 128。Render Scale 0.75 实测战场 405×720、叠加 HUD 保持 540×960，顶部采样区像素一致。当前拖拽模型通过透明纹理在候补栏上层呈现。MCP 3.3.0 同步，测试记录见 Reports/Combat/20261201-overlay-composite，Android 尚未验证。
+
+- 2026-12-01 用户指出应参考旧 Demo 的 Gamma 半透明混合，当前 UGUI 可用 Screen Space - Overlay 来脱离场景 Render Scale。已只读核对 F:/Git/kabu_mobile/demo/client-demo（Unity 2022.3.62f3c1）及本项目当前 Canvas/相机栈。Demo 保留 Linear 场景，独立 Stage 在原生分辨率 UNorm 目标做 Gamma UI 混合。本项目战斗 HUD 当前仍绑定 Screen Space - Camera。建议先做 Overlay 与同帧像素对照，确认后再决定是否需要独立 Gamma 混合。Unity 2022.3 / URP 14 官方资料及旧工程路径登记于 Docs/Art-Resource-Catalog.md，本次为源码分析。
+
+- 2026-12-01 用户确认使用生图部件，要求精修九宫格、布局位置和字体，并提醒核对 Gamma。生图原图按可见 Alpha 边界设置固定密度九宫格，招募独立透明背板，底栏和圆形入口按安全区宽度适配；标题、数字及辅助文本重新分级对齐。当前运行 URP Linear，生图颜色纹理 sRGB 导入。MCP 3.2.1、三种 Unity 竖屏尺寸及 161 项检查见 Reports/Design/20261201-hud-polish；尚未验收手机。
+
+- 2026-12-01 用户认可整体战斗UI概念后明确要求授权素材拼装、生图还原两方案都在实际Unity试。已实现AssetKit/Generated共用布局切换；推荐并默认Generated（生图暖棕托盘、透明金边、凹槽三部件＋动态UGUI与既有授权图标），不是将整张概念图贴入游戏，不宣称像素级完美还原。生图资源位于CombatUI/GenBronze、GenFrame、GenSlot，源/哈希/完整提示词见Reports/Design/20261201-hud-ab。统一深蓝/暖棕铜金/红战旗/蓝绿经验，去旧空底板；候补移到minY0.137/h0.105，人口和开战minY0.018/h0.106，招募圆钮中心(0.90,0.285)，半透明弹窗仍minY0.34。MCP3.2.0/schema9兼容，增加set_hud_artwork/set_hud_preview与get_view.artwork，视觉切换不改玩法状态。Unity两方案及三种尺寸检查见对比文档；未构建或安装手机。
+
+- 2026-12-01 用户要求整体战斗UI先分析后开始工作，并先提交推送全部旧改动；基线bf6ae13e已推送origin/dev。整体UI视觉方案v2采用深蓝信息区、暖棕铜色兵营/人口区、金色强调、红色开战和蓝绿经验环，删除遗留空底板；招募继续半透明、底栏常驻。使用内置image_gen生成双状态概念图，仅作设计参考，不是已落地Unity界面；来源/边界见Docs/Design/2026-12-01-hud-style-v2.md和Reports/Design/20261201-hud-style。
+
 - 2026-12-01 用户继续要求替换大蓝色开始战斗按钮：选用已授权PELibDemo同套Fantasy RPG红色卷边战旗label_ribbon_01_Demo.png与交叉双剑icon_itemicon_battle.png，复制为BattleBanner/BattleSwords，金色标题、上阵副标题、空军团/交战暗态与共用pointer按压缩放。仅表现调整，开战仍调用相同StartWave规则；get_view增加样式/ready/标题实际生成字符诊断。验证与来源见Reports/Combat/20261201-wave-upgrade。
 
 ## 最新已确认方向与规则 2026-11-23

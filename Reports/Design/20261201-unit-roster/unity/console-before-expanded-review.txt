@@ -1,0 +1,50 @@
+Console 日志 6 条：
+[Log] ./Packages/com.kabu.unity-mcp/Editor/Scripts/Extensions/McpSkillEditorHostRegistry.cs(33): [kabu-unity-mcp] SkillEditor Host unregistered.
+
+UnityEngine.Debug:Log (object)
+KabuUnityMcp.Editor.Extensions.McpSkillEditorHostRegistry:Unregister (KabuUnityMcp.Editor.Extensions.IMcpSkillEditorHost) (at ./Packages/com.kabu.unity-mcp/Editor/Scripts/Extensions/McpSkillEditorHostRegistry.cs:33)
+TimelineEditorMcpBootstrap:OnBeforeReload () (at Assets/Scripts/Editor/TimelineEditor/Editor/TimelineEditorMcpHost.cs:25)
+UnityEditor.AssemblyReloadEvents:OnBeforeAssemblyReload ()
+
+[Log] ./Packages/com.kabu.unity-mcp/Editor/Scripts/Services/McpUnityBridge.cs(81): [kabu-unity-mcp] Domain reload detected — scheduling WebSocket auto-reconnect.
+
+UnityEngine.Debug:Log (object)
+KabuUnityMcp.Editor.Services.McpUnityBridge:.cctor () (at ./Packages/com.kabu.unity-mcp/Editor/Scripts/Services/McpUnityBridge.cs:81)
+UnityEditor.EditorAssemblies:ProcessInitializeOnLoadAttributes (System.Type[])
+
+[Log] ./Packages/com.kabu.unity-mcp/Editor/Scripts/Extensions/McpSkillEditorHostRegistry.cs(21): [kabu-unity-mcp] SkillEditor Host registered.
+
+UnityEngine.Debug:Log (object)
+KabuUnityMcp.Editor.Extensions.McpSkillEditorHostRegistry:Register (KabuUnityMcp.Editor.Extensions.IMcpSkillEditorHost) (at ./Packages/com.kabu.unity-mcp/Editor/Scripts/Extensions/McpSkillEditorHostRegistry.cs:21)
+TimelineEditorMcpBootstrap:.cctor () (at Assets/Scripts/Editor/TimelineEditor/Editor/TimelineEditorMcpHost.cs:19)
+UnityEditor.EditorAssemblies:ProcessInitializeOnLoadAttributes (System.Type[])
+
+[Log] ./Packages/com.kabu.unity-mcp/Editor/Scripts/Services/McpUnityBridge.cs(643): [kabu-unity-mcp] Auto-reconnect attempt 1/5…
+
+UnityEngine.Debug:Log (object)
+KabuUnityMcp.Editor.Services.McpUnityBridge:Tick () (at ./Packages/com.kabu.unity-mcp/Editor/Scripts/Services/McpUnityBridge.cs:643)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+[Log] ./Packages/com.kabu.unity-mcp/Editor/Scripts/Services/McpUnityBridge.cs(319): [kabu-unity-mcp] Bridge connected.
+
+UnityEngine.Debug:Log (object)
+KabuUnityMcp.Editor.Services.McpUnityBridge/<>c:<EnsureClient>b__35_0 () (at ./Packages/com.kabu.unity-mcp/Editor/Scripts/Services/McpUnityBridge.cs:319)
+KabuUnityMcp.Networking.McpWebSocketClient/<>c__DisplayClass28_0:<ConnectAsync>b__0 () (at ./Packages/com.kabu.unity-mcp/Runtime/Scripts/Networking/McpWebSocketClient.cs:60)
+KabuUnityMcp.Networking.McpWebSocketClient/<>c__DisplayClass31_0:<EnqueueCurrent>b__0 () (at ./Packages/com.kabu.unity-mcp/Runtime/Scripts/Networking/McpWebSocketClient.cs:99)
+KabuUnityMcp.Networking.McpWebSocketClient:ProcessMainThreadQueue () (at ./Packages/com.kabu.unity-mcp/Runtime/Scripts/Networking/McpWebSocketClient.cs:173)
+KabuUnityMcp.Editor.Services.McpUnityBridge:Tick () (at ./Packages/com.kabu.unity-mcp/Editor/Scripts/Services/McpUnityBridge.cs:592)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+[Log] Assets/LittleGame/Client/Editor/ExpansionCharacterTrials.cs(130): Expansion render trials completed: 21
+
+UnityEngine.Debug:Log (object)
+LittleGame.Client.Editor.ExpansionCharacterTrials:Build () (at Assets/LittleGame/Client/Editor/ExpansionCharacterTrials.cs:130)
+UnityEditor.EditorApplication:ExecuteMenuItem (string)
+KabuUnityMcp.Editor.Handlers.SystemTools.SystemOps:RunMenuItem (string) (at ./Packages/com.kabu.unity-mcp/Editor/Scripts/Handlers/SystemTools/SystemOps.cs:118)
+KabuUnityMcp.Editor.Handlers.SystemTools.SystemHandlers:RunMenuItem (string,Newtonsoft.Json.Linq.JToken,KabuUnityMcp.Networking.McpWebSocketClient) (at ./Packages/com.kabu.unity-mcp/Editor/Scripts/Handlers/SystemTools/SystemHandlers.cs:47)
+KabuUnityMcp.Editor.Services.McpUnityBridge:OnRequest (string,string,Newtonsoft.Json.Linq.JToken) (at ./Packages/com.kabu.unity-mcp/Editor/Scripts/Services/McpUnityBridge.cs:488)
+KabuUnityMcp.Networking.McpWebSocketClient/<>c__DisplayClass44_1:<HandleMessage>b__1 () (at ./Packages/com.kabu.unity-mcp/Runtime/Scripts/Networking/McpWebSocketClient.cs:260)
+KabuUnityMcp.Networking.McpWebSocketClient/<>c__DisplayClass31_0:<EnqueueCurrent>b__0 () (at ./Packages/com.kabu.unity-mcp/Runtime/Scripts/Networking/McpWebSocketClient.cs:99)
+KabuUnityMcp.Networking.McpWebSocketClient:ProcessMainThreadQueue () (at ./Packages/com.kabu.unity-mcp/Runtime/Scripts/Networking/McpWebSocketClient.cs:173)
+KabuUnityMcp.Editor.Services.McpUnityBridge:Tick () (at ./Packages/com.kabu.unity-mcp/Editor/Scripts/Services/McpUnityBridge.cs:592)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()

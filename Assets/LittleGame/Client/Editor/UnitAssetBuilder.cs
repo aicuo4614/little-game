@@ -87,6 +87,7 @@ namespace LittleGame.Client.Editor
                     report.AppendLine(role + " weapon=" + hand.name + "/EquippedCrossbow");
                 }
 
+                KayKitEquipment.Attach(go, role);
                 var profile = PrepareProfile(role, go, modelPath, 1.18f);
                 string prefix = "KayKit/Animation/Rig_Medium_";
                 string action = prefix + (ranged ? "CombatRanged" : "CombatMelee") + ".fbx";
@@ -425,8 +426,9 @@ namespace LittleGame.Client.Editor
 
             // 计算本地高度边界，用于创建标准 UnitMono 挂点（对齐 Demo UnitNodeType）。
             var renderers = go.GetComponentsInChildren<Renderer>();
-            Bounds bounds = renderers.Length > 0 ? renderers[0].bounds : new Bounds(Vector3.zero, Vector3.one);
-            foreach (var r in renderers) bounds.Encapsulate(r.bounds);
+            var bodyRenderers = renderers.Where(r => !KayKitEquipment.IsEquipment(r.transform)).ToArray();
+            Bounds bounds = bodyRenderers.Length > 0 ? bodyRenderers[0].bounds : new Bounds(Vector3.zero, Vector3.one);
+            foreach (var r in bodyRenderers) bounds.Encapsulate(r.bounds);
             float localH = Mathf.Max(0.2f, bounds.size.y);
             float minY = bounds.min.y;
 

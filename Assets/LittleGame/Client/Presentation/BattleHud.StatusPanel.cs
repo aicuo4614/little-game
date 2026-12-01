@@ -20,6 +20,7 @@ namespace LittleGame.Client
             private readonly List<HudTarget> synergyTargets = new List<HudTarget>();
             private readonly List<RectTransform> synergyTiles = new List<RectTransform>();
             private readonly List<Image> synergyIcons = new List<Image>();
+            private readonly List<Text> synergyNames = new List<Text>();
             private readonly List<Text> synergyCounts = new List<Text>();
             private readonly List<Image[]> synergyDots = new List<Image[]>();
             private readonly List<IGrouping<(UnitRace?, UnitJob?), SynergyDefinition>> synergyGroups = new List<IGrouping<(UnitRace?, UnitJob?), SynergyDefinition>>();
@@ -34,8 +35,12 @@ namespace LittleGame.Client
                 if (circle != null) { UnityEngine.Object.Destroy(circle.texture); UnityEngine.Object.Destroy(circle); }
             }
             private Image progress;
-            private Text popText, instruction, phaseLabel, reserveTitle, waveTab, runTab, emptyDamage, damageTitle;
+            private RectTransform goldWallet;
+            private Text goldText, waveCaption;
+            private int lastGold = int.MinValue, lastWave = -1;
+            private Text popText, instruction, phaseLabel, waveTab, runTab, emptyDamage, damageTitle;
             private RectTransform instructionRoot, damageRoot;
+            private Image waveTabFill, runTabFill;
             private bool total;
             private float nextRefresh;
             private BattleSession lastSession;
@@ -45,11 +50,12 @@ namespace LittleGame.Client
             private const float DamageScale = .70710678f;
             private const float DamageWidth = .44f * DamageScale;
             private const float DamageRight = .96f;
-            private static readonly Color Dim = new Color(.34f, .29f, .39f);
+            private static readonly Color Dim = new Color(.34f, .37f, .44f);
+            private const float StatusTop = HeaderBottom - .008f;
 
             protected override void OnInit()
             {
-                hud.Text(Root, "遗迹庭院", new Rect(.18f, .945f, .64f, .04f), 25, TextAnchor.MiddleCenter, CombatUiSkin.Gold);
+                hud.Label(Root, "遗迹庭院", new Rect(.19f, .947f, .62f, .046f), 28, WarmPaper, true);
                 hud.Panel(Root, "WaveTrack", new Rect(.07f, .912f, .86f, .004f), Dim);
                 progress = hud.Panel(Root, "WaveProgress", new Rect(.07f, .912f, .86f, .004f), CombatUiSkin.Gold).GetComponent<Image>();
                 progress.type = Image.Type.Filled;
@@ -71,13 +77,18 @@ namespace LittleGame.Client
                     waveOutlines.Add(hud.CreateRingImage(node, "CurrentWave", new Rect(-.12f, -.12f, 1.24f, 1.24f), CombatUiSkin.Gold, 1));
                     if (boss) hud.Icon(node, "Boss", new Rect(.18f, .18f, .64f, .64f));
                 }
-                hud.Icon(Root, "Population", new Rect(.64f, .864f, .045f, .026f));
-                for (int i = 0; i < 9; i++) populationSlots.Add(hud.Panel(Root, "Population_" + i, new Rect(.70f + i * .013f, .869f, .007f, .014f), Dim).GetComponent<Image>());
-                popText = hud.Text(Root, "", new Rect(.83f, .861f, .13f, .032f), 14, TextAnchor.MiddleRight, CombatUiSkin.Gold);
-                instructionRoot = hud.Panel(Root, "PreparationHint", new Rect(.04f, .302f, .92f, .025f), CombatUiSkin.Ink);
-                instruction = hud.Text(instructionRoot, "", new Rect(.02f, 0, .96f, 1), 11, TextAnchor.MiddleCenter, CombatUiSkin.Paper);
+                hud.Icon(Root, "Population", new Rect(.345f, .864f, .048f, .026f));
+                for (int i = 0; i < 9; i++) populationSlots.Add(hud.Panel(Root, "Population_" + i, new Rect(.49f + i * .012f, .872f, .006f, .010f), Dim).GetComponent<Image>());
+                popText = hud.Label(Root, "", new Rect(.405f, .862f, .070f, .03f), 17, WarmPaper, true, TextAnchor.MiddleLeft);
+                goldWallet = hud.Panel(Root, "GoldWallet", new Rect(.047f, .860f, .206f, .034f), Color.white);
+                hud.Icon(goldWallet, "GoldCoin", new Rect(.13f, .20f, .18f, .60f), CombatUiSkin.Gold);
+                goldText = hud.Label(goldWallet, "", new Rect(.39f, .12f, .48f, .76f), 18, WarmPaper, true, TextAnchor.MiddleLeft);
+                var wavePill = hud.Panel(Root, "WaveCaption", new Rect(.716f, .861f, .236f, .033f), Color.white);
+                CombatUiSkin.Decorate(wavePill, "ButtonDark", Color.white, true, 4);
+                waveCaption = hud.Label(wavePill, "", new Rect(.04f, .1f, .92f, .80f), 14, WarmPaper, true);
+                instructionRoot = hud.Panel(Root, "PreparationHint", hud.BottomRect(.065f, .428f, .68f, .049f), Navy);
+                instruction = hud.Label(instructionRoot, "", new Rect(.025f, .07f, .95f, .86f), 14, WarmPaper);
                 phaseLabel = hud.Text(Root, "", new Rect(.06f, .296f, .44f, .026f), 14, TextAnchor.MiddleLeft, CombatUiSkin.Gold);
-                reserveTitle = hud.Text(Root, "", new Rect(.51f, .296f, .43f, .026f), 14, TextAnchor.MiddleLeft, CombatUiSkin.Gold);
 
                 synergyGroups.AddRange(BattleTables.Current.Synergies.GroupBy(s => (s.Race, s.Job)));
                 int capacity = Math.Max(8, synergyGroups.Count);
@@ -86,13 +97,14 @@ namespace LittleGame.Client
                     var tile = hud.Panel(Root, "Synergy_" + i, new Rect(0, 0, .085f, .0478125f), Color.white);
                     CombatUiSkin.Decorate(tile, "CardBack", new Color(.20f, .17f, .26f));
                     synergyTiles.Add(tile);
-                    synergyTargets.Add(new HudTarget { Id = "synergy_" + i, Rect = tile, UiCamera = hud.uiCamera });
-                    synergyIcons.Add(hud.Icon(tile, "Shield", new Rect(.25f, .51f, .5f, .43f)));
-                    synergyCounts.Add(hud.Text(tile, "", new Rect(.05f, .15f, .9f, .38f), 11, TextAnchor.MiddleCenter, CombatUiSkin.Paper));
+                    synergyTargets.Add(new HudTarget { Id = "synergy_" + i, Rect = tile });
+                    synergyIcons.Add(hud.Icon(tile, "Shield", new Rect(.075f, .23f, .39f, .56f)));
+                    synergyNames.Add(hud.Label(tile, "", new Rect(.49f, .52f, .48f, .32f), 12, WarmPaper, true, TextAnchor.MiddleLeft));
+                    synergyCounts.Add(hud.Label(tile, "", new Rect(.49f, .22f, .48f, .28f), 13, WarmPaper, true, TextAnchor.MiddleLeft));
                     var dots = new Image[2];
                     for (int d = 0; d < 2; d++)
                     {
-                        dots[d] = hud.Panel(tile, "Tier_" + d, new Rect(.35f + d * .2f, .06f, .11f, .11f), Dim).GetComponent<Image>();
+                        dots[d] = hud.Panel(tile, "Tier_" + d, new Rect(.20f + d * .11f, .105f, .064f, .082f), Dim).GetComponent<Image>();
                         dots[d].sprite = circle;
                     }
                     synergyDots.Add(dots);
@@ -100,11 +112,13 @@ namespace LittleGame.Client
                 }
                 damageRoot = hud.Panel(Root, "DamageStatistics", new Rect(DamageRight - DamageWidth, HeaderBottom - .215f * DamageScale, DamageWidth, .215f * DamageScale), Color.white);
                 CombatUiSkin.Decorate(damageRoot, "Panel", Color.white, true, 5);
-                damageTitle = hud.Text(damageRoot, "伤害统计", new Rect(.06f, .83f, .45f, .12f), 11, TextAnchor.MiddleLeft, CombatUiSkin.Gold);
-                waveTab = hud.Text(damageRoot, "本波", new Rect(.53f, .83f, .20f, .12f), 10);
-                runTab = hud.Text(damageRoot, "本局", new Rect(.75f, .83f, .20f, .12f), 10);
-                panelTargets.Add(new HudTarget { Id = "damage_wave", Rect = hud.Panel(damageRoot, "WaveTabHit", new Rect(.53f, 0, .20f, .1f), Color.clear), UiCamera = hud.uiCamera, Click = () => { total = false; nextRefresh = 0; } });
-                panelTargets.Add(new HudTarget { Id = "damage_run", Rect = hud.Panel(damageRoot, "RunTabHit", new Rect(.75f, 0, .20f, .1f), Color.clear), UiCamera = hud.uiCamera, Click = () => { total = true; nextRefresh = 0; } });
+                damageTitle = hud.Label(damageRoot, "伤害统计", new Rect(.06f, .83f, .45f, .12f), 12, WarmPaper, true, TextAnchor.MiddleLeft);
+                waveTabFill = hud.Panel(damageRoot, "WaveActive", new Rect(.53f, .83f, .19f, .12f), Color.clear).GetComponent<Image>();
+                runTabFill = hud.Panel(damageRoot, "RunActive", new Rect(.75f, .83f, .19f, .12f), Color.clear).GetComponent<Image>();
+                waveTab = hud.Label(damageRoot, "本波", new Rect(.53f, .83f, .19f, .12f), 11, WarmPaper, true);
+                runTab = hud.Label(damageRoot, "本局", new Rect(.75f, .83f, .19f, .12f), 11, WarmPaper, true);
+                panelTargets.Add(new HudTarget { Id = "damage_wave", Rect = hud.Panel(damageRoot, "WaveTabHit", new Rect(.53f, 0, .20f, .1f), Color.clear), Click = () => { total = false; nextRefresh = 0; } });
+                panelTargets.Add(new HudTarget { Id = "damage_run", Rect = hud.Panel(damageRoot, "RunTabHit", new Rect(.75f, 0, .20f, .1f), Color.clear), Click = () => { total = true; nextRefresh = 0; } });
                 emptyDamage = hud.Text(damageRoot, "开战后记录伤害", new Rect(.08f, .27f, .84f, .35f), 10, TextAnchor.MiddleCenter, CombatUiSkin.Paper);
                 for (int i = 0; i < 8; i++)
                 {
@@ -112,10 +126,19 @@ namespace LittleGame.Client
                     damageRows.Add(row);
                     portraits.Add(hud.Icon(row, "Helmet", new Rect(0, 0, .23f, 1)));
                     stars.Add(hud.Text(row, "", new Rect(.27f, .32f, .4f, .68f), 9, TextAnchor.MiddleLeft, CombatUiSkin.Gold));
-                    damageValues.Add(hud.Text(row, "", new Rect(.64f, .32f, .36f, .68f), 10, TextAnchor.MiddleRight));
+                    damageValues.Add(hud.Label(row, "", new Rect(.56f, .28f, .44f, .69f), 11, WarmPaper, false, TextAnchor.MiddleRight));
                     hud.Panel(row, "DamageTrack", new Rect(.27f, .16f, .73f, .23f), Dim);
                     bars.Add(hud.Panel(row, "DamageBar", new Rect(.27f, .16f, .73f, .23f), new Color(.97f, .62f, .25f)));
                 }
+                ApplySkin();
+            }
+
+            public void ApplySkin()
+            {
+                hud.Skin(goldWallet, Surface.Bronze);
+                hud.Skin(damageRoot, Surface.Navy, .95f);
+                instructionRoot.GetComponent<Image>().color = new Color(Navy.r, Navy.g, Navy.b, .55f);
+                foreach (var tile in synergyTiles) hud.Skin(tile, Surface.Navy, .90f);
             }
 
             public object Snapshot() => new
@@ -142,15 +165,14 @@ namespace LittleGame.Client
                 if (!IsOpened) return;
                 if (session != lastSession) { total = false; nextRefresh = 0; lastSession = session; }
                 if (session.Phase != lastPhase) { nextRefresh = 0; lastPhase = session.Phase; }
+                if (lastGold != session.Gold) { lastGold = session.Gold; goldText.text = lastGold.ToString(); }
+                if (lastWave != session.Wave) { lastWave = session.Wave; waveCaption.text = "第 " + lastWave + " / " + BattleDefinitions.TotalWaves + " 波"; }
                 bool preparation = session.Phase == RunPhase.Preparation;
                 instructionRoot.gameObject.SetActive(preparation);
                 var selected = session.Troops.FirstOrDefault(t => t.Id == hud.Selected);
                 if (preparation && Time.unscaledTime >= nextRefresh)
-                    instruction.text = selected != null ? selected.Definition.Name + " · " + string.Join(" / ", selected.Definition.Skills.Take(selected.Star).Where(s => s != null).Select(s => s.Name)) : "拖动或双击候补上阵 · 场上与候补凑三名同名同星自动升星";
+                    instruction.text = hud.reserveDropHighlighted ? "松手召回至候补" : selected != null ? selected.Definition.Name + " · " + string.Join(" / ", selected.Definition.Skills.Take(selected.Star).Where(s => s != null).Select(s => s.Name)) : "拖动或双击候补上阵";
                 phaseLabel.text = preparation ? "" : session.Phase == RunPhase.Reward ? "远征奖励" : "";
-                reserveTitle.gameObject.SetActive(false);
-                if (preparation && Time.unscaledTime >= nextRefresh)
-                    reserveTitle.text = hud.reserveDropHighlighted ? "松手召回至候补" : "候补军团 " + session.Troops.Count(t => !t.Deployed && !hud.hiddenReserveIds.Contains(t.Id)) + "/6";
                 int cleared = session.Wave - 1;
                 if (session.Phase == RunPhase.WaveResult || session.Phase == RunPhase.Reward || session.Phase == RunPhase.Won) cleared = session.Wave;
                 progress.fillAmount = Mathf.Max(0, cleared - 1f) / Math.Max(1, waveNodes.Count - 1);
@@ -188,13 +210,18 @@ namespace LittleGame.Client
                     if (next == 0) next = thresholds.Last();
                     var tile = synergyTiles[visible];
                     var race = group.Key.Item1; var job = group.Key.Item2;
-                    synergyTargets[visible].Hold = () => hud.ShowSynergyTip(race, job);
+                    synergyTargets[visible].Click = () => hud.ShowSynergyTip(race, job);
                     tile.gameObject.SetActive(true);
-                    float tileHeight = .085f * Root.rect.width / Mathf.Max(1, Root.rect.height);
-                    float top = HeaderBottom - visible / 4 * (tileHeight + .007f);
-                    tile.anchorMin = new Vector2(.04f + visible % 4 * .1f, top - tileHeight);
-                    tile.anchorMax = tile.anchorMin + new Vector2(.085f, tileHeight);
+                    float tileHeight = .086f * hud.HudRatio;
+                    float top = StatusTop - visible / 4 * (tileHeight + .011f * hud.HudRatio);
+                    float x = .032f + visible % 4 * .15f;
+                    SetArea(tile, new Rect(x, top - tileHeight, .137f, tileHeight));
+                    synergyNames[visible].text = race.HasValue ? (race == UnitRace.Human ? "人类" : "亡灵") : BattleDefinitions.Name((TroopKind)job.Value);
+                    synergyNames[visible].color = count >= thresholds[0] ? WarmPaper : SecondaryInk;
                     synergyCounts[visible].text = count + "/" + next;
+                    synergyCounts[visible].color = count >= thresholds[0] ? CombatUiSkin.Gold : new Color(.65f, .67f, .70f);
+                    var frame = tile.Find("ArtworkFrame").GetComponent<Image>();
+                    frame.color = count >= thresholds[0] ? Color.white : new Color(.45f, .43f, .40f);
                     string key = group.Key.Item1.HasValue ? (group.Key.Item1 == UnitRace.Human ? "Human" : "Undead") : CombatUiSkin.TroopIcon((int)group.Key.Item2.Value);
                     synergyIcons[visible].sprite = CombatUiSkin.Sprite(key);
                     synergyIcons[visible].color = count >= thresholds[0] ? Color.white : new Color(.55f, .55f, .6f);
@@ -212,34 +239,39 @@ namespace LittleGame.Client
 
             private void RefreshDamage(BattleSession session)
             {
-                waveTab.color = total ? CombatUiSkin.Paper : CombatUiSkin.Gold;
-                runTab.color = total ? CombatUiSkin.Gold : CombatUiSkin.Paper;
+                waveTab.color = total ? SecondaryInk : GoldButtonInk;
+                runTab.color = total ? GoldButtonInk : SecondaryInk;
+                waveTabFill.color = total ? Color.clear : CombatUiSkin.Gold;
+                runTabFill.color = total ? CombatUiSkin.Gold : Color.clear;
                 var rows = session.DamageStatistics.Where(r => total || r.WaveDamage > 0).OrderByDescending(r => total ? r.TotalDamage : r.WaveDamage).ThenBy(r => r.HeroId).Take(8).ToArray();
                 emptyDamage.gameObject.SetActive(rows.Length == 0);
-                float height = (.058f + Math.Max(1, rows.Length) * .039f) * DamageScale;
-                damageRoot.anchorMin = new Vector2(DamageRight - DamageWidth, HeaderBottom - height);
-                damageRoot.anchorMax = new Vector2(.96f, HeaderBottom);
+                float height = (.103f + Math.Max(1, rows.Length) * .0693f) * hud.HudRatio * DamageScale;
+                damageRoot.anchorMin = new Vector2(DamageRight - DamageWidth, StatusTop - height);
+                damageRoot.anchorMax = new Vector2(.96f, StatusTop);
                 foreach (var tab in panelTargets)
                 {
-                    tab.Rect.anchorMin = new Vector2(tab.Rect.anchorMin.x, 1f - .047f / height);
+                    tab.Rect.anchorMin = new Vector2(tab.Rect.anchorMin.x, 1f - .084f * hud.HudRatio / height);
                     tab.Rect.anchorMax = new Vector2(tab.Rect.anchorMax.x, 1f);
                 }
                 for (int tabIndex = 0; tabIndex < 2; tabIndex++)
                 {
                     var label = tabIndex == 0 ? waveTab : runTab;
-                    label.rectTransform.anchorMin = new Vector2(label.rectTransform.anchorMin.x, 1f - .034f * DamageScale / height);
-                    label.rectTransform.anchorMax = new Vector2(label.rectTransform.anchorMax.x, 1f - .009f * DamageScale / height);
+                    label.rectTransform.anchorMin = new Vector2(label.rectTransform.anchorMin.x, 1f - .064f * hud.HudRatio * DamageScale / height);
+                    label.rectTransform.anchorMax = new Vector2(label.rectTransform.anchorMax.x, 1f - .019f * hud.HudRatio * DamageScale / height);
+                    var fill = (tabIndex == 0 ? waveTabFill : runTabFill).rectTransform;
+                    fill.anchorMin = label.rectTransform.anchorMin;
+                    fill.anchorMax = label.rectTransform.anchorMax;
                 }
                 var title = damageTitle;
-                title.rectTransform.anchorMin = new Vector2(.06f, 1f - .034f * DamageScale / height);
-                title.rectTransform.anchorMax = new Vector2(.5f, 1f - .009f * DamageScale / height);
+                title.rectTransform.anchorMin = new Vector2(.06f, 1f - .064f * hud.HudRatio * DamageScale / height);
+                title.rectTransform.anchorMax = new Vector2(.50f, 1f - .019f * hud.HudRatio * DamageScale / height);
                 float maximum = rows.Length == 0 ? 1 : Math.Max(1, total ? rows[0].TotalDamage : rows[0].WaveDamage);
                 for (int i = 0; i < damageRows.Count; i++)
                 {
                     damageRows[i].gameObject.SetActive(i < rows.Length);
                     if (i >= rows.Length) continue;
-                    float rowHeight = .033f * DamageScale / height;
-                    damageRows[i].anchorMin = new Vector2(.05f, 1f - (.052f + i * .039f) * DamageScale / height - rowHeight);
+                    float rowHeight = .056f * hud.HudRatio * DamageScale / height;
+                    damageRows[i].anchorMin = new Vector2(.05f, 1f - (.084f + i * .0693f) * hud.HudRatio * DamageScale / height - rowHeight);
                     damageRows[i].anchorMax = damageRows[i].anchorMin + new Vector2(.90f, rowHeight);
                     var record = rows[i];
                     portraits[i].sprite = CombatUiSkin.Portrait(record.HeroId);

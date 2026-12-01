@@ -5,7 +5,7 @@ using UnityEngine.Rendering.Universal;
 namespace LittleGame.Client.Battle
 {
     /// <summary>
-    /// 战斗相机、三层 URP Camera Stack 与拖拽覆盖层子系统（对齐 Demo BattleCameraControl）：
+    /// 战斗相机与拖拽覆盖层子系统（对齐 Demo BattleCameraControl）：
     /// 保持 CameraFollowRig -> CameraRotatePivot -> ShakeTrans -> CombatCamera 层级，
     /// 并绑定 BattleCameraMono 以原生承接共享 TimelinePlayback 的相机震动与运镜。
     /// </summary>
@@ -26,7 +26,6 @@ namespace LittleGame.Client.Battle
         private float camCurrentX;
 
         public Camera Camera { get; private set; }
-        public Camera HudCamera { get; private set; }
         public BattleDragOverlay DragOverlay => dragOverlay;
         public BattleCameraMono CameraMono => cameraMono;
         public Transform ShakeTransform => shakeTrans;
@@ -69,6 +68,7 @@ namespace LittleGame.Client.Battle
             Camera.backgroundColor = BattleView.BattleBackgroundColor;
             Camera.nearClipPlane = 0.1f;
             Camera.farClipPlane = 80f;
+            LittleGameOverlayOutput.Register(Camera);
 
             bool isMobile = Application.isMobilePlatform;
             Camera.allowHDR = !isMobile;
@@ -81,22 +81,9 @@ namespace LittleGame.Client.Battle
             cameraMono.ContentTrans = Camera.transform;
             cameraMono.MyCamera = Camera;
 
-            HudCamera = new GameObject("HudCamera").AddComponent<Camera>();
-            HudCamera.transform.SetParent(owner.WorldRoot, false);
-            HudCamera.orthographic = true;
-            HudCamera.orthographicSize = 5f;
-            HudCamera.rect = new Rect(0f, 0f, 1f, 1f);
-            HudCamera.cullingMask = 1 << 5;
-            HudCamera.nearClipPlane = 0.1f;
-            HudCamera.farClipPlane = 50f;
-            HudCamera.transform.position = new Vector3(0f, 0f, -10f);
-            var urpHud = HudCamera.GetUniversalAdditionalCameraData();
-            urpHud.renderType = CameraRenderType.Overlay;
-            urpHud.renderPostProcessing = false;
-
             dragOverlay = new GameObject("BattleDragOverlay").AddComponent<BattleDragOverlay>();
             dragOverlay.transform.SetParent(owner.WorldRoot, false);
-            dragOverlay.Initialize(Camera, HudCamera);
+            dragOverlay.Initialize(Camera);
         }
 
         public float UpdateCamera(BattleSession session, bool paused, float dt)
@@ -210,10 +197,9 @@ namespace LittleGame.Client.Battle
         public override void ReleaseResources()
         {
             if (dragOverlay != null) Object.Destroy(dragOverlay.gameObject);
-            if (HudCamera != null) Object.Destroy(HudCamera.gameObject);
+            LittleGameOverlayOutput.Unregister(Camera);
             if (cameraFollowRig != null) Object.Destroy(cameraFollowRig.gameObject);
             dragOverlay = null;
-            HudCamera = null;
             Camera = null;
             cameraFollowRig = null;
             cameraRotatePivot = null;

@@ -1,0 +1,70 @@
+{
+  "scope": "Original authored hand slots; no gameplay/clip/node changes",
+  "roles": [
+    {
+      "role": "Knight",
+      "prefab": "Assets/Package_Unit/Low/Base/Knight/Knight.prefab",
+      "bindingsUnchanged": true,
+      "bodyHeight": 2.72067475,
+      "equippedHeight": 2.72067475,
+      "heightRatio": 1.0,
+      "equipment": [
+        {
+          "path": "Rig_Medium/root/hips/spine/chest/upperarm.l/lowerarm.l/wrist.l/hand.l/handslot.l/Equipped_shield_badge_color",
+          "slotOffset": 0.0,
+          "renderers": 1
+        },
+        {
+          "path": "Rig_Medium/root/hips/spine/chest/upperarm.r/lowerarm.r/wrist.r/hand.r/handslot.r/Equipped_sword_1handed",
+          "slotOffset": 0.0,
+          "renderers": 1
+        }
+      ]
+    },
+    {
+      "role": "Ranger",
+      "prefab": "Assets/Package_Unit/Low/Base/Ranger/Ranger.prefab",
+      "bindingsUnchanged": true,
+      "bodyHeight": 2.45258617,
+      "equippedHeight": 2.57335472,
+      "heightRatio": 1.0492413,
+      "equipment": [
+        {
+          "path": "Rig_Medium/root/hips/spine/chest/upperarm.l/lowerarm.l/wrist.l/hand.l/handslot.l/Equipped_bow_withString",
+          "slotOffset": 0.0,
+          "renderers": 1
+        }
+      ]
+    },
+    {
+      "role": "Mage",
+      "prefab": "Assets/Package_Unit/Low/Base/Mage/Mage.prefab",
+      "bindingsUnchanged": true,
+      "bodyHeight": 2.8323307,
+      "equippedHeight": 2.8323307,
+      "heightRatio": 1.0,
+      "equipment": [
+        {
+          "path": "Rig_Medium/root/hips/spine/chest/upperarm.r/lowerarm.r/wrist.r/hand.r/handslot.r/Equipped_staff",
+          "slotOffset": 0.0,
+          "renderers": 1
+        }
+      ]
+    },
+    {
+      "role": "Rogue",
+      "prefab": "Assets/Package_Unit/Low/Base/Rogue/Rogue.prefab",
+      "bindingsUnchanged": true,
+      "bodyHeight": 2.35798836,
+      "equippedHeight": 2.35798836,
+      "heightRatio": 1.0,
+      "equipment": [
+        {
+          "path": "Rig_Medium/root/hips/spine/chest/upperarm.r/lowerarm.r/wrist.r/hand.r/handslot.r/Equipped_dagger",
+          "slotOffset": 0.0,
+          "renderers": 1
+        }
+      ]
+    }
+  ]
+}

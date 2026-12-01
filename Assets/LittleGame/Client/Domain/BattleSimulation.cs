@@ -292,7 +292,7 @@ namespace LittleGame.Combat
             else
             {
                 Phase = RunPhase.WaveResult;
-                WaveVictoryRemaining = WaveVictoryDuration;
+                WaveVictoryRemaining = WaveVictoryDuration; WaveVictoryDelayRemaining = WaveVictoryDelay;
                 Emit("wave_cleared", "本波告捷！保留剩余生命，状态与冷却重置，阵亡不复活，人口经验 +2");
             }
         }

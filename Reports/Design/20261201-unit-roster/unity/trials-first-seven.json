@@ -1,0 +1,273 @@
+{
+  "scope": "Isolated Unity URP Game-camera renders with shared courtyard geometry and battle light; not GameView, phone or normal recruitment validation",
+  "pipeline": "MobilePipeline",
+  "colorSpace": "Linear",
+  "samples": [
+    {
+      "id": "CatBolt",
+      "source": "Assets/LittleGame/Art/ExpansionSources/20261201/pack03/Monsters Ultimate Pack 03 Cute Series/Cat Bolt Cute Series/Prefabs/Cat Bolt.prefab",
+      "prefab": "Assets/LittleGame/Art/ExpansionTrials/Prefabs/CatBolt.prefab",
+      "height": 1.0,
+      "renderers": 1,
+      "triangles": 1560,
+      "bones": 41,
+      "materials": [
+        "Cat Bolt_b63bf206:Roco/Character"
+      ],
+      "animations": [
+        {
+          "node": "CatBolt",
+          "humanoid": false,
+          "validAvatar": true,
+          "clips": [
+            "Walk Forward In Place",
+            "Walk Forward W Root",
+            "Run Forward In Place",
+            "Run Forward W Root",
+            "Idle",
+            "Idle Happy",
+            "Bite Attack",
+            "Pounce Bite Attack In Place",
+            "Pounce Bite Attack W Root",
+            "Cast Spell",
+            "Charging",
+            "Die",
+            "Jump In Place",
+            "Jump W Root",
+            "Projectile Attack",
+            "Take Damage",
+            "Turn Left",
+            "Turn Right"
+          ]
+        }
+      ],
+      "sampledActions": {
+        "idle": "Idle",
+        "attack": "Cast Spell",
+        "walk": "Walk Forward In Place"
+      }
+    },
+    {
+      "id": "FishMerman",
+      "source": "Assets/LittleGame/Art/ExpansionSources/20261201/pack10/Monsters Ultimate Pack 10/Fish Merman/Prefabs/No Root/Fish Merman Blue No Root With Trident.prefab",
+      "prefab": "Assets/LittleGame/Art/ExpansionTrials/Prefabs/FishMerman.prefab",
+      "height": 1.3,
+      "renderers": 2,
+      "triangles": 3188,
+      "bones": 42,
+      "materials": [
+        "Fish Merman Blue_8260d147:Roco/Character"
+      ],
+      "animations": [
+        {
+          "node": "FishMerman",
+          "humanoid": true,
+          "validAvatar": true,
+          "clips": [
+            "Cast Spell 01",
+            "Cast Spell 02",
+            "Dash Multiple Stab Attack",
+            "Die",
+            "Idle Battle",
+            "Idle Relax",
+            "Jump In Place",
+            "Jump Strike Attack",
+            "Jump W Root",
+            "Multiple Stab Attack",
+            "Pounce Jump Strike Attack",
+            "Pounce Stab Attack",
+            "Projectile Attack",
+            "Run Forward In Place",
+            "Run Forward W Root",
+            "Spawn",
+            "Stab Attack",
+            "Take Damage",
+            "Trident Projectile Attack",
+            "Turn Left",
+            "Turn Right",
+            "Underground",
+            "Walk Forward In Place",
+            "Walk Forward W Root"
+          ]
+        }
+      ],
+      "sampledActions": {
+        "idle": "Idle Battle",
+        "attack": "Trident Projectile Attack",
+        "walk": "Walk Forward In Place"
+      }
+    },
+    {
+      "id": "OctopusFace",
+      "source": "Assets/LittleGame/Art/ExpansionSources/20261201/pack10/Monsters Ultimate Pack 10/Octopus King/Customize Character here/00 Samples/No Root/Sample 01.prefab",
+      "prefab": "Assets/LittleGame/Art/ExpansionTrials/Prefabs/OctopusFace.prefab",
+      "height": 1.3,
+      "renderers": 2,
+      "triangles": 5014,
+      "bones": 36,
+      "materials": [
+        "Octopus King Orange_8a07fe62:Roco/Character",
+        "Crown_78cbd000:Roco/Character"
+      ],
+      "animations": [
+        {
+          "node": "OctopusFace",
+          "humanoid": false,
+          "validAvatar": false,
+          "clips": [
+            "Idle",
+            "Move Forward W Root",
+            "Move Forward In Place",
+            "Underground",
+            "Spawn",
+            "Projectile Attack",
+            "Arm Attack In Place",
+            "Arm Attack W Root",
+            "Cast Spell",
+            "Die",
+            "Take Damage",
+            "Multishot Projectile Attack"
+          ]
+        }
+      ],
+      "sampledActions": {
+        "idle": "Idle",
+        "attack": "Projectile Attack",
+        "walk": "Move Forward In Place"
+      }
+    },
+    {
+      "id": "ElfShield",
+      "source": "Assets/LittleGame/Art/ExpansionSources/20261201/elves/Toon_RTS/Elves/prefabs/High_Elves/HighELF_Heavy_Infantry.prefab",
+      "prefab": "Assets/LittleGame/Art/ExpansionTrials/Prefabs/ElfShield.prefab",
+      "height": 1.3,
+      "renderers": 7,
+      "triangles": 652,
+      "bones": 30,
+      "materials": [
+        "ELF_HighElf_Standard_Units_3f7e3d79:Roco/Character"
+      ],
+      "animations": [
+        {
+          "node": "ElfShield",
+          "humanoid": true,
+          "validAvatar": true,
+          "clips": [
+            "ELF_infantry_01_idle",
+            "ELF_infantry_02_walk",
+            "ELF_infantry_07_attack_A"
+          ]
+        }
+      ],
+      "sampledActions": {
+        "idle": "ELF_infantry_01_idle",
+        "attack": "ELF_infantry_07_attack_A",
+        "walk": "ELF_infantry_02_walk"
+      }
+    },
+    {
+      "id": "ElfCavalry",
+      "source": "Assets/LittleGame/Art/ExpansionSources/20261201/elves/Toon_RTS/Elves/prefabs/High_Elves/HighELF_Cavalry_Heavy.prefab",
+      "prefab": "Assets/LittleGame/Art/ExpansionTrials/Prefabs/ElfCavalry.prefab",
+      "height": 1.95,
+      "renderers": 9,
+      "triangles": 1112,
+      "bones": 54,
+      "materials": [
+        "ELF_HighElf_Standard_Units_3f7e3d79:Roco/Character"
+      ],
+      "animations": [
+        {
+          "node": "ElfCavalry",
+          "humanoid": false,
+          "validAvatar": true,
+          "clips": [
+            "ELF_cavalry_01_idle",
+            "ELF_cavalry_02_walk",
+            "ELF_cavalry_07_attack_A"
+          ]
+        }
+      ],
+      "sampledActions": {
+        "idle": "ELF_cavalry_01_idle",
+        "attack": "ELF_cavalry_07_attack_A",
+        "walk": "ELF_cavalry_02_walk"
+      }
+    },
+    {
+      "id": "ElfArcher",
+      "source": "Assets/LittleGame/Art/ExpansionSources/20261201/elves/Toon_RTS/Elves/prefabs/Wood_Elves/WoodELF_Archer.prefab",
+      "prefab": "Assets/LittleGame/Art/ExpansionTrials/Prefabs/ElfArcher.prefab",
+      "height": 1.3,
+      "renderers": 6,
+      "triangles": 489,
+      "bones": 28,
+      "materials": [
+        "ELF_WoodElf_Standard_Units_96fcbe18:Roco/Character"
+      ],
+      "animations": [
+        {
+          "node": "ElfArcher",
+          "humanoid": true,
+          "validAvatar": true,
+          "clips": [
+            "ELF_archer_01_idle",
+            "ELF_archer_02_walk",
+            "ELF_archer_07_attack"
+          ]
+        }
+      ],
+      "sampledActions": {
+        "idle": "ELF_archer_01_idle",
+        "attack": "ELF_archer_07_attack",
+        "walk": "ELF_archer_02_walk"
+      }
+    },
+    {
+      "id": "OrcShaman",
+      "source": "Assets/LittleGame/Art/ExpansionSources/20261201/orcs/Toon_RTS/Orcs/prefabs/ORC_Shaman.prefab",
+      "prefab": "Assets/LittleGame/Art/ExpansionTrials/Prefabs/OrcShaman.prefab",
+      "height": 1.3,
+      "renderers": 5,
+      "triangles": 554,
+      "bones": 27,
+      "materials": [
+        "ORC_Standard_Units_ea5df476:Roco/Character"
+      ],
+      "animations": [
+        {
+          "node": "OrcShaman",
+          "humanoid": true,
+          "validAvatar": true,
+          "clips": [
+            "ORC_mage_01_idle",
+            "ORC_mage_02_walk",
+            "ORC_mage_07_attack_A"
+          ]
+        }
+      ],
+      "sampledActions": {
+        "idle": "ORC_mage_01_idle",
+        "attack": "ORC_mage_07_attack_A",
+        "walk": "ORC_mage_02_walk"
+      }
+    }
+  ],
+  "shaders": [
+    {
+      "shader": "Roco/Character",
+      "supported": true,
+      "messages": [
+        "Warning:use of potentially uninitialized variable (RocoToonShadeByAngle)"
+      ]
+    },
+    {
+      "shader": "Roco/CharacterCutout",
+      "supported": true,
+      "messages": [
+        "Warning:use of potentially uninitialized variable (RocoToonShadeByAngle)"
+      ]
+    }
+  ],
+  "materialCount": 8
+}

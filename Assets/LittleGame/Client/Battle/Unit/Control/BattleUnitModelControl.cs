@@ -20,6 +20,8 @@ namespace LittleGame.Client.Battle
         public Animator Animator { get; private set; }
         public float LogicalHeight { get; private set; }
         public float BaseModelY { get; private set; }
+        public float NormalizationBodyHeight { get; private set; }
+        public int NormalizationEquipmentSkipped { get; private set; }
 
         public Transform GroundPoint { get; private set; }
         public Transform BodyPoint { get; private set; }
@@ -83,11 +85,16 @@ namespace LittleGame.Client.Battle
                 if (renderers.Length > 0)
                 {
                     Bounds bounds = renderers[0].bounds;
-                    for (int i = 1; i < renderers.Length; i++)
+                    bool hasBody = false;
+                    NormalizationEquipmentSkipped = 0;
+                    for (int i = 0; i < renderers.Length; i++)
                     {
-                        bounds.Encapsulate(renderers[i].bounds);
+                        if (IsAuthoredEquipment(renderers[i].transform)) { NormalizationEquipmentSkipped++; continue; }
+                        if (!hasBody) { bounds = renderers[i].bounds; hasBody = true; }
+                        else bounds.Encapsulate(renderers[i].bounds);
                     }
                     float h = Mathf.Max(0.05f, bounds.size.y);
+                    NormalizationBodyHeight = h;
                     float scale = LogicalHeight / h;
                     // 仅在模型原始高度与逻辑高度差异超过 8% 时归一化缩放（已标准化的 UnitModels 预制体保持原比例）
                     if (Mathf.Abs(scale - 1f) > 0.08f)
@@ -195,6 +202,16 @@ namespace LittleGame.Client.Battle
             UnitMono = null;
             Animator = null;
             renderers = Array.Empty<Renderer>();
+            NormalizationBodyHeight = 0f;
+            NormalizationEquipmentSkipped = 0;
+        }
+
+        // 武器是外观，不让弓/法杖的长度自动改变身体比例、脚底偏移或规则体型。
+        private static bool IsAuthoredEquipment(Transform node)
+        {
+            for (var current = node; current; current = current.parent)
+                if (current.name.StartsWith("Equipped_", StringComparison.Ordinal)) return true;
+            return false;
         }
 
         private Transform ResolveOrCreateSocket(UnitNodeType nodeType, string fallbackName, Vector3 localPos)

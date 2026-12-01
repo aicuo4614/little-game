@@ -1,0 +1,180 @@
+{
+  "scope": "five existing candidates; no approved identity changes",
+  "candidates": [
+    {
+      "id": "H05",
+      "name": "圣殿卫士",
+      "race": "人类",
+      "job": "骑士",
+      "date": "2026-12-01",
+      "status": "isolated_material_equipment_and_short_animator_validation",
+      "prefab": "Assets/LittleGame/Art/ZeldaCandidateTrials/Prefabs/H05-FaceReadable.prefab",
+      "palette": "FaceReadable",
+      "appearance": "棕发裸头、红衣白胸甲、直刃剑和圆木盾",
+      "assessment": "可继续作为较轻装的骑士候选，与H06头部和护甲轮廓不同；保留原称号草案。",
+      "images": {
+        "Idle": "Reports/Design/20261201-zelda-candidates/H05-FaceReadable-Idle.png",
+        "Walk": "Reports/Design/20261201-zelda-candidates/H05-FaceReadable-Walk.png",
+        "Attack": "Reports/Design/20261201-zelda-candidates/H05-FaceReadable-Attack.png"
+      },
+      "missingClipBindings": [
+        0,
+        0,
+        0
+      ],
+      "equipment": [
+        "root/weaponShield_l/Equipped_Shield01SM",
+        "root/weaponShield_r/Equipped_Sword01SM"
+      ],
+      "derivedAvatarValid": true,
+      "derivedAvatarHuman": false,
+      "shortPlaybackUpright": true,
+      "outerRootStable": true,
+      "faceTrianglesInOptionalMaterial": 234,
+      "runtimeIntegrated": false,
+      "fullAnimationAcceptance": false,
+      "userAppearanceApproval": "pending",
+      "sourceReport": "Docs/Design/2026-12-01-zelda-candidate-repair.md"
+    },
+    {
+      "id": "H06",
+      "name": "重铠卫士",
+      "race": "人类",
+      "job": "骑士",
+      "date": "2026-12-01",
+      "status": "isolated_material_equipment_and_short_animator_validation",
+      "prefab": "Assets/LittleGame/Art/ZeldaCandidateTrials/Prefabs/H06-PolyArt.prefab",
+      "palette": "PolyArt",
+      "appearance": "封闭深色面甲、金边蓝重甲、长剑与长方木盾",
+      "assessment": "可继续作为重甲骑士候选，不因同Rig就自动并入H05，也不直接视为独立身份已批准。",
+      "images": {
+        "Idle": "Reports/Design/20261201-zelda-candidates/H06-PolyArt-Idle.png",
+        "Walk": "Reports/Design/20261201-zelda-candidates/H06-PolyArt-Walk.png",
+        "Attack": "Reports/Design/20261201-zelda-candidates/H06-PolyArt-Attack.png"
+      },
+      "missingClipBindings": [
+        0,
+        0,
+        0
+      ],
+      "equipment": [
+        "root/weaponShield_l/Equipped_Shield02SM",
+        "root/weaponShield_r/Equipped_Sword02SM"
+      ],
+      "derivedAvatarValid": true,
+      "derivedAvatarHuman": false,
+      "shortPlaybackUpright": true,
+      "outerRootStable": true,
+      "faceTrianglesInOptionalMaterial": 0,
+      "runtimeIntegrated": false,
+      "fullAnimationAcceptance": false,
+      "userAppearanceApproval": "pending",
+      "sourceReport": "Docs/Design/2026-12-01-zelda-candidate-repair.md"
+    },
+    {
+      "id": "H07",
+      "name": "铁锋战士",
+      "race": "人类",
+      "job": "战士",
+      "date": "2026-12-01",
+      "status": "isolated_material_equipment_and_short_animator_validation",
+      "prefab": "Assets/LittleGame/Art/ZeldaCandidateTrials/Prefabs/H07-PolyArt.prefab",
+      "palette": "PolyArt",
+      "appearance": "红缨圆盔、灰色面甲、斜跨胸带与双刃单手斧",
+      "assessment": "战士方向更直观；源采用剑盾类单手动作，左手没有盾，不是双手斧动作或已完成斧击Timeline。",
+      "images": {
+        "Idle": "Reports/Design/20261201-zelda-candidates/H07-PolyArt-Idle.png",
+        "Walk": "Reports/Design/20261201-zelda-candidates/H07-PolyArt-Walk.png",
+        "Attack": "Reports/Design/20261201-zelda-candidates/H07-PolyArt-Attack.png"
+      },
+      "missingClipBindings": [
+        0,
+        0,
+        0
+      ],
+      "equipment": [
+        "root/weaponShield_r/Equipped_Axe01SM"
+      ],
+      "derivedAvatarValid": true,
+      "derivedAvatarHuman": false,
+      "shortPlaybackUpright": true,
+      "outerRootStable": true,
+      "faceTrianglesInOptionalMaterial": 0,
+      "runtimeIntegrated": false,
+      "fullAnimationAcceptance": false,
+      "userAppearanceApproval": "pending",
+      "sourceReport": "Docs/Design/2026-12-01-zelda-candidate-repair.md"
+    },
+    {
+      "id": "H08",
+      "name": "奥术医师",
+      "race": "人类",
+      "job": "术士",
+      "date": "2026-12-01",
+      "status": "isolated_material_equipment_and_short_animator_validation",
+      "prefab": "Assets/LittleGame/Art/ZeldaCandidateTrials/Prefabs/H08-Ally.prefab",
+      "palette": "Ally",
+      "appearance": "金发、紫衣、白蓝杖头，与H09尖帽厚甲不同",
+      "assessment": "施法者身份有外观依据；术士治疗/吸取生命仍需设计，不能从Wizard文件名推定。",
+      "images": {
+        "Idle": "Reports/Design/20261201-zelda-candidates/H08-Ally-Idle.png",
+        "Walk": "Reports/Design/20261201-zelda-candidates/H08-Ally-Walk.png",
+        "Attack": "Reports/Design/20261201-zelda-candidates/H08-Ally-Attack.png"
+      },
+      "missingClipBindings": [
+        0,
+        0,
+        0
+      ],
+      "equipment": [
+        "root/weaponShield_r/Equipped_Wand01SM"
+      ],
+      "derivedAvatarValid": true,
+      "derivedAvatarHuman": false,
+      "shortPlaybackUpright": true,
+      "outerRootStable": true,
+      "faceTrianglesInOptionalMaterial": 0,
+      "runtimeIntegrated": false,
+      "fullAnimationAcceptance": false,
+      "userAppearanceApproval": "pending",
+      "sourceReport": "Docs/Design/2026-12-01-zelda-candidate-repair.md"
+    },
+    {
+      "id": "H09",
+      "name": "战地咒医",
+      "race": "人类",
+      "job": "术士",
+      "date": "2026-12-01",
+      "status": "isolated_material_equipment_and_short_animator_validation",
+      "prefab": "Assets/LittleGame/Art/ZeldaCandidateTrials/Prefabs/H09-FaceReadable.prefab",
+      "palette": "FaceReadable",
+      "appearance": "蓝尖帽、绿帽带、白蓝金边甲衣与深色杖",
+      "assessment": "与H08的头部、衣装、武器有差别；暗色杖头仍可继续做竖屏可读性校准。",
+      "images": {
+        "Idle": "Reports/Design/20261201-zelda-candidates/H09-FaceReadable-Idle.png",
+        "Walk": "Reports/Design/20261201-zelda-candidates/H09-FaceReadable-Walk.png",
+        "Attack": "Reports/Design/20261201-zelda-candidates/H09-FaceReadable-Attack.png"
+      },
+      "missingClipBindings": [
+        0,
+        0,
+        0
+      ],
+      "equipment": [
+        "root/weaponShield_r/Equipped_Wand02SM"
+      ],
+      "derivedAvatarValid": true,
+      "derivedAvatarHuman": false,
+      "shortPlaybackUpright": true,
+      "outerRootStable": true,
+      "faceTrianglesInOptionalMaterial": 234,
+      "runtimeIntegrated": false,
+      "fullAnimationAcceptance": false,
+      "userAppearanceApproval": "pending",
+      "sourceReport": "Docs/Design/2026-12-01-zelda-candidate-repair.md"
+    }
+  ],
+  "primaryRosterCount": 43,
+  "optimizedProposalCount": 42,
+  "allIdentitiesAccepted": false
+}

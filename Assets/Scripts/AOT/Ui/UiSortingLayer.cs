@@ -24,6 +24,9 @@ public enum UiSortingLayer
     /// </summary>
     Module = 1000,
 
+    /// <summary>拖拽中的 3D 单位，覆盖战斗面板，保留上方系统弹层。</summary>
+    BattleDrag = 1100,
+
     /// <summary>业务弹层（挂 UI 根 的二级面板）。</summary>
     Popup = 5000,
 

@@ -1,0 +1,502 @@
+[
+  {
+    "name": "unity_enter_play_mode",
+    "description": "进入 Play Mode，等到 Playing 且 Player 帧推进（默认约 15 帧）后返回；超时约 45s。成功只表示 Play 在跑，不表示场景一定有可画内容（空场景 Batches 可为 0）。有无有效渲染由 unity_perf_capture_frame 的 strictBasics 判断。默认 disableDomainReload=true，避免 MCP WebSocket 因 Domain Reload 断开。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "disableDomainReload": {
+          "description": "默认 true：临时 DisableDomainReload。false：完整 Domain Reload。",
+          "type": "boolean",
+          "default": true
+        },
+        "settleFrames": {
+          "description": "EnteredPlayMode 后再等多少个 Time.frameCount 增量，默认 15；0=不等帧。",
+          "type": "integer",
+          "default": 15
+        }
+      }
+    }
+  },
+  {
+    "name": "unity_step_play_mode_frame",
+    "description": "Play Mode 单步下一帧，等价工具栏播放/暂停旁的「下一帧」按钮（EditorApplication.Step）。须已在 Play Mode；会等到 Time.frameCount 推进后返回；步进后通常处于 Paused。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  {
+    "name": "unity_get_compilation_status",
+    "description": "查询脚本是否正在编译，以及最近一次编译是否成功。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  {
+    "name": "unity_set_active_scene",
+    "description": "将已打开的场景设为激活场景。sceneIdentifier 可为场景名或 Assets/...unity 路径。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sceneIdentifier": {
+          "description": "场景名或路径",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sceneIdentifier"
+      ]
+    }
+  },
+  {
+    "name": "unity_save_scene",
+    "description": "保存已打开场景。不传 sceneName 则保存激活场景；新场景需提供 path。\nReturns: 保存结果",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sceneName": {
+          "description": "已打开场景名称；空=激活场景",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "path": {
+          "description": "保存路径（.unity）；空=写回原路径",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        }
+      }
+    }
+  },
+  {
+    "name": "unity_list_opened_scenes",
+    "description": "列出编辑器中当前已打开的所有场景（名称、路径、是否激活/脏）。只读。\nReturns: 已打开场景列表",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  {
+    "name": "unity_refresh_assets",
+    "description": "刷新 AssetDatabase。外部改文件或写完脚本后调用，必要时会触发编译。\nReturns: 刷新结果",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  {
+    "name": "unity_exit_play_mode",
+    "description": "退出 Play Mode，并等到真正回到 Stopped 后才返回（超时约 30s）。已停止时视为成功。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  {
+    "name": "unity_get_active_scene",
+    "description": "获取当前激活场景的名称、路径、是否脏、根物体数量等。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  {
+    "name": "unity_trigger_script_compilation",
+    "description": "请求 Unity 重新编译脚本。随后可能触发 Domain Reload；WebSocket 会短暂断开，若此前已连接会自动重连。需要 Unity 已连接。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  {
+    "name": "unity_get_play_mode_state",
+    "description": "查询 Play Mode 状态：Stopped / Playing / Paused。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  {
+    "name": "unity_get_console_logs",
+    "description": "读取 Unity Editor Console 当前条目，包含已经显示的编译/导入警告。可按类型过滤。Console 条目没有时间戳，lastMinutes 不会丢掉已有警告。\nReturns: 日志文本",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "maxEntries": {
+          "description": "最多条数，默认 100",
+          "type": "integer",
+          "default": 100
+        },
+        "logType": {
+          "description": "过滤类型：Log / Warning / Error / Assert / Exception；空=全部",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "includeStackTrace": {
+          "description": "是否包含堆栈，默认 false",
+          "type": "boolean",
+          "default": false
+        },
+        "lastMinutes": {
+          "description": "只取最近 N 分钟；0=全部",
+          "type": "integer",
+          "default": 0
+        }
+      }
+    }
+  },
+  {
+    "name": "unity_clear_console_logs",
+    "description": "清空 Unity Editor Console 与 MCP 日志缓冲。\nReturns: 清空结果",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  {
+    "name": "unity_create_game_object_in_scene",
+    "description": "在指定场景资源中创建 GameObject。场景未打开时默认 Additive 打开；创建后会恢复原先激活场景。可用 Ctrl+Z 撤销。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "scenePath": {
+          "description": "场景资源路径，如 Assets/Scenes/Sample.unity",
+          "type": "string"
+        },
+        "name": {
+          "description": "新物体名称",
+          "type": "string"
+        },
+        "x": {
+          "description": "世界或本地坐标 X，默认 0",
+          "type": "number",
+          "default": 0
+        },
+        "y": {
+          "description": "世界或本地坐标 Y，默认 0",
+          "type": "number",
+          "default": 0
+        },
+        "z": {
+          "description": "世界或本地坐标 Z，默认 0",
+          "type": "number",
+          "default": 0
+        },
+        "rotX": {
+          "description": "欧拉角 X（度），默认 0",
+          "type": "number",
+          "default": 0
+        },
+        "rotY": {
+          "description": "欧拉角 Y（度），默认 0",
+          "type": "number",
+          "default": 0
+        },
+        "rotZ": {
+          "description": "欧拉角 Z（度），默认 0",
+          "type": "number",
+          "default": 0
+        },
+        "scaleX": {
+          "description": "缩放 X，默认 1",
+          "type": "number",
+          "default": 1
+        },
+        "scaleY": {
+          "description": "缩放 Y，默认 1",
+          "type": "number",
+          "default": 1
+        },
+        "scaleZ": {
+          "description": "缩放 Z，默认 1",
+          "type": "number",
+          "default": 1
+        },
+        "isLocalSpace": {
+          "description": "true=按本地坐标应用 transform",
+          "type": "boolean",
+          "default": false
+        },
+        "parent": {
+          "description": "父物体名称",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "parentPath": {
+          "description": "父物体层级路径",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "parentInstanceId": {
+          "description": "父物体 instanceId",
+          "type": "integer",
+          "default": 0
+        },
+        "primitiveType": {
+          "description": "基础几何体：Cube / Sphere 等",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "openIfClosed": {
+          "description": "场景未打开时是否 Additive 打开，默认 true",
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "required": [
+        "scenePath",
+        "name"
+      ]
+    }
+  },
+  {
+    "name": "unity_extension_catalog",
+    "description": "查询当前 Editor 的可选集成和项目扩展：版本、可用状态、操作、参数 schema；未安装的集成给出禁用原因。不加载场景或创建 UI。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "extensionId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        }
+      }
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "unity_close_scene",
+    "description": "关闭已打开的场景。不可关闭唯一打开的场景。sceneIdentifier 为场景名或路径。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sceneIdentifier": {
+          "description": "场景名或路径",
+          "type": "string"
+        },
+        "removeScene": {
+          "description": "是否从 Hierarchy 移除，默认 true",
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "required": [
+        "sceneIdentifier"
+      ]
+    }
+  },
+  {
+    "name": "unity_open_scene",
+    "description": "打开项目中的场景资源。mode=Single（默认，关闭当前）或 Additive（叠加打开）。\nReturns: 打开结果",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "description": "场景资源路径，如 Assets/Scenes/Sample.unity",
+          "type": "string"
+        },
+        "mode": {
+          "description": "Single 或 Additive，默认 Single",
+          "type": "string",
+          "default": "Single"
+        }
+      },
+      "required": [
+        "path"
+      ]
+    }
+  },
+  {
+    "name": "unity_capture_camera",
+    "description": "将指定 Camera 显式渲染为 PNG，返回本工程 Library/KabuUnityMcp/Captures 下绝对路径及帧号。16..2048 像素。恢复 Camera/RenderTexture 状态；会执行渲染回调。不含屏幕覆盖 UI，不等于 GameView 截图。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "cameraInstanceId": {
+          "type": "integer"
+        },
+        "width": {
+          "type": "integer",
+          "default": 1280
+        },
+        "height": {
+          "type": "integer",
+          "default": 720
+        }
+      },
+      "required": [
+        "cameraInstanceId"
+      ]
+    }
+  },
+  {
+    "name": "unity_perf_capture_frame",
+    "description": "统一采集一帧性能摘要 JSON（schema=kabu.perf.frame-capture/v1）。默认 sections：basics + profile + frameDebugger；overdraw 始终占位 unavailable。副作用：若未在 Play 会自动进入 Play（临时 DisableDomainReload）；聚焦 Game；可能 enable Profiler；Frame Debugger 会暂停 Play（默认采完 disable 并恢复）。strictBasics 默认 true：Batches/Draw/SetPass 全 0 则 overall ok=false。细查请用 unity_profiler_get_counters / unity_frame_debugger_get_event / unity_profiler_get_hierarchy_children。fdEventLimit 默认 0：不返回 topEvents。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sectionsJson": {
+          "description": "可选 section 数组 JSON，如 [\"basics\",\"profile\",\"frameDebugger\"]；默认三者都采。overdraw 仅占位",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "hierarchyTopN": {
+          "description": "Hierarchy Top N，默认 30",
+          "type": "integer",
+          "default": 30
+        },
+        "fdEventLimit": {
+          "description": "Frame Debugger topEvents 条数：0=不返回 topEvents（默认，仅 eventCount+summaryByType）；>0=按绘制顺序取前 N 条（非耗时 Top，最大 2000）",
+          "type": "integer",
+          "default": 0
+        },
+        "leavePaused": {
+          "description": "true 则保持 FD 暂停，需稍后 disable",
+          "type": "boolean",
+          "default": false
+        },
+        "disableProfilerAfter": {
+          "description": "true 则结束后关闭 Profiler",
+          "type": "boolean",
+          "default": false
+        },
+        "strictBasics": {
+          "description": "true 时 Render 关键计数全 0 视为失败（默认 true）",
+          "type": "boolean",
+          "default": true
+        }
+      }
+    }
+  },
+  {
+    "name": "unity_get_project_info",
+    "description": "获取项目名、公司名、Unity 版本、平台、dataPath、激活场景与 Play/编译状态。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  {
+    "name": "unity_list_scenes",
+    "description": "列出项目 Assets 内全部场景资源（.unity）路径，与是否已打开无关。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "maxResults": {
+          "description": "最多返回条数，默认 200",
+          "type": "integer",
+          "default": 200
+        }
+      }
+    }
+  },
+  {
+    "name": "unity_get_scene_data",
+    "description": "获取指定（或当前激活）已打开场景的摘要与根物体层级。只读。\nReturns: 场景数据文本",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sceneName": {
+          "description": "已打开场景名称；空=激活场景",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "includeRoots": {
+          "description": "是否包含根物体层级，默认 true",
+          "type": "boolean",
+          "default": true
+        },
+        "hierarchyDepth": {
+          "description": "层级深度，0=仅根，默认 2",
+          "type": "integer",
+          "default": 2
+        }
+      }
+    }
+  },
+  {
+    "name": "unity_extension_call",
+    "description": "执行已注册的扩展操作。先用 unity_extension_catalog 查询契约；Spine 和 FairyGUI 查询同包内置，项目自行注册业务操作。写操作必须显式 allowWrite=true。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "extensionId": {
+          "type": "string"
+        },
+        "operation": {
+          "type": "string"
+        },
+        "arguments": {
+          "default": null
+        },
+        "allowWrite": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "required": [
+        "extensionId",
+        "operation"
+      ]
+    }
+  },
+  {
+    "name": "unity_list_scene_objects",
+    "description": "列出当前激活场景中的 GameObject 层级（只读），含 path 与 instanceId。需要 Unity 已通过 WebSocket 连接。\nReturns: 场景物体层级文本",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "includeInactive": {
+          "description": "是否包含未激活物体，默认 true",
+          "type": "boolean",
+          "default": true
+        }
+      }
+    }
+  },
+  {
+    "name": "unity_run_menu_item",
+    "description": "执行 Unity Editor 菜单项。menuPath 如 Assets/Refresh、Edit/Undo、Window/General/Console。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "menuPath": {
+          "description": "菜单完整路径",
+          "type": "string"
+        }
+      },
+      "required": [
+        "menuPath"
+      ]
+    }
+  }
+]

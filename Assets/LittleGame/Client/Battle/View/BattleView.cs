@@ -40,7 +40,6 @@ namespace LittleGame.Client.Battle
 
         // 便捷透传属性，供 BattleHud / BattleInput / CombatMcp 统一读取
         public Camera Camera => CameraControl.Camera;
-        public Camera HudCamera => CameraControl.HudCamera;
         public BattleDragOverlay DragOverlay => CameraControl.DragOverlay;
 
         public T GetControl<T>() where T : BattleControlBase
@@ -103,7 +102,8 @@ namespace LittleGame.Client.Battle
             if (traceStartup) GameDebug.Log("StartupFrame", "BattleView begin");
             var session = App.Session;
 
-            if (lastPhase == RunPhase.Fighting && session.Phase != RunPhase.Fighting)
+            session.VictoryActionsPending = session.Phase == RunPhase.WaveResult && ActionControl.ActiveCount > 0;
+            if (lastPhase == RunPhase.Fighting && session.Phase != RunPhase.Fighting && session.Phase != RunPhase.WaveResult)
             {
                 ActionControl.ClearAll();
                 EffectControl.ClearTransient();

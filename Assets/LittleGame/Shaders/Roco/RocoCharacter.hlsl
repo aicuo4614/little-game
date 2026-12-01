@@ -16,6 +16,9 @@
 CBUFFER_START(UnityPerMaterial)
     float4 _BaseMap_ST;
     half4 _BaseColor;
+#if defined(ROCO_ALPHA_CUTOUT)
+    half _Cutoff;
+#endif
     half4 _Color0;
     half4 _Color1;
     half4 _Color2;

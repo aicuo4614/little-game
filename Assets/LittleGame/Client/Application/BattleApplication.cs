@@ -53,7 +53,7 @@ namespace LittleGame.Client
             using var performanceSample = PerformanceMarker.Auto();
             var phase = Session.Phase;
             Navigation.PrepareFrame(phase == RunPhase.Fighting, Session.Paused, Session.Speed);
-            if (phase == RunPhase.Fighting) Session.Advance(dt);
+            if (phase == RunPhase.Fighting) { Session.AdvancePreparation(dt); Session.Advance(dt); }
             else { Session.AdvancePreparation(dt); Session.StepRegroup(dt); }
             if (Session.Phase != phase) { SaveCheckpoint(); facade.SendNotification(Changed); }
         }

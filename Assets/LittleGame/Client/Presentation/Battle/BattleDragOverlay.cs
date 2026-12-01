@@ -4,6 +4,7 @@ using LittleGame.Combat;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.UI;
 
 namespace LittleGame.Client.Battle
 {
@@ -31,6 +32,8 @@ namespace LittleGame.Client.Battle
 
         private Camera baseCamera;
         private Camera dragCamera;
+        private RenderTexture ghostTexture;
+        private RawImage ghostImage;
         private GameObject activeGhost;
         private GameObject landingPreview;
         private Material silhouetteMat;
@@ -42,7 +45,7 @@ namespace LittleGame.Client.Battle
         public Camera DragCamera => dragCamera;
         public bool IsDragging => activeGhost != null;
 
-        public void Initialize(Camera mainCam, Camera hudCamera)
+        public void Initialize(Camera mainCam)
         {
             baseCamera = mainCam;
             var camGo = new GameObject("DragOverlayCamera");
@@ -57,20 +60,66 @@ namespace LittleGame.Client.Battle
             dragCamera.transform.position = mainCam.transform.position;
             dragCamera.transform.rotation = mainCam.transform.rotation;
             dragCamera.allowHDR = false;
+            dragCamera.allowMSAA = false;
+            dragCamera.clearFlags = CameraClearFlags.SolidColor;
+            dragCamera.backgroundColor = Color.clear;
+            dragCamera.depth = -10;
             dragCamera.enabled = false;
 
             var urpDrag = dragCamera.GetUniversalAdditionalCameraData();
-            urpDrag.renderType = CameraRenderType.Overlay;
             urpDrag.renderPostProcessing = false;
+            urpDrag.renderShadows = false;
 
-            var baseData = mainCam.GetUniversalAdditionalCameraData();
-            if (hudCamera != null && !baseData.cameraStack.Contains(hudCamera))
-                baseData.cameraStack.Add(hudCamera);
-            if (!baseData.cameraStack.Contains(dragCamera))
-                baseData.cameraStack.Add(dragCamera);
+            var overlay = new GameObject("BattleDragGhost", typeof(RectTransform), typeof(RawImage));
+            overlay.layer = 5;
+            ghostImage = overlay.GetComponent<RawImage>();
+            ghostImage.raycastTarget = false;
+            AOTUiRoot.Instance.UseOverlayMaterial(ghostImage);
+            AOTUiRoot.Instance.Mount(ghostImage.rectTransform, UiSortingLayer.BattleDrag);
+            overlay.SetActive(false);
 
             BuildSilhouetteMaterial();
         }
+
+        private void SetGhostRendering(bool visible)
+        {
+            if (visible)
+            {
+                // Cap the temporary full-screen 3D texture. The main HUD stays at native resolution.
+                int height = Mathf.Min(Screen.height, 960);
+                int width = Mathf.RoundToInt(height * baseCamera.aspect);
+                if (width <= 0 || height <= 0) return;
+                if (ghostTexture == null || ghostTexture.width != width || ghostTexture.height != height)
+                {
+                    ReleaseGhostTexture();
+                    ghostTexture = new RenderTexture(width, height, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Default)
+                        { name = "Battle Drag RGBA", filterMode = FilterMode.Bilinear };
+                    dragCamera.targetTexture = ghostTexture;
+                    ghostImage.texture = ghostTexture;
+                }
+                dragCamera.aspect = baseCamera.aspect;
+            }
+            dragCamera.enabled = visible;
+            ghostImage.gameObject.SetActive(visible);
+        }
+
+        private void ReleaseGhostTexture()
+        {
+            if (ghostTexture == null) return;
+            if (dragCamera != null) dragCamera.targetTexture = null;
+            if (ghostImage != null) ghostImage.texture = null;
+            ghostTexture.Release();
+            Destroy(ghostTexture);
+            ghostTexture = null;
+        }
+
+        public object RenderingSnapshot() => new
+        {
+            active = ghostImage != null && ghostImage.isActiveAndEnabled,
+            layer = (int)UiSortingLayer.BattleDrag,
+            width = ghostTexture != null ? ghostTexture.width : 0,
+            height = ghostTexture != null ? ghostTexture.height : 0
+        };
 
         private void BuildSilhouetteMaterial()
         {
@@ -100,7 +149,7 @@ namespace LittleGame.Client.Battle
         {
             ClearActiveGhost();
             if (troop == null || dragCamera == null) return;
-            dragCamera.enabled = true;
+            SetGhostRendering(true);
             SyncCamera();
             activeGhost = CreateDragModel(troop, DragLayer, asSilhouette: false);
             ghostBaseScale = activeGhost.transform.localScale;
@@ -176,8 +225,7 @@ namespace LittleGame.Client.Battle
         private void Update()
         {
             bool needOverlay = activeGhost != null || bounces.Count > 0;
-            if (dragCamera != null && dragCamera.enabled != needOverlay)
-                dragCamera.enabled = needOverlay;
+            if (dragCamera != null && (needOverlay || dragCamera.enabled)) SetGhostRendering(needOverlay);
             if (!needOverlay) return;
             SyncCamera();
             float dt = Time.unscaledDeltaTime;
@@ -217,7 +265,7 @@ namespace LittleGame.Client.Battle
         private void PositionGhost(GameObject go, Vector2 screenPos, float scaleMult, float swayRoll)
         {
             if (go == null || dragCamera == null) return;
-            Vector3 world = dragCamera.ScreenToWorldPoint(new Vector3(screenPos.x, screenPos.y, 20f));
+            Vector3 world = baseCamera.ScreenToWorldPoint(new Vector3(screenPos.x, screenPos.y, 20f));
             go.transform.position = world;
             go.transform.localScale = ghostBaseScale * scaleMult;
             go.transform.rotation = Quaternion.Euler(swayRoll, 90f, 0f);
@@ -311,6 +359,8 @@ namespace LittleGame.Client.Battle
         private void OnDestroy()
         {
             ClearActiveGhost();
+            ReleaseGhostTexture();
+            if (ghostImage != null) Destroy(ghostImage.gameObject);
             if (silhouetteMat != null) Destroy(silhouetteMat);
             for (int i = bounces.Count - 1; i >= 0; i--)
                 if (bounces[i].Root != null) Destroy(bounces[i].Root);

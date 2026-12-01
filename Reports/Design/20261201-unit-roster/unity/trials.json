@@ -1,0 +1,1000 @@
+{
+  "scope": "Isolated Unity URP Game-camera renders with shared courtyard geometry and battle light; not GameView, phone or normal recruitment validation",
+  "pipeline": "MobilePipeline",
+  "colorSpace": "Linear",
+  "existingSourceComparisons": [
+    {
+      "id": "ExistingHumanArcher",
+      "source": "Assets/Package_Unit/Low/Base/Archer/Archer.prefab",
+      "scope": "Existing authorized TinyHero archer, additional identity reserve; not new runtime integration"
+    }
+  ],
+  "samples": [
+    {
+      "id": "CatBolt",
+      "source": "Assets/LittleGame/Art/ExpansionSources/20261201/pack03/Monsters Ultimate Pack 03 Cute Series/Cat Bolt Cute Series/Prefabs/Cat Bolt.prefab",
+      "prefab": "Assets/LittleGame/Art/ExpansionTrials/Prefabs/CatBolt.prefab",
+      "height": 1.0,
+      "renderers": 1,
+      "triangles": 1560,
+      "bones": 41,
+      "meshParts": [
+        "Cat Bolt:Cat Bolt:95ca273959ecb503d2974032b1413f08:4025688397967571229"
+      ],
+      "materials": [
+        "Cat Bolt_b63bf206:Roco/Character"
+      ],
+      "animations": [
+        {
+          "node": "CatBolt",
+          "humanoid": false,
+          "validAvatar": true,
+          "clips": [
+            "Walk Forward In Place",
+            "Walk Forward W Root",
+            "Run Forward In Place",
+            "Run Forward W Root",
+            "Idle",
+            "Idle Happy",
+            "Bite Attack",
+            "Pounce Bite Attack In Place",
+            "Pounce Bite Attack W Root",
+            "Cast Spell",
+            "Charging",
+            "Die",
+            "Jump In Place",
+            "Jump W Root",
+            "Projectile Attack",
+            "Take Damage",
+            "Turn Left",
+            "Turn Right"
+          ]
+        }
+      ],
+      "sampledActions": {
+        "idle": "Idle",
+        "attack": "Cast Spell",
+        "walk": "Walk Forward In Place"
+      }
+    },
+    {
+      "id": "DogPup",
+      "source": "Assets/LittleGame/Art/ExpansionSources/20261201/pack03/Monsters Ultimate Pack 03 Cute Series/Dog Pup Cute Series/Prefabs/Dog Pup.prefab",
+      "prefab": "Assets/LittleGame/Art/ExpansionTrials/Prefabs/DogPup.prefab",
+      "height": 1.0,
+      "renderers": 1,
+      "triangles": 1684,
+      "bones": 30,
+      "meshParts": [
+        "Dog Pup:Dog Pup:edbd26b35547d45188e25980a4934df1:551640706881150553"
+      ],
+      "materials": [
+        "Dog Pup_38861d26:Roco/Character"
+      ],
+      "animations": [
+        {
+          "node": "DogPup",
+          "humanoid": false,
+          "validAvatar": true,
+          "clips": [
+            "Walk Forward In Place",
+            "Walk Forward W Root",
+            "Run Forward In Place",
+            "Run Forward W Root",
+            "Idle",
+            "Idle Happy",
+            "Bite Attack",
+            "Idle Mouth Closed",
+            "Pounce Bite Attack In Place",
+            "Pounce Bite Attack W Root",
+            "Cast Spell",
+            "Die",
+            "Jump In Place",
+            "Jump W Root",
+            "Projectile Attack",
+            "Take Damage",
+            "Turn Left",
+            "Turn Right"
+          ]
+        }
+      ],
+      "sampledActions": {
+        "idle": "Idle",
+        "attack": "Bite Attack",
+        "walk": "Walk Forward In Place"
+      }
+    },
+    {
+      "id": "DogBark",
+      "source": "Assets/LittleGame/Art/ExpansionSources/20261201/pack03/Monsters Ultimate Pack 03 Cute Series/Dog Bark Cute Series/Prefabs/Dog Bark.prefab",
+      "prefab": "Assets/LittleGame/Art/ExpansionTrials/Prefabs/DogBark.prefab",
+      "height": 1.3,
+      "renderers": 1,
+      "triangles": 1960,
+      "bones": 30,
+      "meshParts": [
+        "Dog Bark:Dog Bark:f83651fa354777ab1a7f038f3e774df7:845632066912758884"
+      ],
+      "materials": [
+        "Dog Bark_ae985c69:Roco/Character"
+      ],
+      "animations": [
+        {
+          "node": "DogBark",
+          "humanoid": false,
+          "validAvatar": true,
+          "clips": [
+            "Walk Forward In Place",
+            "Walk Forward W Root",
+            "Run Forward In Place",
+            "Run Forward W Root",
+            "Idle",
+            "Bite Attack",
+            "Idle Happy",
+            "Pounce Attack In Place",
+            "Pounce Attack W Root",
+            "Cast Spell",
+            "Die",
+            "Jump In Place",
+            "Jump W Root",
+            "Projectile Attack",
+            "Take Damage",
+            "Turn Left",
+            "Turn Right",
+            "Idle Mouth Closed"
+          ]
+        }
+      ],
+      "sampledActions": {
+        "idle": "Idle",
+        "attack": "Bite Attack",
+        "walk": "Walk Forward In Place"
+      }
+    },
+    {
+      "id": "DogBowwow",
+      "source": "Assets/LittleGame/Art/ExpansionSources/20261201/pack03/Monsters Ultimate Pack 03 Cute Series/Dog Bowwow Cute Series/Prefabs/Dog Bowwow.prefab",
+      "prefab": "Assets/LittleGame/Art/ExpansionTrials/Prefabs/DogBowwow.prefab",
+      "height": 1.6,
+      "renderers": 1,
+      "triangles": 2370,
+      "bones": 45,
+      "meshParts": [
+        "Dog Bowwow:Dog Bowwow:c6b8598b6d373a2d46755cee86701758:-2806896688910827906"
+      ],
+      "materials": [
+        "Dog Bowwow_69daff0e:Roco/Character"
+      ],
+      "animations": [
+        {
+          "node": "DogBowwow",
+          "humanoid": false,
+          "validAvatar": true,
+          "clips": [
+            "Walk Forward In Place",
+            "Walk Forward W Root",
+            "Run Forward In Place",
+            "Run Forward W Root",
+            "Idle",
+            "Idle Mouth Closed",
+            "Bite Attack",
+            "Cast Spell",
+            "Die",
+            "Jump In Place",
+            "Jump W Root",
+            "Left Slash Attack",
+            "Look Around",
+            "Pounce Smash Attack In Place",
+            "Pounce Smash Attack W Root",
+            "Projectile Attack",
+            "Right Slash Attack",
+            "Take Damage",
+            "Turn Left",
+            "Turn Right"
+          ]
+        }
+      ],
+      "sampledActions": {
+        "idle": "Idle",
+        "attack": "Bite Attack",
+        "walk": "Walk Forward In Place"
+      }
+    },
+    {
+      "id": "Burrow",
+      "source": "Assets/LittleGame/Art/ExpansionSources/20261201/pack03/Monsters Ultimate Pack 03 Cute Series/Burrow Cute Series/Prefabs/Burrow.prefab",
+      "prefab": "Assets/LittleGame/Art/ExpansionTrials/Prefabs/Burrow.prefab",
+      "height": 1.0,
+      "renderers": 1,
+      "triangles": 1162,
+      "bones": 28,
+      "meshParts": [
+        "Burrow:Burrow:7ae3e235b576a2466737107506593665:4300000"
+      ],
+      "materials": [
+        "Burrow_b282a40c:Roco/Character"
+      ],
+      "animations": [
+        {
+          "node": "Burrow",
+          "humanoid": false,
+          "validAvatar": false,
+          "clips": [
+            "Walk Forward In Place",
+            "Walk Forward W Root",
+            "Idle",
+            "Run Forward In Place",
+            "Run Forward W Root",
+            "Head Attack In Place",
+            "Head Attack W Root",
+            "Head Only Idle to Idle",
+            "Head Only Idle",
+            "Head Only Move Forward In Place",
+            "Head Only Move Forward W Root",
+            "Idle to Head Only Idle",
+            "Underground to Head Only",
+            "Underground",
+            "Idle to Underground",
+            "Underground to Idle",
+            "Cast Spell",
+            "Projectile Attack",
+            "Slash Attack",
+            "Take Damage",
+            "Jump W Root",
+            "Jump In Place",
+            "Turn Left",
+            "Turn Right",
+            "Die"
+          ]
+        }
+      ],
+      "sampledActions": {
+        "idle": "Idle",
+        "attack": "Head Attack In Place",
+        "walk": "Walk Forward In Place"
+      }
+    },
+    {
+      "id": "MoleRat",
+      "source": "Assets/LittleGame/Art/ExpansionSources/20261201/pack03/Monsters Ultimate Pack 03 Cute Series/Mole Rat Cute Series/Prefabs/Mole Rat.prefab",
+      "prefab": "Assets/LittleGame/Art/ExpansionTrials/Prefabs/MoleRat.prefab",
+      "height": 1.3,
+      "renderers": 1,
+      "triangles": 1786,
+      "bones": 28,
+      "meshParts": [
+        "Mole Rat:Mole Rat:dce4b02502d10872c9975b975be6d9c5:-6796824904444836593"
+      ],
+      "materials": [
+        "Mole Rat_25c28557:Roco/Character"
+      ],
+      "animations": [
+        {
+          "node": "MoleRat",
+          "humanoid": false,
+          "validAvatar": true,
+          "clips": [
+            "Walk Forward In Place",
+            "Walk Forward W Root",
+            "Run Forward In Place",
+            "Run Forward W Root",
+            "Idle",
+            " Underground To Head Only",
+            " Underground",
+            "Cast Spell",
+            "Die",
+            "Head Attack In Place",
+            "Head Attack W Root",
+            "Head Only Idle to Idle",
+            "Head Only Idle",
+            "Head Only Move Forward In Place",
+            "Head Only Move Forward W Root",
+            "Idle To Head Only",
+            "Idle To Underground",
+            "Jump In Place",
+            "Jump W Root",
+            "Projectile Attack",
+            "Slash Attack",
+            "Take Damage",
+            "Turn Left",
+            "Turn Right",
+            "Underground To Idle"
+          ]
+        }
+      ],
+      "sampledActions": {
+        "idle": "Idle",
+        "attack": "Head Attack In Place",
+        "walk": "Walk Forward In Place"
+      }
+    },
+    {
+      "id": "MoleRatKing",
+      "source": "Assets/LittleGame/Art/ExpansionSources/20261201/pack03/Monsters Ultimate Pack 03 Cute Series/Mole Rat King Cute Series/Prefabs/Mole Rat King.prefab",
+      "prefab": "Assets/LittleGame/Art/ExpansionTrials/Prefabs/MoleRatKing.prefab",
+      "height": 1.6,
+      "renderers": 1,
+      "triangles": 2154,
+      "bones": 31,
+      "meshParts": [
+        "Mole Rat King:Mole Rat King:c1db62fcf35f600a94f60ff3ed341ba4:-2892274091490796984"
+      ],
+      "materials": [
+        "Mole Rat King_f256a3ba:Roco/Character"
+      ],
+      "animations": [
+        {
+          "node": "MoleRatKing",
+          "humanoid": false,
+          "validAvatar": true,
+          "clips": [
+            "Walk Forward In Place",
+            "Walk Forward W Root",
+            "Run Forward In Place",
+            "Run Forward W Root",
+            "Idle",
+            "Bite Attack",
+            "Turn Right",
+            "Turn Left",
+            "Head Only Idle",
+            "Head Only Move Forward In Place",
+            "Head Only Move Forward W Root",
+            "Head Only To Idle",
+            "Head Only To Underground",
+            "Idle To Head Only",
+            "Idle To Underground",
+            "Underground To Head Only",
+            "Underground To Idle",
+            "Underground",
+            "Cast Spell",
+            "Head Attack In Place",
+            "Head Attack W Root",
+            "Jump In Place",
+            "Jump W Root",
+            "Left Slash Attack",
+            "Projectile Attack",
+            "Right Slash Attack",
+            "Take Damage",
+            "Die"
+          ]
+        }
+      ],
+      "sampledActions": {
+        "idle": "Idle",
+        "attack": "Bite Attack",
+        "walk": "Walk Forward In Place"
+      }
+    },
+    {
+      "id": "FishMerman",
+      "source": "Assets/LittleGame/Art/ExpansionSources/20261201/pack10/Monsters Ultimate Pack 10/Fish Merman/Prefabs/No Root/Fish Merman Blue No Root With Trident.prefab",
+      "prefab": "Assets/LittleGame/Art/ExpansionTrials/Prefabs/FishMerman.prefab",
+      "height": 1.3,
+      "renderers": 2,
+      "triangles": 3188,
+      "bones": 42,
+      "meshParts": [
+        "Fish Merman:Fish Merman:d5ea05cae35ed2b022834cc76cf9308e:3047356480615657845",
+        "Trident Blue:Trident:3f652dc70b6ad4899ecf5ac49ce8cbe6:-8466062041507570260"
+      ],
+      "materials": [
+        "Fish Merman Blue_8260d147:Roco/Character"
+      ],
+      "animations": [
+        {
+          "node": "FishMerman",
+          "humanoid": true,
+          "validAvatar": true,
+          "clips": [
+            "Cast Spell 01",
+            "Cast Spell 02",
+            "Dash Multiple Stab Attack",
+            "Die",
+            "Idle Battle",
+            "Idle Relax",
+            "Jump In Place",
+            "Jump Strike Attack",
+            "Jump W Root",
+            "Multiple Stab Attack",
+            "Pounce Jump Strike Attack",
+            "Pounce Stab Attack",
+            "Projectile Attack",
+            "Run Forward In Place",
+            "Run Forward W Root",
+            "Spawn",
+            "Stab Attack",
+            "Take Damage",
+            "Trident Projectile Attack",
+            "Turn Left",
+            "Turn Right",
+            "Underground",
+            "Walk Forward In Place",
+            "Walk Forward W Root"
+          ]
+        }
+      ],
+      "sampledActions": {
+        "idle": "Idle Battle",
+        "attack": "Trident Projectile Attack",
+        "walk": "Walk Forward In Place"
+      }
+    },
+    {
+      "id": "OctopusFace",
+      "source": "Assets/LittleGame/Art/ExpansionSources/20261201/pack10/Monsters Ultimate Pack 10/Octopus King/Customize Character here/00 Samples/No Root/Sample 01.prefab",
+      "prefab": "Assets/LittleGame/Art/ExpansionTrials/Prefabs/OctopusFace.prefab",
+      "height": 1.3,
+      "renderers": 2,
+      "triangles": 5014,
+      "bones": 36,
+      "meshParts": [
+        "Octopus King:Octopus King:7cc57423c1aaef795c3975642682081c:1774012261002746316",
+        "Crown:Crown:f559b5d14ab99cefeb5387805239205e:-8918359706675279303"
+      ],
+      "materials": [
+        "Octopus King Orange_8a07fe62:Roco/Character",
+        "Crown_78cbd000:Roco/Character"
+      ],
+      "animations": [
+        {
+          "node": "OctopusFace",
+          "humanoid": false,
+          "validAvatar": false,
+          "clips": [
+            "Idle",
+            "Move Forward W Root",
+            "Move Forward In Place",
+            "Underground",
+            "Spawn",
+            "Projectile Attack",
+            "Arm Attack In Place",
+            "Arm Attack W Root",
+            "Cast Spell",
+            "Die",
+            "Take Damage",
+            "Multishot Projectile Attack"
+          ]
+        }
+      ],
+      "sampledActions": {
+        "idle": "Idle",
+        "attack": "Projectile Attack",
+        "walk": "Move Forward In Place"
+      }
+    },
+    {
+      "id": "SharkHumanoid",
+      "source": "Assets/LittleGame/Art/ExpansionSources/20261201/pack10/Monsters Ultimate Pack 10/Shark Humanoid/Prefabs/Shark Humanoid No Root.prefab",
+      "prefab": "Assets/LittleGame/Art/ExpansionTrials/Prefabs/SharkHumanoid.prefab",
+      "height": 1.3,
+      "renderers": 1,
+      "triangles": 3738,
+      "bones": 36,
+      "meshParts": [
+        "Shark Humanoid:Shark Humanoid:c57b88195c95043e9481c56e1c142097:-2315678792861251820"
+      ],
+      "materials": [
+        "Shark Humanoid_83efcee5:Roco/Character"
+      ],
+      "animations": [
+        {
+          "node": "SharkHumanoid",
+          "humanoid": true,
+          "validAvatar": true,
+          "clips": [
+            "Cast Spell",
+            "Die",
+            "Idle",
+            "Pounce Attack In Place",
+            "Pounce Attack W Root",
+            "Projectile Attack",
+            "Punch Attack",
+            "Run Forward In Place",
+            "Run Forward W Root",
+            "Slash Attack",
+            "Spawn",
+            "Take Damage",
+            "Turn Left",
+            "Turn Right",
+            "Underground",
+            "Walk Forward In Place",
+            "Walk Forward W Root"
+          ]
+        }
+      ],
+      "sampledActions": {
+        "idle": "Idle",
+        "attack": "Pounce Attack In Place",
+        "walk": "Walk Forward In Place"
+      }
+    },
+    {
+      "id": "Turtle",
+      "source": "Assets/LittleGame/Art/ExpansionSources/20261201/pack10/Monsters Ultimate Pack 10/Turtle/Prefabs/Turtle No Root.prefab",
+      "prefab": "Assets/LittleGame/Art/ExpansionTrials/Prefabs/Turtle.prefab",
+      "height": 1.0,
+      "renderers": 1,
+      "triangles": 2290,
+      "bones": 25,
+      "meshParts": [
+        "Turtle:Turtle:672971c052112cbe0e8bab8d3f3f23f6:-8687930037020855540"
+      ],
+      "materials": [
+        "Turtle_5105b6b9:Roco/Character"
+      ],
+      "animations": [
+        {
+          "node": "Turtle",
+          "humanoid": false,
+          "validAvatar": true,
+          "clips": [
+            "Idle",
+            "Run Forward In Place",
+            "Run Forward W Root",
+            "Walk Forward In Place",
+            "Walk Forward W Root",
+            "Bite Attack",
+            "Cast Spell 01",
+            "Cast Spell 02",
+            "Pounce And Bite Attack",
+            "Die",
+            "Projectile Attack 01",
+            "Projectile Attack 02",
+            "Roll Attack In Place",
+            "Roll Attack W Root",
+            "Spawn",
+            "Take Damage",
+            "Turn Left",
+            "Turn Right",
+            "Underground",
+            "Walk Forward Fast In Place",
+            "Walk Forward Fast W Root"
+          ]
+        }
+      ],
+      "sampledActions": {
+        "idle": "Idle",
+        "attack": "Bite Attack",
+        "walk": "Walk Forward In Place"
+      }
+    },
+    {
+      "id": "TitanTurtle",
+      "source": "Assets/LittleGame/Art/ExpansionSources/20261201/pack10/Monsters Ultimate Pack 10/Titan Turtle/Create Character/01 Choose Base Character/No Root Setup/Titan Turtle Sci Green No Root.prefab",
+      "prefab": "Assets/LittleGame/Art/ExpansionTrials/Prefabs/TitanTurtle.prefab",
+      "height": 1.6,
+      "renderers": 2,
+      "triangles": 4406,
+      "bones": 50,
+      "meshParts": [
+        "Shoulder Blade:Shoulder Blade:561bd332ff26c18d2c24eb8a406f5638:472248606242079707",
+        "Titan Turtle:Titan Turtle:561bd332ff26c18d2c24eb8a406f5638:-1361718387070149552"
+      ],
+      "materials": [
+        "Titan Turtle Sci Green_08517eca:Roco/Character"
+      ],
+      "animations": [
+        {
+          "node": "TitanTurtle",
+          "humanoid": true,
+          "validAvatar": true,
+          "clips": [
+            "Walk Forward Bare Hands In Place",
+            "Walk Forward Bare Hands W Root",
+            "Battle Idle",
+            "Run Forward W Root",
+            "Run Forward In Place",
+            "Spawn",
+            "Underground",
+            "Cast Spell",
+            "Slash Attack",
+            "Cast Spell 02",
+            "Die",
+            "Slash Attack 02",
+            "Stab Attack",
+            "Take Damage",
+            "Shoot Attack"
+          ]
+        }
+      ],
+      "sampledActions": {
+        "idle": "Battle Idle",
+        "attack": "Slash Attack",
+        "walk": "Walk Forward Bare Hands In Place"
+      }
+    },
+    {
+      "id": "OrcShaman",
+      "source": "Assets/LittleGame/Art/ExpansionSources/20261201/orcs/Toon_RTS/Orcs/prefabs/ORC_Shaman.prefab",
+      "prefab": "Assets/LittleGame/Art/ExpansionTrials/Prefabs/OrcShaman.prefab",
+      "height": 1.3,
+      "renderers": 5,
+      "triangles": 554,
+      "bones": 27,
+      "meshParts": [
+        "ORC_weapon_staff_C:ORC_weapon_staff_C:fb75cdd75359ab1803ca431ea195d36c:2929818475408354300",
+        "ORC_weapon_Dagger:ORC_weapon_Dagger:fb75cdd75359ab1803ca431ea195d36c:-8195782080404322076",
+        "ORC_Units_Arms_B:ORC_Units_Arms_B:fb75cdd75359ab1803ca431ea195d36c:4300064",
+        "ORC_Units_Body_F:ORC_Units_Body_F:fb75cdd75359ab1803ca431ea195d36c:4300074",
+        "ORC_Units_Head_H:ORC_Units_Head_H:fb75cdd75359ab1803ca431ea195d36c:-1757964165728128481"
+      ],
+      "materials": [
+        "ORC_Standard_Units_ea5df476:Roco/Character"
+      ],
+      "animations": [
+        {
+          "node": "OrcShaman",
+          "humanoid": true,
+          "validAvatar": true,
+          "clips": [
+            "ORC_mage_01_idle",
+            "ORC_mage_02_walk",
+            "ORC_mage_07_attack_A"
+          ]
+        }
+      ],
+      "sampledActions": {
+        "idle": "ORC_mage_01_idle",
+        "attack": "ORC_mage_07_attack_A",
+        "walk": "ORC_mage_02_walk"
+      }
+    },
+    {
+      "id": "ElfShield",
+      "source": "Assets/LittleGame/Art/ExpansionSources/20261201/elves/Toon_RTS/Elves/prefabs/High_Elves/HighELF_Heavy_Infantry.prefab",
+      "prefab": "Assets/LittleGame/Art/ExpansionTrials/Prefabs/ElfShield.prefab",
+      "height": 1.3,
+      "renderers": 7,
+      "triangles": 652,
+      "bones": 30,
+      "meshParts": [
+        "ELF_shield_C:ELF_shield_C:1ba95293e3bab307f83939e4ba567ef9:5926496519733000967",
+        "ELF_weapon_sword_A:ELF_weapon_sword_A:1ba95293e3bab307f83939e4ba567ef9:881923217919546659",
+        "ELF_Units_Arms_C:ELF_Units_Arms_C:1ba95293e3bab307f83939e4ba567ef9:4300292",
+        "ELF_Units_Body_E:ELF_Units_Body_E:1ba95293e3bab307f83939e4ba567ef9:4300282",
+        "ELF_Units_Head_J:ELF_Units_Head_J:1ba95293e3bab307f83939e4ba567ef9:4300358",
+        "ELF_Units_Legs_C:ELF_Units_Legs_C:1ba95293e3bab307f83939e4ba567ef9:4300294",
+        "ELF_Units_Shoulderpads_C:ELF_Units_Shoulderpads_C:1ba95293e3bab307f83939e4ba567ef9:4300316"
+      ],
+      "materials": [
+        "ELF_HighElf_Standard_Units_3f7e3d79:Roco/Character"
+      ],
+      "animations": [
+        {
+          "node": "ElfShield",
+          "humanoid": true,
+          "validAvatar": true,
+          "clips": [
+            "ELF_infantry_01_idle",
+            "ELF_infantry_02_walk",
+            "ELF_infantry_07_attack_A"
+          ]
+        }
+      ],
+      "sampledActions": {
+        "idle": "ELF_infantry_01_idle",
+        "attack": "ELF_infantry_07_attack_A",
+        "walk": "ELF_infantry_02_walk"
+      }
+    },
+    {
+      "id": "ElfCavalry",
+      "source": "Assets/LittleGame/Art/ExpansionSources/20261201/elves/Toon_RTS/Elves/prefabs/High_Elves/HighELF_Cavalry_Heavy.prefab",
+      "prefab": "Assets/LittleGame/Art/ExpansionTrials/Prefabs/ElfCavalry.prefab",
+      "height": 1.95,
+      "renderers": 9,
+      "triangles": 1112,
+      "bones": 54,
+      "meshParts": [
+        "ELF_shield_C:ELF_shield_C:14ae762b98170c9c49e142636d2569c4:5926496519733000967",
+        "ELF_weapon_lance:ELF_weapon_lance:14ae762b98170c9c49e142636d2569c4:97164650042289249",
+        "ELF_Horse:ELF_Horse:14ae762b98170c9c49e142636d2569c4:-4617669878654480317",
+        "ELF_horse_Seat:ELF_horse_Seat:14ae762b98170c9c49e142636d2569c4:8791697662893041253",
+        "ELF_Units_Arms_C:ELF_Units_Arms_C:14ae762b98170c9c49e142636d2569c4:4300212",
+        "ELF_Units_Body_E:ELF_Units_Body_E:14ae762b98170c9c49e142636d2569c4:4300210",
+        "ELF_Units_Head_K:ELF_Units_Head_K:14ae762b98170c9c49e142636d2569c4:4300250",
+        "ELF_Units_Legs_C:ELF_Units_Legs_C:14ae762b98170c9c49e142636d2569c4:4300214",
+        "ELF_Units_Shoulderpads_C:ELF_Units_Shoulderpads_C:14ae762b98170c9c49e142636d2569c4:4300236"
+      ],
+      "materials": [
+        "ELF_HighElf_Standard_Units_3f7e3d79:Roco/Character"
+      ],
+      "animations": [
+        {
+          "node": "ElfCavalry",
+          "humanoid": false,
+          "validAvatar": true,
+          "clips": [
+            "ELF_cavalry_01_idle",
+            "ELF_cavalry_02_walk",
+            "ELF_cavalry_07_attack_A"
+          ]
+        }
+      ],
+      "sampledActions": {
+        "idle": "ELF_cavalry_01_idle",
+        "attack": "ELF_cavalry_07_attack_A",
+        "walk": "ELF_cavalry_02_walk"
+      }
+    },
+    {
+      "id": "ElfArcher",
+      "source": "Assets/LittleGame/Art/ExpansionSources/20261201/elves/Toon_RTS/Elves/prefabs/Wood_Elves/WoodELF_Archer.prefab",
+      "prefab": "Assets/LittleGame/Art/ExpansionTrials/Prefabs/ElfArcher.prefab",
+      "height": 1.3,
+      "renderers": 6,
+      "triangles": 489,
+      "bones": 28,
+      "meshParts": [
+        "ELF_weapon_bow:ELF_weapon_bow:1ba95293e3bab307f83939e4ba567ef9:-3533663328850807237",
+        "ELF_Xtra_quiver:ELF_Xtra_quiver:1ba95293e3bab307f83939e4ba567ef9:-3226279531540550677",
+        "ELF_Units_Arms_B:ELF_Units_Arms_B:1ba95293e3bab307f83939e4ba567ef9:4300286",
+        "ELF_Units_Body_B:ELF_Units_Body_B:1ba95293e3bab307f83939e4ba567ef9:4300284",
+        "ELF_Units_Head_C:ELF_Units_Head_C:1ba95293e3bab307f83939e4ba567ef9:4300296",
+        "ELF_Units_Legs_A:ELF_Units_Legs_A:1ba95293e3bab307f83939e4ba567ef9:4300274"
+      ],
+      "materials": [
+        "ELF_WoodElf_Standard_Units_96fcbe18:Roco/Character"
+      ],
+      "animations": [
+        {
+          "node": "ElfArcher",
+          "humanoid": true,
+          "validAvatar": true,
+          "clips": [
+            "ELF_archer_01_idle",
+            "ELF_archer_02_walk",
+            "ELF_archer_07_attack"
+          ]
+        }
+      ],
+      "sampledActions": {
+        "idle": "ELF_archer_01_idle",
+        "attack": "ELF_archer_07_attack",
+        "walk": "ELF_archer_02_walk"
+      }
+    },
+    {
+      "id": "ElfSilverShield",
+      "source": "Assets/LittleGame/Art/ExpansionSources/20261201/elves/Toon_RTS/Elves/prefabs/Dark_Elves/DarkELF_Heavy_Infantry.prefab",
+      "prefab": "Assets/LittleGame/Art/ExpansionTrials/Prefabs/ElfSilverShield.prefab",
+      "height": 1.3,
+      "renderers": 7,
+      "triangles": 660,
+      "bones": 30,
+      "meshParts": [
+        "ELF_shield_C:ELF_shield_C:1ba95293e3bab307f83939e4ba567ef9:5926496519733000967",
+        "ELF_weapon_sword_A:ELF_weapon_sword_A:1ba95293e3bab307f83939e4ba567ef9:881923217919546659",
+        "ELF_Units_Arms_C:ELF_Units_Arms_C:1ba95293e3bab307f83939e4ba567ef9:4300292",
+        "ELF_Units_Body_E:ELF_Units_Body_E:1ba95293e3bab307f83939e4ba567ef9:4300282",
+        "ELF_Units_Head_M:ELF_Units_Head_M:1ba95293e3bab307f83939e4ba567ef9:4300360",
+        "ELF_Units_Legs_C:ELF_Units_Legs_C:1ba95293e3bab307f83939e4ba567ef9:4300294",
+        "ELF_Units_Shoulderpads_B:ELF_Units_Shoulderpads_B:1ba95293e3bab307f83939e4ba567ef9:4300312"
+      ],
+      "materials": [
+        "ELF_DarkElf_Standard_Units_26a1fc0f:Roco/Character"
+      ],
+      "animations": [
+        {
+          "node": "ElfSilverShield",
+          "humanoid": true,
+          "validAvatar": true,
+          "clips": [
+            "ELF_infantry_01_idle",
+            "ELF_infantry_02_walk",
+            "ELF_infantry_07_attack_A"
+          ]
+        }
+      ],
+      "sampledActions": {
+        "idle": "ELF_infantry_01_idle",
+        "attack": "ELF_infantry_07_attack_A",
+        "walk": "ELF_infantry_02_walk"
+      }
+    },
+    {
+      "id": "ElfSpearman",
+      "source": "Assets/LittleGame/Art/ExpansionSources/20261201/elves/Toon_RTS/Elves/prefabs/Wood_Elves/WoodELF_Spearman.prefab",
+      "prefab": "Assets/LittleGame/Art/ExpansionTrials/Prefabs/ElfSpearman.prefab",
+      "height": 1.3,
+      "renderers": 6,
+      "triangles": 532,
+      "bones": 28,
+      "meshParts": [
+        "ELF_shield_B:ELF_shield_B:1ba95293e3bab307f83939e4ba567ef9:5248045402784262783",
+        "ELF_weapon_spear:ELF_weapon_spear:1ba95293e3bab307f83939e4ba567ef9:-7336158860667123828",
+        "ELF_Units_Arms_A:ELF_Units_Arms_A:1ba95293e3bab307f83939e4ba567ef9:4300276",
+        "ELF_Units_Body_D:ELF_Units_Body_D:1ba95293e3bab307f83939e4ba567ef9:4300290",
+        "ELF_Units_Head_F:ELF_Units_Head_F:1ba95293e3bab307f83939e4ba567ef9:4300306",
+        "ELF_Units_Legs_A:ELF_Units_Legs_A:1ba95293e3bab307f83939e4ba567ef9:4300274"
+      ],
+      "materials": [
+        "ELF_WoodElf_Standard_Units_96fcbe18:Roco/Character"
+      ],
+      "animations": [
+        {
+          "node": "ElfSpearman",
+          "humanoid": true,
+          "validAvatar": true,
+          "clips": [
+            "ELF_spearman_01_idle",
+            "ELF_spearman_02_walk",
+            "ELF_spearman_07_attack"
+          ]
+        }
+      ],
+      "sampledActions": {
+        "idle": "ELF_spearman_01_idle",
+        "attack": "ELF_spearman_07_attack",
+        "walk": "ELF_spearman_02_walk"
+      }
+    },
+    {
+      "id": "ElfMountedArcher",
+      "source": "Assets/LittleGame/Art/ExpansionSources/20261201/elves/Toon_RTS/Elves/prefabs/Wood_Elves/WoodELF_Cavalry_Archer.prefab",
+      "prefab": "Assets/LittleGame/Art/ExpansionTrials/Prefabs/ElfMountedArcher.prefab",
+      "height": 1.95,
+      "renderers": 8,
+      "triangles": 853,
+      "bones": 52,
+      "meshParts": [
+        "ELF_weapon_bow:ELF_weapon_bow:14ae762b98170c9c49e142636d2569c4:-3533663328850807237",
+        "ELF_Xtra_quiver:ELF_Xtra_quiver:14ae762b98170c9c49e142636d2569c4:-3226279531540550677",
+        "ELF_Horse:ELF_Horse:14ae762b98170c9c49e142636d2569c4:-4617669878654480317",
+        "ELF_horse_Seat:ELF_horse_Seat:14ae762b98170c9c49e142636d2569c4:8791697662893041253",
+        "ELF_Units_Arms_C:ELF_Units_Arms_C:14ae762b98170c9c49e142636d2569c4:4300212",
+        "ELF_Units_Body_B:ELF_Units_Body_B:14ae762b98170c9c49e142636d2569c4:4300204",
+        "ELF_Units_Head_C:ELF_Units_Head_C:14ae762b98170c9c49e142636d2569c4:4300216",
+        "ELF_Units_Legs_A:ELF_Units_Legs_A:14ae762b98170c9c49e142636d2569c4:4300194"
+      ],
+      "materials": [
+        "ELF_WoodElf_Standard_Units_96fcbe18:Roco/Character"
+      ],
+      "animations": [
+        {
+          "node": "ElfMountedArcher",
+          "humanoid": false,
+          "validAvatar": true,
+          "clips": [
+            "ELF_cavalry_archer_01_idle",
+            "ELF_cavalry_archer_02_walk",
+            "ELF_cavalry_archer_07_attack"
+          ]
+        }
+      ],
+      "sampledActions": {
+        "idle": "ELF_cavalry_archer_01_idle",
+        "attack": "ELF_cavalry_archer_07_attack",
+        "walk": "ELF_cavalry_archer_02_walk"
+      }
+    },
+    {
+      "id": "ElfHighMage",
+      "source": "Assets/LittleGame/Art/ExpansionSources/20261201/elves/Toon_RTS/Elves/prefabs/High_Elves/HighELF_Mage.prefab",
+      "prefab": "Assets/LittleGame/Art/ExpansionTrials/Prefabs/ElfHighMage.prefab",
+      "height": 1.3,
+      "renderers": 6,
+      "triangles": 708,
+      "bones": 26,
+      "meshParts": [
+        "ELF_weapon_staff_C:ELF_weapon_staff_C:1ba95293e3bab307f83939e4ba567ef9:5468797819913564917",
+        "ELF_weapon_sword_A:ELF_weapon_sword_A:1ba95293e3bab307f83939e4ba567ef9:881923217919546659",
+        "ELF_Units_Arms_C:ELF_Units_Arms_C:1ba95293e3bab307f83939e4ba567ef9:4300292",
+        "ELF_Units_Body_F:ELF_Units_Body_F:1ba95293e3bab307f83939e4ba567ef9:4300310",
+        "ELF_Units_Head_N:ELF_Units_Head_N:1ba95293e3bab307f83939e4ba567ef9:4300352",
+        "ELF_Units_Shoulderpads_B:ELF_Units_Shoulderpads_B:1ba95293e3bab307f83939e4ba567ef9:4300312"
+      ],
+      "materials": [
+        "ELF_HighElf_Standard_Units_3f7e3d79:Roco/Character"
+      ],
+      "animations": [
+        {
+          "node": "ElfHighMage",
+          "humanoid": true,
+          "validAvatar": true,
+          "clips": [
+            "ELF_mage_01_idle",
+            "ELF_mage_02_walk",
+            "ELF_mage_07_attack_A"
+          ]
+        }
+      ],
+      "sampledActions": {
+        "idle": "ELF_mage_01_idle",
+        "attack": "ELF_mage_07_attack_A",
+        "walk": "ELF_mage_02_walk"
+      }
+    },
+    {
+      "id": "ElfWoodMage",
+      "source": "Assets/LittleGame/Art/ExpansionSources/20261201/elves/Toon_RTS/Elves/prefabs/Wood_Elves/WoodELF_Mage.prefab",
+      "prefab": "Assets/LittleGame/Art/ExpansionTrials/Prefabs/ElfWoodMage.prefab",
+      "height": 1.3,
+      "renderers": 6,
+      "triangles": 679,
+      "bones": 26,
+      "meshParts": [
+        "ELF_weapon_staff_B:ELF_weapon_staff_B:1ba95293e3bab307f83939e4ba567ef9:3227990531585825673",
+        "ELF_weapon_sword_B:ELF_weapon_sword_B:1ba95293e3bab307f83939e4ba567ef9:-1587119820776698058",
+        "ELF_Units_Arms_C:ELF_Units_Arms_C:1ba95293e3bab307f83939e4ba567ef9:4300292",
+        "ELF_Units_Body_F:ELF_Units_Body_F:1ba95293e3bab307f83939e4ba567ef9:4300310",
+        "ELF_Units_Head_N:ELF_Units_Head_N:1ba95293e3bab307f83939e4ba567ef9:4300352",
+        "ELF_Units_Shoulderpads_A:ELF_Units_Shoulderpads_A:1ba95293e3bab307f83939e4ba567ef9:4300314"
+      ],
+      "materials": [
+        "ELF_WoodElf_Standard_Units_96fcbe18:Roco/Character"
+      ],
+      "animations": [
+        {
+          "node": "ElfWoodMage",
+          "humanoid": true,
+          "validAvatar": true,
+          "clips": [
+            "ELF_mage_01_idle",
+            "ELF_mage_02_walk",
+            "ELF_mage_07_attack_A"
+          ]
+        }
+      ],
+      "sampledActions": {
+        "idle": "ELF_mage_01_idle",
+        "attack": "ELF_mage_07_attack_A",
+        "walk": "ELF_mage_02_walk"
+      }
+    },
+    {
+      "id": "ElfHighArcher",
+      "source": "Assets/LittleGame/Art/ExpansionSources/20261201/elves/Toon_RTS/Elves/prefabs/High_Elves/HighELF_Archer.prefab",
+      "prefab": "Assets/LittleGame/Art/ExpansionTrials/Prefabs/ElfHighArcher.prefab",
+      "height": 1.3,
+      "renderers": 6,
+      "triangles": 573,
+      "bones": 28,
+      "meshParts": [
+        "ELF_weapon_bow:ELF_weapon_bow:1ba95293e3bab307f83939e4ba567ef9:-3533663328850807237",
+        "ELF_Xtra_quiver:ELF_Xtra_quiver:1ba95293e3bab307f83939e4ba567ef9:-3226279531540550677",
+        "ELF_Units_Arms_B:ELF_Units_Arms_B:1ba95293e3bab307f83939e4ba567ef9:4300286",
+        "ELF_Units_Body_B:ELF_Units_Body_B:1ba95293e3bab307f83939e4ba567ef9:4300284",
+        "ELF_Units_Head_F:ELF_Units_Head_F:1ba95293e3bab307f83939e4ba567ef9:4300306",
+        "ELF_Units_Legs_A:ELF_Units_Legs_A:1ba95293e3bab307f83939e4ba567ef9:4300274"
+      ],
+      "materials": [
+        "ELF_HighElf_Standard_Units_3f7e3d79:Roco/Character"
+      ],
+      "animations": [
+        {
+          "node": "ElfHighArcher",
+          "humanoid": true,
+          "validAvatar": true,
+          "clips": [
+            "ELF_archer_01_idle",
+            "ELF_archer_02_walk",
+            "ELF_archer_07_attack"
+          ]
+        }
+      ],
+      "sampledActions": {
+        "idle": "ELF_archer_01_idle",
+        "attack": "ELF_archer_07_attack",
+        "walk": "ELF_archer_02_walk"
+      }
+    }
+  ],
+  "shaders": [
+    {
+      "shader": "Roco/Character",
+      "supported": true,
+      "messages": [
+        "Warning:use of potentially uninitialized variable (RocoToonShadeByAngle)"
+      ]
+    },
+    {
+      "shader": "Roco/CharacterCutout",
+      "supported": true,
+      "messages": [
+        "Warning:use of potentially uninitialized variable (RocoToonShadeByAngle)"
+      ]
+    }
+  ],
+  "materialCount": 18
+}

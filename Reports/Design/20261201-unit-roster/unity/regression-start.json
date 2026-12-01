@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 9,
+  "economy": {
+    "gold": 1,
+    "shopRevision": 1,
+    "revealing": false,
+    "revealRemaining": 0.0,
+    "refreshCost": 2,
+    "freeRefreshes": 0,
+    "experienceCost": 4,
+    "experienceAmount": 4,
+    "population": 3,
+    "populationLimit": 7,
+    "populationExperience": 0,
+    "populationExperienceNeeded": 4,
+    "tierOdds": [
+      75,
+      25,
+      0
+    ],
+    "offers": [
+      {
+        "slot": 0,
+        "heroId": "Knight",
+        "sold": false,
+        "price": 1,
+        "tier": 1,
+        "canUpgrade": false
+      },
+      {
+        "slot": 1,
+        "heroId": "Knight",
+        "sold": false,
+        "price": 1,
+        "tier": 1,
+        "canUpgrade": false
+      },
+      {
+        "slot": 2,
+        "heroId": "Ranger",
+        "sold": false,
+        "price": 1,
+        "tier": 1,
+        "canUpgrade": false
+      }
+    ]
+  },
+  "waveVictory": {
+    "duration": 1.8,
+    "remaining": 0.0,
+    "delay": 0.8,
+    "delayRemaining": 0.0,
+    "buffering": false,
+    "automatic": true
+  },
+  "waveRecovery": {
+    "restoreHealth": false,
+    "reviveFallen": false,
+    "clearTemporaryEffects": true,
+    "resetSkillCooldowns": true,
+    "startingMana": 0,
+    "fallenLeaveAfterWave": true
+  },
+  "skills": [],
+  "layout": "horizontal-free-deploy-navmesh",
+  "phase": "Preparation",
+  "seed": 463377183,
+  "wave": 1,
+  "totalWaves": 10,
+  "marchDistance": 0.0,
+  "aliveTroops": 0,
+  "regrouping": false,
+  "enraged": false,
+  "deployBox": {
+    "minX": -5.2,
+    "maxX": -0.35,
+    "minZ": -2.65,
+    "maxZ": 2.65
+  },
+  "deployedCount": 0,
+  "maxDeployed": 3,
+  "popExp": 0,
+  "popExpNeeded": 4,
+  "damageStatistics": [],
+  "paused": false,
+  "speed": 1,
+  "battleTime": 0.0,
+  "forecast": [
+    {
+      "kind": "Grunt",
+      "name": "狼人",
+      "batch": 1,
+      "star": 1,
+      "lane": 1,
+      "at": 0.0
+    },
+    {
+      "kind": "Runner",
+      "name": "疾行狼",
+      "batch": 2,
+      "star": 1,
+      "lane": 1,
+      "at": 2.2189
+    }
+  ],
+  "spawned": 0,
+  "synergies": [],
+  "enemySynergies": [],
+  "units": [],
+  "enemies": [],
+  "pending": [],
+  "rewards": [],
+  "rewardOptions": [],
+  "bossTelegraph": {
+    "lane": -1,
+    "impactAt": -1.0
+  },
+  "lastEventSequence": 3,
+  "events": [
+    {
+      "Sequence": 1,
+      "Type": "run_started",
+      "Message": "军团集结：选择英雄组建军团",
+      "Source": 0,
+      "Target": 0,
+      "Lane": -1,
+      "Amount": 0.0,
+      "Time": 0.0,
+      "SkillInstanceId": 0,
+      "TimelineId": null,
+      "Trigger": null,
+      "CasterX": 0.0,
+      "CasterZ": 0.0,
+      "TargetX": 0.0,
+      "TargetZ": 0.0,
+      "FacingYaw": 0.0
+    },
+    {
+      "Sequence": 2,
+      "Type": "shop_refreshed",
+      "Message": "本波招募英雄已准备",
+      "Source": 0,
+      "Target": 0,
+      "Lane": -1,
+      "Amount": 0.0,
+      "Time": 0.0,
+      "SkillInstanceId": 0,
+      "TimelineId": null,
+      "Trigger": null,
+      "CasterX": 0.0,
+      "CasterZ": 0.0,
+      "TargetX": 0.0,
+      "TargetZ": 0.0,
+      "FacingYaw": 0.0
+    },
+    {
+      "Sequence": 3,
+      "Type": "shop_revealed",
+      "Message": "招募英雄揭晓完成",
+      "Source": 0,
+      "Target": 0,
+      "Lane": -1,
+      "Amount": 0.0,
+      "Time": 0.0,
+      "SkillInstanceId": 0,
+      "TimelineId": null,
+      "Trigger": null,
+      "CasterX": 0.0,
+      "CasterZ": 0.0,
+      "TargetX": 0.0,
+      "TargetZ": 0.0,
+      "FacingYaw": 0.0
+    }
+  ],
+  "availableActions": [
+    "deploy",
+    "restart",
+    "buy_recruit"
+  ]
+}

@@ -45,13 +45,25 @@ static class RecruitmentTests
         typeof(BattleSession).GetMethod("FinishWave", BindingFlags.NonPublic | BindingFlags.Instance)!.Invoke(merge, null);
         Check(u.Hp == 37 && u.Mana == 0 && u.Cooldown == 0 && u.SkillReadyAt.All(t => t == 0) && u.Shield == 0 && !u.Status.Has(UnitStatus.Frozen, 0) && merge.Gold == goldBefore + 6, "波后残血、状态护盾冷却法力重置和补给金币");
         Check(!Do(merge, CommandKind.NextWave).Accepted, "胜利倒计时不能手动跳过");
+        float frozenX = u.X, frozenZ = u.Z;
+        merge.VictoryActionsPending = true;
+        merge.StepRegroup(.1f); merge.AdvancePreparation(.8f);
+        Check(u.X == frozenX && u.Z == frozenZ && merge.VictoryBuffering && merge.WaveVictoryRemaining == merge.WaveVictoryDuration, "缓冲原地等待，演出未完成不显示小结");
+        merge.AdvancePreparation(1);
+        Check(merge.WaveVictoryRemaining == merge.WaveVictoryDuration, "攻击收招可超过最短配置延迟");
+        merge.VictoryActionsPending = false;
         merge.AdvancePreparation(merge.WaveVictoryDuration * .5f);
         Check(merge.Phase == RunPhase.WaveResult, "胜利页保留配置时长");
         merge.AdvancePreparation(merge.WaveVictoryDuration);
         Check(merge.Phase == RunPhase.Preparation && merge.Wave == 2, "计时结束自动准备下一波");
         Check(u.Hp == 37 && merge.RecruitBusy && merge.RecruitOffers.All(h => h != null), "下一波新卡排、生命保留");
         merge.AdvancePreparation(1);Check(Do(merge, CommandKind.StartWave).Accepted && u.Hp == 37, "开战不回血");
-        Check(!Do(merge, CommandKind.BuyRecruit).Accepted && !Do(merge, CommandKind.RefreshRecruitment).Accepted && !Do(merge, CommandKind.BuyPopulationExperience).Accepted, "战斗禁止购买刷新买人口");
+        Check(Do(merge, CommandKind.RefreshRecruitment).Accepted, "战斗中允许付费刷新");
+        merge.AdvancePreparation(1);
+        Check(Do(merge, CommandKind.BuyRecruit).Accepted, "战斗中揭晓后允许购买");
+        var richSave = Fresh().Save(); richSave.Gold=100;
+        var battleShop = Restore(richSave); Do(battleShop, CommandKind.BuyRecruit); Do(battleShop, CommandKind.StartWave);
+        Check(Do(battleShop, CommandKind.BuyPopulationExperience).Accepted, "战斗中允许购买人口经验");
         var capacitySave = Fresh().Save(); capacitySave.Gold = 100; capacitySave.NextId = 8;
         capacitySave.RecruitOffers = new[] { "Knight", "Knight", "Knight" };
         capacitySave.Troops = Enumerable.Range(1, 7).Select(id => new SaveTroop { Id = id, HeroId = "Knight", Kind = TroopKind.Shield, Star = 1, Hp = 360, Lane = id == 1 ? 1 : -1, Row = id == 1 ? 0 : -1 }).ToList();
@@ -92,6 +104,12 @@ static class RecruitmentTests
         edge.RecruitOffers[0]="Knight";
         edge.Troops.RemoveAll(t=>t.Id==1 || t.Id==6 || t.Id==7); edge.Troops.Add(new SaveTroop {Id=11,HeroId="Knight",Star=2,Hp=30,Lane=1,Row=2}); edge.Troops.Add(new SaveTroop {Id=12,HeroId="Knight",Star=2,Hp=50,Lane=-1,Row=-1});
         var chain = Restore(edge); Check(Do(chain,CommandKind.BuyRecruit).Accepted && chain.Troops.Single(t=>t.Id==11).Star==3 && chain.Troops.Single(t=>t.Id==11).Hp==30, "招募连续一星到二星再到三星，优先场上宿主且保留生命");
+        var liveSave = popFull.Save(); liveSave.Gold=100; liveSave.NextId=81; liveSave.RecruitOffers[0]="Knight";
+        liveSave.Troops.Add(new SaveTroop {Id=80,HeroId="Knight",Star=1,Hp=80,Lane=-1,Row=-1});
+        liveSave.Troops.First(t=>t.Id==1).Star=1;
+        var liveMerge=Restore(liveSave); Do(liveMerge,CommandKind.StartWave);
+        var liveHost=liveMerge.Troops.First(t=>t.Id==1); liveHost.X=3;liveHost.Z=2;liveHost.Mana=57;liveHost.Cooldown=.7f;
+        Check(Do(liveMerge,CommandKind.BuyRecruit).Accepted && liveHost.Star==2 && liveHost.X==3 && liveHost.Z==2 && liveHost.Mana==57 && liveHost.Cooldown==.7f, "战斗中招募升星保留宿主位置法力与攻击冷却");
         var rewardSave = popFull.Save(); rewardSave.Wave=4; rewardSave.Phase=RunPhase.WaveResult;
         var rewardRun = Restore(rewardSave); rewardRun.AdvancePreparation(30);
         Check(rewardRun.Phase==RunPhase.Reward && rewardRun.Wave==4, "胜利展示后进入已有奖励选择，不跳奖励");
@@ -123,9 +141,9 @@ static class RecruitmentTests
             Check(run.Phase == RunPhase.Won || run.Phase == RunPhase.Lost, "正常规则远征可结局 seed=" + seed);
             campaigns.Add(new { seed, phase = run.Phase.ToString(), run.Wave, run.Gold, population = run.MaxDeployed });
         }
-        Directory.CreateDirectory("Reports/Combat/20261201-wave-upgrade");
+        Directory.CreateDirectory("Reports/Combat/20261201-hud-interactions");
         var report = new { checks, tierSamples = tiers, campaigns, platform = "纯规则导航桩，非Unity/手机平衡结论" };
-        File.WriteAllText("Reports/Combat/20261201-wave-upgrade/domain-tests.json", JsonSerializer.Serialize(report, new JsonSerializerOptions { WriteIndented = true }));
+        File.WriteAllText("Reports/Combat/20261201-hud-interactions/domain-tests.json", JsonSerializer.Serialize(report, new JsonSerializerOptions { WriteIndented = true }));
         Console.WriteLine(JsonSerializer.Serialize(report));
     }
 }

@@ -18,22 +18,21 @@ namespace LittleGame.Client
         public Action Hold;
         public bool Circle;
         public int UnitId;
-        public Camera UiCamera;
 
         public Rect ScreenRect
         {
             get
             {
                 Rect.GetWorldCorners(CornerBuffer);
-                var bl = RectTransformUtility.WorldToScreenPoint(UiCamera, CornerBuffer[0]);
-                var tr = RectTransformUtility.WorldToScreenPoint(UiCamera, CornerBuffer[2]);
+                var bl = RectTransformUtility.WorldToScreenPoint(null, CornerBuffer[0]);
+                var tr = RectTransformUtility.WorldToScreenPoint(null, CornerBuffer[2]);
                 return UnityEngine.Rect.MinMaxRect(Mathf.Min(bl.x, tr.x), Mathf.Min(bl.y, tr.y), Mathf.Max(bl.x, tr.x), Mathf.Max(bl.y, tr.y));
             }
         }
 
         public bool Contains(Vector2 point)
         {
-            if (!RectTransformUtility.RectangleContainsScreenPoint(Rect, point, UiCamera)) return false;
+            if (!RectTransformUtility.RectangleContainsScreenPoint(Rect, point, null)) return false;
             if (!Circle) return true;
             var r = ScreenRect;
             return new Vector2((point.x - r.center.x) / (r.width * .5f), (point.y - r.center.y) / (r.height * .5f)).sqrMagnitude <= 1;
@@ -78,8 +77,7 @@ namespace LittleGame.Client
         private StatusPanel statusPanel;
         private BattleApplication app;
         private BattleView view;
-        private Camera uiCamera;
-        private RectTransform root, dynamic, fxLayer, footer;
+        private RectTransform root, dynamic, fxLayer;
         private RectTransform reserveDropZone;
         private Image reserveDropBg;
         private Sprite radialRingSprite;
@@ -127,14 +125,13 @@ namespace LittleGame.Client
         {
             app = application;
             view = sceneView;
-            uiCamera = sceneView.HudCamera;
             font = Resources.Load<Font>("GameFont");
             radialRingSprite = CreateRadialRingSprite();
             var shineShader = Shader.Find("LittleGame/UI/SlotShine") ?? Resources.Load<Shader>("Shaders/UiSlotShine");
             if (shineShader != null) slotShineMat = new Material(shineShader);
 
             // 由 ModuleWindow 所在的分层根 Canvas 统一缩放和排序，避免嵌套根 Canvas 把 UI 缩成一团。
-            AOTUiRoot.Instance.BindCamera(uiCamera);
+            AOTUiRoot.Instance.BindCamera(null);
             var host = (RectTransform)transform;
             host.anchorMin = Vector2.zero;
             host.anchorMax = Vector2.one;
@@ -152,12 +149,10 @@ namespace LittleGame.Client
             root.anchorMin = new Vector2(safe.xMin / Screen.width, safe.yMin / Screen.height);
             root.anchorMax = new Vector2(safe.xMax / Screen.width, safe.yMax / Screen.height);
 
-            Panel(root, "Header", new Rect(0, HeaderBottom, 1, 1 - HeaderBottom), new Color(.105f, .09f, .16f));
-            footer = Panel(root, "Footer", new Rect(0, 0, 1, .325f), Color.white);
-            CombatUiSkin.Decorate(footer, "Panel", Color.white, true, 3);
+            header = Panel(root, "Header", new Rect(.012f, HeaderBottom, .976f, .996f - HeaderBottom), Navy);
+            Skin(header, Surface.Navy);
+            reserveDropZone = Panel(root, "ReserveDropZone", ReserveArea, new Color(0.28f, 0.85f, 0.65f, 0f));
 
-            reserveDropZone = Panel(root, "ReserveDropZone", new Rect(.025f, .205f, .95f, .09f), new Color(0.28f, 0.85f, 0.65f, 0f));
-            reserveDropBg = reserveDropZone.GetComponent<Image>();
 
             statusPanel = new StatusPanel(this);
             statusPanel.InternalInit(window, Panel(root, "StatusPanel", new Rect(0, 0, 1, 1), Color.clear));
@@ -193,7 +188,14 @@ namespace LittleGame.Client
         public bool IsPointInReserveArea(Vector2 screenPoint)
         {
             if (reserveDropZone == null) return false;
-            return RectTransformUtility.RectangleContainsScreenPoint(reserveDropZone, screenPoint, uiCamera);
+            return RectTransformUtility.RectangleContainsScreenPoint(reserveDropZone, screenPoint, null);
+        }
+
+        private object ReserveDropSnapshot()
+        {
+            if (reserveDropZone == null) return null;
+            var screen = RectTransformUtility.WorldToScreenPoint(null, reserveDropZone.TransformPoint(reserveDropZone.rect.center));
+            return new { x = screen.x / Screen.width, y = screen.y / Screen.height };
         }
 
         public void SetReserveDropHighlight(bool active)
@@ -214,7 +216,7 @@ namespace LittleGame.Client
             toastRoot.gameObject.SetActive(true);
             toastBg.color = isError
                 ? new Color(0.66f, 0.12f, 0.15f, 0.94f)
-                : new Color(0.14f, 0.13f, 0.25f, 0.92f);
+                : new Color(.045f, .085f, .135f, .92f);
             toastLabel.color = isError
                 ? new Color(1f, 0.92f, 0.92f)
                 : CombatUiSkin.Gold;
@@ -228,6 +230,7 @@ namespace LittleGame.Client
             using var performanceSample = PerformanceMarker.Auto();
             if (app == null) return;
             var s = app.Session;
+            ObserveHudLayout();
             TickFeedback(s);
 
             // 若离开准备阶段或发生重开，立即清理未播完的飞行动画并揭晓所有单位
@@ -338,12 +341,23 @@ namespace LittleGame.Client
             selected = Selected,
             modal = BlocksWorld,
             skin = CombatUiSkin.Snapshot(),
+            artwork = ArtworkSnapshot(),
+            rendering = new
+            {
+                canvasMode = AOTUiRoot.Instance.RootCanvas.renderMode.ToString(),
+                activeColorSpace = QualitySettings.activeColorSpace.ToString(),
+                sceneRenderScale = (UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline as UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset)?.renderScale,
+                sceneWidth = UnityEngine.Rendering.Universal.LittleGameOverlayOutput.WorldTargetSize.x,
+                sceneHeight = UnityEngine.Rendering.Universal.LittleGameOverlayOutput.WorldTargetSize.y,
+                gammaComposite = UnityEngine.Rendering.Universal.LittleGameOverlayOutput.CompositesInGamma,
+                drag = view.DragOverlay?.RenderingSnapshot()
+            },
             recruitment = RecruitmentViewSnapshot(),
             floatingTip = new { active = floatingTip != null, key = floatingTipKey },
-            victory = new { active = app.Session.Phase == RunPhase.WaveResult, remaining = app.Session.WaveVictoryRemaining, duration = app.Session.WaveVictoryDuration },
+            victory = new { active = app.Session.Phase == RunPhase.WaveResult && !app.Session.VictoryBuffering, buffering = app.Session.VictoryBuffering, delayRemaining = app.Session.WaveVictoryDelayRemaining, remaining = app.Session.WaveVictoryRemaining, duration = app.Session.WaveVictoryDuration },
             panels = statusPanel.Snapshot(),
             tip = new { text = toastText, isError = toastIsError, active = toastTimer > 0f },
-            reserveDropArea = reserveDropZone != null ? new { x = 0.5f, y = 0.25f } : null,
+            reserveDropArea = ReserveDropSnapshot(),
             recruitAnimating = app.Session.RecruitBusy,
             buttons = targets.Select(t =>
             {

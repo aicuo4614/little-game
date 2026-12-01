@@ -1,5 +1,47 @@
 # 美术资源来源与单位选型
 
+## 2026年12月1日 非人形英雄与进化造型盘点
+
+- 用户要求完整考虑授权模型作英雄，扩充种族职业，关注海螺、稻草人三阶段。授权沿用本地PELibDemo与AutoClash，不再反复索取同一包；付费外部缺口先给具体候选，由用户决定/提供。
+- 只读核对PELibDemo Cute Series八家族24份角色prefab及各自动作，Shell/Spike/Hermit King、Practice/Target/Training Dummy等可作一至三星候选；原始路径、prefab SHA256和动作文件名保存于 Reports/Design/20261201-unit-roster/source-inventory.json。AutoClash同名包不重复计数。每条链建议算一个可招募身份；现有敌方使用高阶外观不自动等于其游戏星级。
+- 新补充既有授权AutoClash内的准确入口：Assets/Assets/RPG Monster Wave Polyart、RPGMonsterWave02Polyart、Ghost Cute Series、Spook Cute Series、Spider King Cute Series。查到鼠刺客、蟹怪、眼魔、幽魂、黑骑士、植物、蜘蛛等prefab；Default与MaskTint不重复计数。Characters/BoneGuard没有prefab但有模型，不能标为现成可运行英雄。Zelda/Model为21模型，PELibDemo TinyHero ModularCharacters为24 prefab，仍需逐个画面对照。
+- 官方原作者产品说明和预览：https://www.meshtint.com/products/monsters-ultimate-pack-02-cute-series ，商店入口 https://assetstore.unity.com/packages/3d/characters/creatures/monsters-ultimate-pack-02-cute-series-179083 。用于与本地内容、三阶段分组核对，不购买重复包。包内进化PDF仅展示通用概念，截图中的Egg/Shade/Shadow不算本地Pack02新增角色。
+- 外部补缺候选为同作者 https://www.meshtint.com/collections/ultimate-packs-cute-series/products/monsters-ultimate-pack-01-cute-series （查询作者标价US$139.99，蝙蝠/幽灵/蜘蛛等，本地已有部分散件）；https://www.meshtint.com/collections/ultimate-packs-cute-series/products/monsters-ultimate-pack-03-cute-series （US$121.90，猫/狗/鼹鼠等）。价格为2026-12-01页面值，后续获取前复核；仅只读筛选，无下载、付款、账号操作或新增授权结论。作者合集 https://www.meshtint.com/collections/ultimate-packs-cute-series ，浏览到Pack05但不列当前补缺推荐。没有使用非官方转载下载。
+- 海族名称与全队魔抗参考：https://website-qa-zzq2.dragonest.com/zh-cn/charactor/detail/e52b47ad2e9 。仅用于机制比较，不照搬其百分比到本项目防御数值公式。
+- 汇总方案、24名候选、当前7人口限制、亡灵最后单位复活结算分析见 Docs/Design/2026-12-01-unit-roster-and-synergies.md。新增候选只做文件与机制分析，未迁入/运行验收，未改动外部源工程、运行CSV或构建手机。
+
+## 2026-12-01 人类羁绊机制只读参考
+
+### 同日补充：四职业羁绊
+
+- 用户进一步要求核对人类、战士、法师、刺客、射手全部五类。官网公开英雄库 https://website-qa-zzq2.dragonest.com/zh-cn/charactor ，对应潜行者与猎人；官网快照和2026社区资料数值不一致，不能宣称已核验当前游戏内完整数值。
+- 官网魔力之源：https://website-qa-zzq2.dragonest.com/zh-cn/charactor/detail/e52b47ad454 ，人族3/6档胜利存活获得经验书；回蓝是该棋子唤醒技能，页面列每2秒12法力。法师3/6/9档降低全敌魔抗40%/95%/105%，9档追加魔法伤害冻结。此为官网页面快照，非当前客户端确认。
+- 官网海盗船长：https://website-qa-zzq2.dragonest.com/zh-cn/charactor/detail/e52b47ad4ce ，战士3/6/9档战士护甲+8/+16/+20，9档按护甲反弹纯粹伤害；同样仅官网快照。
+- 官网幽影夜行者：https://website-qa-zzq2.dragonest.com/zh-cn/charactor/detail/e52b47ad1c8 ，潜行者3/6/9档普攻暴击概率15%/20%/30%，倍率3/4/5，首击强化；与后续公告不同。
+- 官网矮人火枪手：https://website-qa-zzq2.dragonest.com/zh-cn/charactor/detail/e52b47aca9f ，猎人3/6/9档基础攻击+35/+90/+180及必中，9档队友加攻和击退；与2026社区资料的减甲型猎人不同。
+- 较新第三方资料（页面标注2026-09-08）：https://autochesscommunity.com/en/wiki/heroes/pirate-captain 、https://autochesscommunity.com/en/wiki/heroes/the-source 、https://autochesscommunity.com/en/wiki/heroes/water-spirit 、https://autochesscommunity.com/en/wiki/heroes/dwarf-sniper 。分别记载战士低血护甲强化、法师额外法力特性、潜行者击杀再跳、猎人必中减甲与追击。只读对照，不作为本项目确认方案或当前客户端验收。
+
+- 用户要求参考多多自走棋，指定本项目人类羁绊向增加法力设计；方式、对象与数值未确认，未改代码或 CSV。
+- 多多自走棋运营答疑：https://www.taptap.cn/moment/36886135934291809 ，公开搜索索引记载人类羁绊经验书及突破人口等级上限；页面正文访问不完整，不作为当前完整档位数值依据。
+- 多多自走棋运营体验服公告：https://www.taptap.cn/moment/803693101771129600 ，人类[6]移除主客场判定，未提供完整人类效果。社区资料 https://autochesscommunity.com/en/wiki/heroes/the-source 将人类描述为3/6档经验收益，魔力之源则有独立回蓝技能；属于第三方资料，不能当作已在当前客户端核验。
+- 战歌竞技场「战歌学院」2019-10-22人类篇：https://www.taptap.cn/moment/15223674319668424 ，该历史说明列2人类全体每秒恢复5魔法值、4人类施法后25%刷新冷却并恢复100法力、6人类刷新率50%。这是战歌竞技场的历史版本资料，不是多多自走棋当前设定，也不是本项目已确认参数。
+- 所有来源仅供机制比较，未迁入文案、代码、美术或商标，未做外部游戏客户端实测。
+
+## 2026-12-01 UGUI Overlay 与半透明混合参考
+
+- 旧技术来源为已授权参考的 `F:/Git/kabu_mobile/demo/client-demo`，Unity `2022.3.62f3c1 (1623fc0bbb97)`。只读查看 `Assets/Scripts/AOT/Launcher/AOTFairyGUILauncher.cs`、`Assets/Scripts/client-shared/Rendering/Runtime/GammaUi/GammaUiCameraUtil.cs` 和本地 URP 的 `Runtime/KabuGammaUiOutput.cs`、`Runtime/Passes/FinalBlitPass.cs`。旧方案为 FairyGUI Stage / 相机绑定 UI 保持 Linear 场景，将最终世界颜色编码到屏幕尺寸的 RGBA8 UNorm 目标，在其上做 Gamma UI 混合并输出。该路线需要 Stage 注册、URP 补丁及匹配的 UI shader。本任务未复制旧代码或切换运行渲染路径。
+- 附加只读技术依据为 Unity [2022.3 Canvas](https://docs.unity3d.com/2022.3/Documentation/Manual/class-Canvas.html)、[URP 14 Render Scale](https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@14.0/manual/universalrp-asset.html)、[2022.3 Linear / Gamma 工作流](https://docs.unity3d.com/2022.3/Documentation/Manual/LinearRendering-LinearOrGammaWorkflow.html)。Screen Space Overlay 的屏幕分辨率与 Alpha 混合使用的颜色空间需要分别验证。当前项目源码用 Screen Space Camera / URP HudCamera，管线 Render Scale 配表为 1。本次无新资源下载和设备实测。
+
+
+## 2026-12-01 HUD双方案实际接入
+
+用户明确要求授权素材、生图两种方案都试。A继续复用已授权PELibDemo Fantasy RPG Component/Button/btn_rectangle_01_n_brown.png（KitBronze）、Frame/frame_itemframe_00_frame_gold.png（KitFrame）、Icon_ItemIcons_(Original)/icon_itemicon_moneybag.png（MoneyBag）；只读复制并保留图像，适配本项目Sprite九宫格。B使用内置OpenAI image_gen，以已认可hud-style-v2-concept.png作风格参考，分别生成空白GenBronze、中心透明GenFrame、空白GenSlot，作为真实UI部件接入CombatUI，文字/价格/头像不烘焙。没有引入外部模型、网络素材或新的第三方业务代码。三个生成图未用程序重新绘图/抠图；Sprite切片、密度和UGUI填色适配运行布局。源文件、完整哈希、导入边距与提示词见Reports/Design/20261201-hud-ab。Generated当前更接近概念图，但没有像素级还原或真机性能结论；两方案均在Unity实际截图和共用pointer操作，三种GameView尺寸验收后恢复540×960。详见Docs/Design/2026-12-01-hud-artwork-comparison.md。
+
+
+## 2026-12-01 战斗HUD整体概念图
+
+用户要求先分析整体UI并开始改版。来源为内置OpenAI image_gen（ui-mockup），参考本工程09-banner-ready.png与06-circle-open.png生成双状态设计图，保存在Reports/Design/20261201-hud-style/hud-style-v2-concept.png。仅作内部视觉方向参考，尚未用于Unity运行，未引入外部模型/贴图/代码或新增付费素材；图内文字和示例数据不能覆盖配表/确认玩法。正式实施仍优先复用已授权PELibDemo Sprite。生成提示词随报告保存，尚未作Unity或手机验证。
+
 ## 2026-12-01 开战战旗按钮
 
 用户要求自行找资源替换旧蓝色开战按钮。继续复用已授权PELibDemo Fantasy RPG：`Component/Label/label_ribbon_01_Demo.png` 红色卷边战旗与 `Component/Icon_ItemIcons_(Original)/icon_itemicon_battle.png` 交叉双剑，复制为CombatUI/BattleBanner、BattleSwords，新GUID，保留原始Sprite九宫格边距。未修改外部工程、无新增付费或网络依赖。精确路径、SHA256见 `Reports/Combat/20261201-wave-upgrade/battle-button-source.json`。Unity检查空军团暗态、上阵后可开战、标题字符实际生成、按下缩放、取消及松手真正开战；未验证手机。
@@ -301,3 +343,84 @@
 - 来源：Unity 2022.3 官方 https://docs.unity3d.com/cn/2022.3/Manual/unity-linker.html 与 https://docs.unity3d.com/cn/2022.3/Manual/ManagedCodeStripping.html；引擎模块边界补充 https://docs.unity.cn/Manual/managed-code-stripping-content.html 。本次只读查阅，不迁入外部代码、资源或付费依赖。
 - 用途：排查 Android 热更 DLL 加载时缺少 UnityEngine.AI.NavMeshData。主包显式引用 AI 类型，并通过项目维护的 link.xml 保留 AIModule 成员；不改生成目录的 HybridCLR link.xml。
 - 验证：首次构建安装后复现黑屏，证据位于 Reports/Mobile/20261130-174132；修复后结果与限制见 Reports/Mobile/20261130-build.md。
+
+## 2026-12-01 金币图标简化
+
+- 采用用户已授权 PELibDemo GUI PRO Kit Fantasy RPG 的 `Component/Icon_PictoIcons_(Original)/btn_icon_coin.png`，原始 54×54 透明单枚金币图形，原文件只读，复制为 `Assets/LittleGame/Resources/CombatUI/GoldCoin.png`；运行时使用金色 tint。替换顶部与招募钱包的复杂钱袋，调整安全留白及数字对齐。源路径和 SHA256 见 `Reports/Combat/20261201-gold-wallet/source.json`。
+
+
+## 2026年12月1日 每类六名与外形匹配补充
+
+用户确认每个种族和职业至少6名，形象必须匹配；升星换外观为可选，也可同模型小幅视觉缩放。用户附图C:/Users/1250c/AppData/Local/Temp/codex-clipboard-05b129d0-f3f0-4796-8b87-efdd7bce1b3d.png对应Toon RTS Elves预览，仅为骑士方向候选，未确认替换现有角色。
+
+既有授权来源新增核查入口为AutoClash/Assets/ModelNew、Assets/Model/BackupModel和PELibDemo/Assets/GameAsset/Prefab/Character。它们多为源模型的游戏装配，不重复计数。ModelNew/BoneGuard.prefab确实存在，补充此前只查Characters目录没有prefab的记录。Zelda/Model/people.jpg已实际查看；其他新本地模型仍需Unity逐个出图。
+
+外部主候选及官方入口：
+
+- Toon RTS Units Elves：https://assetstore.unity.com/packages/3d/characters/toon-rts-units-elves-132685 。英文商店查询US$30、v1.2、Unity6000.5。含步兵、枪兵、弓手、法师及骑乘方向，模块化装配不直接等于不同英雄数量。
+- Toon RTS Units Orcs：https://assetstore.unity.com/packages/3d/characters/toon-rts-units-orcs-78906 。英文页面US$25、v1.4、Unity6000.5，红袍法杖兽人作为法师候选。以上两包均需核对可得兼容版本，不升级当前工程迁就素材。作者入口：https://polygonblacksmith.wixsite.com/home 。
+- Meshtint Pack10：https://www.meshtint.com/products/monsters-ultimate-pack-10-cute-series ，作者US$129.99、Unity2022.3.7起。鱼、鲨鱼、章鱼、龟四家族三阶段仅算四个身份；现代护目镜/炮管等装配需筛选。角色与动作描述用于适配候选，不作为已导入结论。
+- Fish Man：https://www.meshtint.com/products/fish-man-cute-series ，US$14.90，持刀形象适合近战；不拿它充射手。Fish Merman具三叉戟投掷动作，可另选同家族的投掷射手外观。不能将两形态算两名角色。
+- Shark Pirate Humanoid：https://www.meshtint.com/collections/creatures/products/shark-pirate-humanoid-cute-series ，US$16.90。允许单模型后可固定步行形态，无需强制一星陆上游泳。与Pack10避免重复获取。
+- Pack03野兽来源沿用同日上文作者入口与US$121.90页面记录，猫、犬、鼹鼠各计一个家族。商品图的仙人掌和骷髅不计野兽。
+
+上述官方人物预览已实际查看，浏览器截图在Reports/Design/20261201-unit-roster/*-official-preview.png；不是本项目新增角色Unity截图。价格为2026-12-01页面查询值，地区币种可能不同，获取前复核。没有付款、下载外部包或新增授权结论。
+
+其他仅作比较的官方资源：https://infinitypbr.com/packs/low-poly-humans-elves-orcs （当前Unity6+，半兽人不直接当目标兽人）；https://assetstore.unity.com/packages/3d/characters/humanoids/fantasy/low-poly-characters-megapack-bundle-animated-308281 （人类/兽人模块化备选）；https://www.meshtint.com/products/monsters-ultimate-pack-09-cute-series 与 https://www.meshtint.com/collections/science-fiction/products/monsters-ultimate-pack-11-cute-pro-series （树人与自然精怪储备，未计精灵）；https://wiki.meshtint.com/ （进化分组参考）。写实高面数兽人、2D或圣诞精灵不纳入本轮候选；没有使用非官方转载下载。
+
+最新设计：Docs/Design/2026-12-01-expanded-unit-roster.md；机器清单：Reports/Design/20261201-unit-roster/expanded-roster.json。43个设计候选中28个定位本地模型、15个外部选型候选；稻草人、花仙、植物不再默认归精灵，仍为储备。未全部通过外观/动作验收，未修改运行CSV、新增模型接入或构建手机。
+
+
+## 2026年12月1日 四套角色包已提供
+
+用户提供E:/Art/plugins并要求开始接入分析，明确使用本项目Shader匹配当前管线。实际包为Toon RTS Units - Elves 1.1.unitypackage、Toon RTS Units - Orcs 1.3.1.unitypackage、子目录内Monsters Ultimate Pack 03 Cute Series v1.0.unitypackage和Monsters Ultimate Pack 10 Cute Pro Series1.0.unitypackage。获取状态由外部待提供改为本地源包已到；授权按本次用户提供用于本项目处理，原始包只读不修改。
+
+已顺序读取四包完整归档并记录SHA256、路径、材质属性与Rig meta：Reports/Design/20261201-unit-roster/downloaded-package-inventory.json。包内pathname附带换行00，分析器只取首行；后续提取需规范化并限制输出路径，不能直接使用原始pathname。四包未发现C#脚本，Prefab与动作/配件/配色仍须去重。
+
+角色使用既有Roco/Character、URP14.0.12、Linear和UnitToonOutline；Standard贴图、PBR Mask、表情与透明部件需要逐材质映射。素材内混有Humanoid、Generic等，不能沿用当前导入器无条件Generic转换。Pack10章鱼Face与海龟眼镜等存在特殊/透明材质，当前Roco主体为Opaque，须按实际试样决定最小兼容扩展。计划见Docs/Design/2026-12-01-unit-import-and-render-plan.md。
+
+本轮仅静态分析与计划，未导入角色、修改Shader或运行配表、构建手机。下载包版本不同于此前官网最新Unity6版本，不能直接套用之前的版本风险结论；仍需实际Unity导入核验。
+
+
+## 2026年12月1日 角色试样与Demo Cutout实查
+
+本条更新上文仅静态分析的状态：四个已授权用户提供包已提取105个依赖资产，生成七个隔离角色试样，不包含源演示场景和第三方脚本。原包保持只读；来源、GUID重映射、源与导入哈希见Reports/Design/20261201-unit-roster/trial-source-manifest.json与unity/imported-files.json。当前试样共8个转换材质，逐槽保留贴图、颜色和UV，保留原Humanoid/Generic导入类型，1024贴图上限。
+
+只读核对F:/Git/kabu_mobile/demo/client-demo-assets/Assets/Art/Shaders/Scene/Cutout.shader，实际Shader名Scene/Cutout；Roco共享注释提到Cutout，但本次该美术工程Assets未发现独立角色Cutout实现。已有Demo渲染授权适用，本项目据其透明裁切机制并复用本项目Roco光照增加Roco/CharacterCutout，不迁入场景Shader替换角色主体。源文件哈希见unity/demo-cutout-sources.json。四个渲染Pass同步裁切，17项Editor GPU像素检查通过；半透明玻璃与粒子仍需单独适配。
+
+实际Unity结果与取舍见Docs/Design/2026-12-01-character-render-trials.md。七个试样21张动作采样、骑士对照、正常第一波回归已完成，尚无新增角色正常招募、完整技能或手机验证。精灵重甲/骑乘仍为候选，不自动替换赤蔷骑士。
+
+
+## 2026年12月1日 升星外观与候选实图扩充
+
+继续使用已登记四个用户提供包，未新增购买或网络下载。隔离试样现22个形态，覆盖原15个新包候选及升星、替补对照；22形态不按22名计数。实际358MiB左右的359个依赖资产与meta共718文件，18个转换材质，最新来源与哈希仍在trial-source-manifest.json及unity/imported-files.json。新包66张动作采样，另外复拍已授权RPGTinyHeroWavePBR生成的Package_Unit/Low/Base/Archer作为H10人类射手替补，其源MC11/Body08/Hat05与既有KayKit Ranger不同；并未作为新招募身份接入。
+
+战犬DogPup/DogBark/DogBowwow、掘地兽Burrow/MoleRat/MoleRatKing各按一个家族审阅星级。木精灵步行与骑射建议同一身份升星，尚未确认合并；高等精灵头盔弓手E08保留次选，不把仅头部变化直接视为已验收独立角色。TitanTurtle即使去掉枪仍有明显科技装甲，本轮不推荐为奇幻海龟升星，普通Turtle仍可同模型使用。源包部件没有删除或修改。
+
+具体身份、种族职业计数条件、实图和未完成项见Docs/Design/2026-12-01-star-appearance-and-roster-review.md及expanded-roster.json/star-appearance-review.json。MCP调用共用试样菜单，Unity编译成功，Console四类均0；不是完整动作、实战技能、手机渲染或性能验收。原角色商店与属性技能配表未修改。
+
+用户关于升星感受的附图C:/Users/1250c/AppData/Local/Temp/codex-clipboard-58a81179-292b-42f1-aa96-ea71373a5496.png为本项目上一轮骑士渲染的局部参考，已原样归档Docs/Design/References/knight-star-user-reference.png；来源与SHA256见unity/expanded-review-validation.json。不是新增独立模型或第三方资产来源。
+
+## 2026-12-01 原28席本地候选隔离审阅补充
+
+沿用已授权AutoClash与PELibDemo，未新增外部来源，原工程只读。源模型、共用动作及依赖754项约539.5MiB位于Assets/LittleGame/Art/LocalRosterSources/20261201，源与目标SHA256及失效GUID见Reports/Design/20261201-unit-roster/local-source-manifest.json。新GUID隔离、保留Rig、剥离源业务MonoBehaviour；Roco审阅资产位于LocalRosterTrials，不注册正常角色。
+
+27席有可见模型，B03蝙蝠源网格/Avatar/动作引用失效。O02改拍同目录身体FBX与orc_mat，U08改拍同源SpecterMesh与PolyartDefault，原Prefab未修复。H05/H06/H07/H09暂用原Zelda/Mapping/PolyArtTex.TGA补嵌入材质缺失，映射未定案；H05～H09动作轴向未通过；U05仍为静态AnimatedMesh网格。S02三头蛇海族依据不足，O01/O03独立身份有重复风险。108张图含参考姿态及动作槽，不等于动作验收通过。详见Docs/Design/2026-12-01-local-roster-visual-review.md，未改运行玩法或构建手机。
+
+## 2026-12-01 角色补位与42席条件优化
+
+沿用原授权来源，没有采购或新网络来源。新包Pack03 Skeleton Mage、新兽人包ORC_Heavy_Infantry/ORC_Light_Infantry只读提取，补充清单Reports/Design/20261201-unit-roster/supplement-package-manifest.json共27项（含既有依赖复用），源版本仍Pack03 v1.0及Orcs1.3.1。另从AutoClash/Assets/Assets/Spider King Cute Series提取20项约14.6MiB到RosterSupplementSources/20261201，独立GUID、原Rig、去源业务脚本，无未解析GUID；清单supplement-local-manifest.json。Roco隔离采样图为新包3形态9张，蜘蛛4张参考/动作，未接正常商店、Timeline或实战。
+
+B07蜘蛛王建议野兽/刺客、U09角冠骨咒师建议亡灵/术士、O07斧盾重装建议兽人/骑士，名称/归属均未确认。兽人轻装和重装只作O07同身份可选装束，不各算一名。原43席、两个旧储备和旧条件方案保留；另有42席优化提案，具体人数与风险见Docs/Design/2026-12-01-roster-optimization-proposal.md。新增fly/crawl名称识别属于编辑器采样，不新增空军或爬行实战规则。初次fly识别异常留档，修正后重跑；最终Console及编译以roster-optimization-validation.json为准，不能外推手机或完整动画验收。
+
+## 2026-12-01 KayKit既有人类原配装备修复
+
+沿用已授权收藏室KayKit adventurers-free-2.0.zip（E:/Art/material-vault/libraries/kaykit/downloads），只读提取原Assets/fbx(unity)/的sword_1handed、shield_badge_color、bow_withString、staff、dagger五件FBX到UnitSources/KayKit/Equipment。来源入口、文件SHA256与原包SHA256见Reports/Design/20261201-unit-equipment/source-manifest.json；没有使用EXTRA/SOURCE内容或新增网络来源。
+
+按作者handslot.l/r给现有Knight/Ranger/Mage/Rogue补剑盾、弓、杖、匕首，复用各角色现有Roco材质；直接修UnitPackage四个Prefab，生成器同步。未改角色Rig、动作或绑点JSON。Ranger武器令整体包围盒增高4.9%，运行身体归一化排除Equipped_装备；MCP四人实测身体高度仍1.18。24张前后动作对照，正常购买/部署及前三波自然通过，有游侠箭矢命中；仅Editor，不是手机或完整技能/星级验收。MCP3.4.1/schema9兼容增加装备与归一缩放观察字段。详见Docs/Design/2026-12-01-human-equipment-repair.md；候选H05～H09等装配问题仍保留，未确认42席身份或新羁绊。
+
+## 2026-12-01 Zelda五名人类候选隔离修复
+
+沿用已授权AutoClash的Assets/Assets/Zelda，未新增外部来源，原模型/动画/武器/色板及提取副本均保持只读。20项实际使用资产的源/目标哈希核查见Reports/Design/20261201-zelda-candidates/source-validation.json；此前138份运行配表/绑点JSON/动画也未变。源五模型为Generic/NoAvatar，旧动作预览重复−90°轴向；仅派生ZeldaCandidateTrials撤去外层重复轴向并生成Generic Avatar，源Importer不改。
+
+原包Sword01/02、Shield01/02、Axe01、Wand01/02接动作控制节点；只在试样剔除UCX/UBX碰撞代理渲染，盾校准局部X90°。H08按Ally色板，其余按PolyArt；H05/H09可选FaceReadable仅拆面部三角形材质槽并从同源色板取暖棕格，源色板、顶点、UV、权重、bindpose、索引集合不改，原深棕版本保留。这是可读性提案，非作者原色修复或用户已选肤色。五人各有3类动作图，另Walk/Attack起始0.6s连续Animator.Update共70检查/40帧，非完整动作/技能/逐星级/实战验收。详见Docs/Design/2026-12-01-zelda-candidate-repair.md；未改运行商店或构建手机。

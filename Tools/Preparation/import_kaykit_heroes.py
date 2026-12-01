@@ -29,6 +29,9 @@ def extract(archive, directory, match_path, names):
 
 
 extract("adventurers-free-2.0.zip", "Adventurers", "/Characters/fbx/", ADVENTURERS)
+extract("adventurers-free-2.0.zip", "Equipment", "/Assets/fbx(unity)/", {
+    "sword_1handed.fbx", "shield_badge_color.fbx", "bow_withString.fbx", "staff.fbx", "dagger.fbx"
+})
 extract("skeletons-free-1.1.zip", "Skeletons", "/characters/fbx/", SKELETONS)
 extract("skeletons-free-1.1.zip", "Skeletons", "/assets/fbx(unity)/", {"Skeleton_Crossbow.fbx", "Skeleton_Quiver.fbx"})
 extract("character-animations-free-1.1.zip", "Animation", "/Animations/fbx/Rig_Medium/", ANIMATIONS)

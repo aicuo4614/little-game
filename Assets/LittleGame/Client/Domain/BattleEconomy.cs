@@ -19,8 +19,8 @@ namespace LittleGame.Combat
             Values = Rows(read("economy"), 2).ToDictionary(r => r[0], r => Int(r[1]));
             Heroes = Rows(read("recruitment"), 3).ToDictionary(r => r[0], r => new RecruitDefinition { HeroId = r[0], Tier = Int(r[1]), Price = Int(r[2]) });
             Population = Rows(read("population"), 5).ToDictionary(r => Int(r[0]), r => new PopulationDefinition { Level = Int(r[0]), Experience = Int(r[1]), Odds = r.Skip(2).Select(Int).ToArray() });
-            string[] keys = { "InitialGold", "WaveGold", "BossBonus", "RefreshCost", "ExperienceCost", "ExperienceAmount", "InitialPopulation", "PopulationLimit", "RevealMilliseconds", "WaveVictoryMilliseconds" };
-            if (keys.Any(k => !Values.ContainsKey(k)) || this["RefreshCost"] < 1 || this["ExperienceCost"] < 1 || this["ExperienceAmount"] < 1 || this["WaveVictoryMilliseconds"] < 1 || this["WaveVictoryMilliseconds"] > 30000 || this["RevealMilliseconds"] < 1 || this["PopulationLimit"] > 10 || this["InitialPopulation"] < 1 || this["InitialPopulation"] > this["PopulationLimit"])
+            string[] keys = { "InitialGold", "WaveGold", "BossBonus", "RefreshCost", "ExperienceCost", "ExperienceAmount", "InitialPopulation", "PopulationLimit", "RevealMilliseconds", "WaveVictoryMilliseconds", "WaveVictoryDelayMilliseconds" };
+            if (keys.Any(k => !Values.ContainsKey(k)) || this["RefreshCost"] < 1 || this["ExperienceCost"] < 1 || this["ExperienceAmount"] < 1 || this["WaveVictoryDelayMilliseconds"] > 30000 || this["WaveVictoryMilliseconds"] < 1 || this["WaveVictoryMilliseconds"] > 30000 || this["RevealMilliseconds"] < 1 || this["PopulationLimit"] > 10 || this["InitialPopulation"] < 1 || this["InitialPopulation"] > this["PopulationLimit"])
                 throw new InvalidDataException("经济配置缺失或范围无效");
             if (!units.Where(u => u.Grade == UnitGrade.Hero).Select(u => u.Id).OrderBy(x => x).SequenceEqual(Heroes.Keys.OrderBy(x => x)) || Heroes.Values.Any(h => h.Price < 1 || h.Tier < 1 || h.Tier > 3)) throw new InvalidDataException("英雄费用/品质表无效");
             for (int level = 1; level <= 10; level++)
@@ -40,6 +40,11 @@ namespace LittleGame.Combat
         private readonly string[] recruitOffers = new string[3];
         public float WaveVictoryDuration => Economy["WaveVictoryMilliseconds"] / 1000f;
         public float WaveVictoryRemaining { get; private set; }
+        public float WaveVictoryDelay => Economy["WaveVictoryDelayMilliseconds"] / 1000f;
+        public float WaveVictoryDelayRemaining { get; private set; }
+        public bool VictoryActionsPending { get; set; }
+        public bool VictoryBuffering => Phase == RunPhase.WaveResult && (WaveVictoryDelayRemaining > 0f || VictoryActionsPending);
+        public bool CanUseRecruitment => Phase != RunPhase.Won && Phase != RunPhase.Lost;
         public int Gold { get; private set; }
         public int ShopRevision { get; private set; }
         public int FreeRecruitRefreshes { get; private set; }
@@ -70,8 +75,18 @@ namespace LittleGame.Combat
         public void AdvancePreparation(float seconds)
         {
             if (float.IsNaN(seconds) || float.IsInfinity(seconds) || seconds < 0 || seconds > 60) throw new ArgumentOutOfRangeException(nameof(seconds));
+            if (RecruitBusy)
+            {
+                RecruitRevealRemaining = Math.Max(0f, RecruitRevealRemaining - seconds);
+                if (!RecruitBusy) Emit("shop_revealed", "招募英雄揭晓完成");
+            }
             if (Phase == RunPhase.WaveResult)
             {
+                if (VictoryBuffering)
+                {
+                    WaveVictoryDelayRemaining = Math.Max(0f, WaveVictoryDelayRemaining - seconds);
+                    return;
+                }
                 WaveVictoryRemaining = Math.Max(0f, WaveVictoryRemaining - seconds);
                 if (WaveVictoryRemaining <= 0f)
                 {
@@ -80,9 +95,7 @@ namespace LittleGame.Combat
                 }
                 return;
             }
-            if (Phase != RunPhase.Preparation || !RecruitBusy) return;
-            RecruitRevealRemaining = Math.Max(0f, RecruitRevealRemaining - seconds);
-            if (!RecruitBusy) Emit("shop_revealed", "招募英雄揭晓完成");
+
         }
 
         private CommandResult RefreshRecruitment()

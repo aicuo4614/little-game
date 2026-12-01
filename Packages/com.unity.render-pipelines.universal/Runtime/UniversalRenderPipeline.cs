@@ -311,7 +311,9 @@ namespace UnityEngine.Rendering.Universal
 
             // When HDR is active we render UI overlay per camera as we want all UI to be calibrated to white paper inside a single pass
             // for performance reasons otherwise we render UI overlay after all camera
-            SupportedRenderingFeatures.active.rendersUIOverlay = HDROutputForAnyDisplayIsActive();
+            bool hdrOverlay = HDROutputForAnyDisplayIsActive();
+            LittleGameOverlayOutput.OwnsCurrentRenderCall = !hdrOverlay && !useRenderGraph && LittleGameOverlayOutput.OwnsOverlay(cameras);
+            SupportedRenderingFeatures.active.rendersUIOverlay = hdrOverlay || LittleGameOverlayOutput.OwnsCurrentRenderCall;
 
             // TODO: Would be better to add Profiling name hooks into RenderPipelineManager.
             // C#8 feature, only in >= 2020.2

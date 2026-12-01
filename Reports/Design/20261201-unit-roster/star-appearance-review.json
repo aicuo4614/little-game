@@ -1,0 +1,197 @@
+{
+  "schema": "little-game.star-appearance-review/v1",
+  "status": "proposal_not_runtime_config",
+  "confirmedDirection": "部分角色可用步行到骑乘、进化等变化表现升星；也可所有星级同模型。",
+  "identityRule": "同一身份的模型、配色、Root/InPlace和星级变体只计一名。",
+  "families": [
+    {
+      "id": "high_elf_knight",
+      "candidateIds": [
+        "E02"
+      ],
+      "trialForms": [
+        "ElfShield",
+        "ElfCavalry"
+      ],
+      "proposal": {
+        "oneStar": "ElfShield",
+        "twoStar": "ElfShield",
+        "threeStar": "ElfCavalry"
+      },
+      "assignmentStatus": "not_confirmed",
+      "notes": "二星可微调体型；一到三星的具体映射待定。不可自动替换人类赤蔷骑士。 此金甲步行试样不是原E01暗甲盾卫；E01与金甲使用不同头盔和肩甲网格。"
+    },
+    {
+      "id": "wood_elf_archer",
+      "candidateIds": [
+        "E04",
+        "E05"
+      ],
+      "trialForms": [
+        "ElfArcher",
+        "ElfMountedArcher"
+      ],
+      "assignmentStatus": "identity_review_required",
+      "notes": "可做同一射手的步行/骑射升星；若合并，少一个精灵和一个射手，需补独立身份。当前不自动合并。"
+    },
+    {
+      "id": "dog",
+      "candidateIds": [
+        "B05"
+      ],
+      "trialForms": [
+        "DogPup",
+        "DogBark",
+        "DogBowwow"
+      ],
+      "proposal": {
+        "oneStar": "DogPup",
+        "twoStar": "DogBark",
+        "threeStar": "DogBowwow"
+      },
+      "assignmentStatus": "not_confirmed",
+      "notes": "三形态仍只计一名战犬；动作和脚底、体型要分别校准。"
+    },
+    {
+      "id": "burrow",
+      "candidateIds": [
+        "B06"
+      ],
+      "trialForms": [
+        "Burrow",
+        "MoleRat",
+        "MoleRatKing"
+      ],
+      "proposal": {
+        "oneStar": "Burrow",
+        "twoStar": "MoleRat",
+        "threeStar": "MoleRatKing"
+      },
+      "assignmentStatus": "not_confirmed",
+      "notes": "确认各阶段仍能体现同一个掘地突袭角色，不强求从最幼体开始。"
+    },
+    {
+      "id": "fish_thrower",
+      "candidateIds": [
+        "S05"
+      ],
+      "trialForms": [
+        "FishMerman"
+      ],
+      "proposal": {
+        "oneStar": "FishMerman",
+        "twoStar": "FishMerman",
+        "threeStar": "FishMerman"
+      },
+      "assignmentStatus": "not_confirmed",
+      "notes": "优先保证三叉戟投掷射手身份，不强行使用没有手持武器的鱼幼体。"
+    },
+    {
+      "id": "turtle",
+      "candidateIds": [
+        "S04"
+      ],
+      "trialForms": [
+        "Turtle",
+        "TitanTurtle"
+      ],
+      "assignmentStatus": "style_review_required",
+      "notes": "不能为了凑三阶段接受现代枪械/科技装束；可同模型，或淘汰不适合形态。",
+      "styleReview": "TitanTurtle科技装甲不推荐；普通Turtle保留候选，同模型可覆盖各星级。"
+    },
+    {
+      "id": "orc_infantry_reserve",
+      "candidateIds": [
+        "O07"
+      ],
+      "trialForms": [
+        "OrcLightReserve",
+        "OrcHeavyReserve"
+      ],
+      "assignmentStatus": "not_confirmed",
+      "identityCount": 1,
+      "notes": "轻装/重装脸、发式和盾斧主题连续，本轮只作一名兽人的外观家族；可以同模型各星，也可升星换装，未指定星级，不各计一名。"
+    }
+  ],
+  "conditionalCountChanges": [
+    {
+      "condition": "Only merge E04 and E05 as one archer identity",
+      "total": 42,
+      "races": {
+        "精灵": 6
+      },
+      "jobs": {
+        "射手": 5
+      },
+      "newGaps": {
+        "射手": 1
+      },
+      "status": "proposed_not_approved"
+    },
+    {
+      "condition": "Merge E04/E05 and add H10 existing human archer as a distinct new hero proposal",
+      "total": 43,
+      "races": {
+        "人类": 10,
+        "亡灵": 8,
+        "精灵": 6,
+        "海族": 7,
+        "野兽": 6,
+        "兽人": 6
+      },
+      "jobs": {
+        "骑士": 6,
+        "战士": 11,
+        "射手": 6,
+        "法师": 7,
+        "刺客": 6,
+        "术士": 7
+      },
+      "newGaps": {},
+      "status": "proposed_not_approved",
+      "allIdentitiesAccepted": false
+    },
+    {
+      "id": "visual_review_optimized_42",
+      "condition": "E04/E05按一名升星外观并补H10；S02归属待定、B03源失效暂不纳入；B07补野兽刺客；U09替U08术士位；O07替O03并列入兽人骑士；轻重装只计一名。",
+      "total": 42,
+      "races": {
+        "人类": 10,
+        "亡灵": 8,
+        "精灵": 6,
+        "海族": 6,
+        "野兽": 6,
+        "兽人": 6
+      },
+      "jobs": {
+        "骑士": 7,
+        "射手": 6,
+        "法师": 7,
+        "刺客": 6,
+        "战士": 10,
+        "术士": 6
+      },
+      "excludedPrimaryIds": [
+        "E05",
+        "S02",
+        "B03",
+        "O03",
+        "U08"
+      ],
+      "includedReserveIds": [
+        "H10",
+        "B07",
+        "U09",
+        "O07"
+      ],
+      "newGaps": {},
+      "status": "proposed_not_approved",
+      "allIdentitiesAccepted": false
+    }
+  ],
+  "reserves": {
+    "preferred": "H10",
+    "secondary": "E08",
+    "notes": "H10已有独立人类模型；E08共用身体但头盔不同，区分度待审。都未作为新角色加入商店。"
+  }
+}

@@ -104,6 +104,7 @@ namespace UnityEngine.Rendering.Universal
 
         // Blit to screen or color frontbuffer at the end
         bool m_ResolveToScreen;
+        RTHandle m_GammaFinalTarget;
 
         // Renderer is using swapbuffer system
         bool m_UseSwapBuffer;
@@ -247,9 +248,10 @@ namespace UnityEngine.Rendering.Universal
         /// <param name="source"></param>
         /// <param name="useSwapBuffer"></param>
         /// <param name="enableColorEncoding"></param>
-        public void SetupFinalPass(in RTHandle source, bool useSwapBuffer = false, bool enableColorEncoding = true)
+        public void SetupFinalPass(in RTHandle source, bool useSwapBuffer = false, bool enableColorEncoding = true, RTHandle gammaTarget = null)
         {
             m_Source = source;
+            m_GammaFinalTarget = gammaTarget;
             m_Destination = k_CameraTarget;
             m_IsFinalPass = true;
             m_HasFinalPass = false;
@@ -1356,7 +1358,7 @@ namespace UnityEngine.Rendering.Universal
             SetupGrain(ref cameraData, material);
             SetupDithering(ref cameraData, material);
 
-            if (RequireSRGBConversionBlitToBackBuffer(ref cameraData))
+            if (m_GammaFinalTarget != null || RequireSRGBConversionBlitToBackBuffer(ref cameraData))
                 material.EnableKeyword(ShaderKeywordStrings.LinearToSRGBConversion);
 
             HDROutputUtils.Operation hdrOperations = HDROutputUtils.Operation.None;
@@ -1534,7 +1536,12 @@ namespace UnityEngine.Rendering.Universal
 
             var cameraTarget = RenderingUtils.GetCameraTargetIdentifier(ref renderingData);
 
-            if (resolveToDebugScreen)
+            if (m_GammaFinalTarget != null)
+            {
+                Blitter.BlitCameraTexture(cmd, sourceTex, m_GammaFinalTarget, RenderBufferLoadAction.DontCare,
+                    RenderBufferStoreAction.Store, material, 0);
+            }
+            else if (resolveToDebugScreen)
             {
                 // Blit to the debugger texture instead of the camera target
                 Blitter.BlitCameraTexture(cmd, sourceTex, debugHandler.DebugScreenColorHandle, RenderBufferLoadAction.Load, RenderBufferStoreAction.Store, material, 0);

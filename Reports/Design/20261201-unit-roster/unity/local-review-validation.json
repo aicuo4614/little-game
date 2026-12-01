@@ -1,0 +1,150 @@
+{
+  "scope": "static evidence integrity; not animation or gameplay acceptance",
+  "assessedCandidates": 28,
+  "visibleCandidates": 27,
+  "failedSource": [
+    "B03"
+  ],
+  "validEvidenceImages": 108,
+  "allImageFilesExist": true,
+  "allIdentitiesAccepted": false,
+  "runtimeDefinitionsChanged": false,
+  "sourceAssets": 754,
+  "sourceBytes": 565669408,
+  "conditionalCounts": [
+    {
+      "condition": "原43席提案；未全部通过",
+      "status": "analysis_only_not_approved",
+      "total": 43,
+      "races": {
+        "人类": 9,
+        "亡灵": 8,
+        "精灵": 7,
+        "海族": 7,
+        "野兽": 6,
+        "兽人": 6
+      },
+      "jobs": {
+        "骑士": 6,
+        "射手": 6,
+        "法师": 7,
+        "刺客": 6,
+        "战士": 11,
+        "术士": 7
+      },
+      "gaps": {
+        "races": {},
+        "jobs": {}
+      }
+    },
+    {
+      "condition": "暂排除S02海族归属不明与B03缺网格两席",
+      "status": "analysis_only_not_approved",
+      "total": 41,
+      "races": {
+        "人类": 9,
+        "亡灵": 8,
+        "精灵": 7,
+        "海族": 6,
+        "野兽": 5,
+        "兽人": 6
+      },
+      "jobs": {
+        "骑士": 6,
+        "射手": 6,
+        "法师": 7,
+        "刺客": 5,
+        "战士": 11,
+        "术士": 6
+      },
+      "gaps": {
+        "races": {
+          "野兽": 1
+        },
+        "jobs": {
+          "刺客": 1
+        }
+      }
+    },
+    {
+      "condition": "再假设O01/O03只能保留一个独立身份",
+      "status": "analysis_only_not_approved",
+      "total": 40,
+      "races": {
+        "人类": 9,
+        "亡灵": 8,
+        "精灵": 7,
+        "海族": 6,
+        "野兽": 5,
+        "兽人": 5
+      },
+      "jobs": {
+        "骑士": 6,
+        "射手": 6,
+        "法师": 7,
+        "刺客": 5,
+        "战士": 10,
+        "术士": 6
+      },
+      "gaps": {
+        "races": {
+          "野兽": 1,
+          "兽人": 1
+        },
+        "jobs": {
+          "刺客": 1
+        }
+      }
+    },
+    {
+      "condition": "再假设U08改为战士（尚未决定）",
+      "status": "analysis_only_not_approved",
+      "total": 40,
+      "races": {
+        "人类": 9,
+        "亡灵": 8,
+        "精灵": 7,
+        "海族": 6,
+        "野兽": 5,
+        "兽人": 5
+      },
+      "jobs": {
+        "骑士": 6,
+        "射手": 6,
+        "法师": 7,
+        "刺客": 5,
+        "战士": 11,
+        "术士": 5
+      },
+      "gaps": {
+        "races": {
+          "野兽": 1,
+          "兽人": 1
+        },
+        "jobs": {
+          "刺客": 1,
+          "术士": 1
+        }
+      }
+    }
+  ],
+  "sourceHashesUnchanged": true,
+  "targetAssetDifferencesAfterUnityImport": [
+    {
+      "path": "Assets/LittleGame/Art/LocalRosterSources/20261201/pelib/Art/3D/Monsters Ultimate Pack 02 Cute Series/T/Werewolf Cute Series/Materials/Werewolf.mat",
+      "currentSha256": "e65c1149309f6f73af5fd668d1027a38a6476d1210905daaeeba1ffa7a331679",
+      "reason": "Unity material serialization upgrade adds m_Parent/m_ModifiedSerializedProperties/m_LockedProperties and Standard keywords _EMISSION/_SPECULARHIGHLIGHTS_OFF; external source unchanged"
+    }
+  ],
+  "compileSucceeded": true,
+  "consoleCounts": {
+    "Error": 0,
+    "Exception": 0,
+    "Assert": 0,
+    "Warning": 0
+  },
+  "editorStopped": true,
+  "combatSceneDirty": false,
+  "markdownLinksChecked": 30,
+  "missingMarkdownLinks": []
+}

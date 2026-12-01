@@ -120,6 +120,7 @@ namespace UnityEngine.Rendering.Universal
 #endif
         DrawScreenSpaceUIPass m_DrawOffscreenUIPass;
         DrawScreenSpaceUIPass m_DrawOverlayUIPass;
+        LittleGameOverlayPass m_LittleGameOverlayPass;
 
         internal RenderTargetBufferSystem m_ColorBufferSystem;
 
@@ -308,6 +309,7 @@ namespace UnityEngine.Rendering.Universal
 
             m_DrawOffscreenUIPass = new DrawScreenSpaceUIPass(RenderPassEvent.BeforeRenderingPostProcessing, true);
             m_DrawOverlayUIPass = new DrawScreenSpaceUIPass(RenderPassEvent.AfterRendering + k_AfterFinalBlitPassQueueOffset, false); // after m_FinalBlitPass
+            m_LittleGameOverlayPass = new LittleGameOverlayPass(RenderPassEvent.AfterRendering + k_AfterFinalBlitPassQueueOffset, m_BlitMaterial);
 
             {
                 var postProcessParams = PostProcessParams.Create();
@@ -363,6 +365,7 @@ namespace UnityEngine.Rendering.Universal
             m_FinalBlitPass?.Dispose();
             m_DrawOffscreenUIPass?.Dispose();
             m_DrawOverlayUIPass?.Dispose();
+            m_LittleGameOverlayPass?.Dispose();
 
             m_XRTargetHandleAlias?.Release();
 
@@ -734,7 +737,13 @@ namespace UnityEngine.Rendering.Universal
             }
 
 
-            createColorTexture |= RequiresIntermediateColorTexture(ref cameraData);
+            bool gammaOverlay = LittleGameOverlayOutput.UsesGamma(cameraData) && cameraData.resolveFinalTarget;
+            createColorTexture |= gammaOverlay || RequiresIntermediateColorTexture(ref cameraData);
+            if (LittleGameOverlayOutput.IsRegistered(cameraData.camera))
+            {
+                LittleGameOverlayOutput.CompositesInGamma = gammaOverlay;
+                LittleGameOverlayOutput.WorldTargetSize = new Vector2Int(cameraTargetDescriptor.width, cameraTargetDescriptor.height);
+            }
             createColorTexture |= renderPassInputs.requiresColorTexture;
             createColorTexture |= renderPassInputs.requiresColorTextureCreated;
             createColorTexture &= !isPreviewCamera;
@@ -1220,6 +1229,7 @@ namespace UnityEngine.Rendering.Universal
             EnqueuePass(m_OnRenderObjectCallbackPass);
 
             bool shouldRenderUI = cameraData.rendersOverlayUI;
+            RTHandle gammaTarget = gammaOverlay ? m_LittleGameOverlayPass.Setup(cameraData) : null;
             bool outputToHDR = cameraData.isHDROutputActive;
             if (shouldRenderUI && outputToHDR)
             {
@@ -1242,7 +1252,7 @@ namespace UnityEngine.Rendering.Universal
 
             // When post-processing is enabled we can use the stack to resolve rendering to camera target (screen or RT).
             // However when there are render passes executing after post we avoid resolving to screen so rendering continues (before sRGBConversion etc)
-            bool resolvePostProcessingToCameraTarget = !hasCaptureActions && !hasPassesAfterPostProcessing && !applyFinalPostProcessing;
+            bool resolvePostProcessingToCameraTarget = !gammaOverlay && !hasCaptureActions && !hasPassesAfterPostProcessing && !applyFinalPostProcessing;
             bool needsColorEncoding = DebugHandler == null || !DebugHandler.HDRDebugViewIsActive(ref cameraData);
 
             if (applyPostProcessing)
@@ -1269,7 +1279,7 @@ namespace UnityEngine.Rendering.Universal
                 // Do FXAA or any other final post-processing effect that might need to run after AA.
                 if (applyFinalPostProcessing)
                 {
-                    finalPostProcessPass.SetupFinalPass(sourceForFinalPass, true, needsColorEncoding);
+                    finalPostProcessPass.SetupFinalPass(sourceForFinalPass, true, needsColorEncoding, gammaTarget);
                     EnqueuePass(finalPostProcessPass);
                 }
 
@@ -1284,21 +1294,21 @@ namespace UnityEngine.Rendering.Universal
                     // final PP always blit to camera target
                     applyFinalPostProcessing ||
                     // no final PP but we have PP stack. In that case it blit unless there are render pass after PP
-                    (applyPostProcessing && !hasPassesAfterPostProcessing && !hasCaptureActions) ||
+                    (applyPostProcessing && resolvePostProcessingToCameraTarget) ||
                     // offscreen camera rendering to a texture, we don't need a blit pass to resolve to screen
                     m_ActiveCameraColorAttachment.nameID == m_XRTargetHandleAlias.nameID;
 
                 // We need final blit to resolve to screen
                 if (!cameraTargetResolved)
                 {
-                    m_FinalBlitPass.Setup(cameraTargetDescriptor, sourceForFinalPass);
+                    m_FinalBlitPass.Setup(cameraTargetDescriptor, sourceForFinalPass, gammaTarget);
                     EnqueuePass(m_FinalBlitPass);
                 }
 
-                if (shouldRenderUI && !outputToHDR)
-                {
+                if (gammaOverlay)
+                    EnqueuePass(m_LittleGameOverlayPass);
+                else if (shouldRenderUI && !outputToHDR)
                     EnqueuePass(m_DrawOverlayUIPass);
-                }
 
 #if ENABLE_VR && ENABLE_XR_MODULE
                 if (cameraData.xr.enabled)

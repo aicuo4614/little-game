@@ -247,7 +247,7 @@ namespace LittleGame.Client
                 r.shadowCastingMode = ShadowCastingMode.On;
                 r.receiveShadows = true;
             }
-            foreach (var c in go.GetComponentsInChildren<Collider>()) Destroy(c);
+            foreach (var c in go.GetComponentsInChildren<Collider>()) DestroyGenerated(c);
             modelInstances++;
             return t;
         }
@@ -260,7 +260,7 @@ namespace LittleGame.Client
             go.transform.localPosition = position;
             go.transform.localScale = size;
             go.GetComponent<Renderer>().sharedMaterial = material;
-            Destroy(go.GetComponent<Collider>());
+            DestroyGenerated(go.GetComponent<Collider>());
             return go;
         }
         /// <summary>将滚动 Chunk 内的数百个静态子模型按材质合并为极少网格，大幅削减移动端 DrawCall 与阴影开销。</summary>
@@ -294,7 +294,7 @@ namespace LittleGame.Client
             for (int i = 0; i < chunkRoot.childCount; i++)
                 toDestroy.Add(chunkRoot.GetChild(i).gameObject);
             for (int i = 0; i < toDestroy.Count; i++)
-                Destroy(toDestroy[i]);
+                DestroyGenerated(toDestroy[i]);
 
             int batchIdx = 0;
             foreach (var kv in byMat)
@@ -315,10 +315,17 @@ namespace LittleGame.Client
             }
         }
 
+        private static void DestroyGenerated(UnityEngine.Object value)
+        {
+            if (value == null) return;
+            if (Application.isPlaying) Destroy(value);
+            else DestroyImmediate(value);
+        }
+
         private void OnDestroy()
         {
-            foreach (var m in materials) Destroy(m);
-            foreach (var mesh in combinedMeshes) if (mesh != null) Destroy(mesh);
+            foreach (var m in materials) DestroyGenerated(m);
+            foreach (var mesh in combinedMeshes) if (mesh != null) DestroyGenerated(mesh);
             combinedMeshes.Clear();
         }
     }

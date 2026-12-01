@@ -66,6 +66,7 @@ namespace LittleGame.Client
             if (phase == "begin")
             {
                 Cancel();
+                hud.HideFloatingTip();
                 held = true;
                 start = point;
                 var hit = hud.Hit(point);
@@ -290,7 +291,6 @@ namespace LittleGame.Client
 
         private void ClearHoldState(bool keepGhost)
         {
-            hud?.HideFloatingTip();
             holdAction = null; holdTriggered = false;
             if (pressedVisual != null) pressedVisual.localScale = Vector3.one;
             pressedVisual = null;

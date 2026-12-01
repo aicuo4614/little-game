@@ -47,7 +47,7 @@ namespace LittleGame.Client.Battle
         public void SyncEnvironment(BattleSession session, bool paused, float deltaCamX, float camCurrentX, float dt, out bool marching)
         {
             float avgMoveSpeed = BattleDefinitions.FixedTroopMoveSpeed;
-            float scrollSpeed = paused || session.Phase == RunPhase.Lost || session.Phase == RunPhase.Won
+            float scrollSpeed = paused || session.VictoryBuffering || session.Phase == RunPhase.Lost || session.Phase == RunPhase.Won
                 ? 0f
                 : session.Phase == RunPhase.Preparation
                     ? (session.IsRegrouping ? avgMoveSpeed * 0.45f : avgMoveSpeed * 0.72f)

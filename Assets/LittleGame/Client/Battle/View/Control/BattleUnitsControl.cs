@@ -53,14 +53,14 @@ namespace LittleGame.Client.Battle
                     paused,
                     controlled: fighting && !t.Status.CanAttack(session.BattleTime),
                     star: t.Star,
-                    forceWalk: !fighting && (marching || t.NeedsRegroup) && !paused,
+                    forceWalk: !fighting && !session.VictoryBuffering && (marching || t.NeedsRegroup) && !paused,
                     movementSpeed: fighting ? Mathf.Sqrt(t.Vx * t.Vx + t.Vz * t.Vz) : -1f,
                     battleSpeed: battleSpeed,
                     manaRatio: t.Mana / BattleCombatant.MaxMana,
                     showMana: fighting);
             }
 
-            if (fighting)
+            if (fighting || session.VictoryBuffering)
             {
                 var enemies = session.Enemies;
                 for (int i = 0; i < enemies.Count; i++)
