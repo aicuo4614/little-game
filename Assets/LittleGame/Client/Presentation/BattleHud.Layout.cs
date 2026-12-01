@@ -44,7 +44,7 @@ namespace LittleGame.Client
                     Button("reward_" + r, BattleDefinitions.Name(r) + "\n" + BattleDefinitions.RewardDescription(r), new Rect(x, .36f, .30f, .22f), () => Submit(new BattleCommand { Kind = CommandKind.ChooseReward, Reward = r }));
                 }
             }
-            else
+            else if (s.Phase != RunPhase.WaveResult)
             {
                 Text(dynamic, s.Phase == RunPhase.Won ? "大捷！第一关远征全胜" : s.Phase == RunPhase.Lost ? "全军覆没 · 调整阵容再战" : "本波告捷 · 不回血，状态与冷却重置\n阵亡不复活 · 人口经验 +2", new Rect(.05f, .36f, .9f, .09f), 20, TextAnchor.MiddleCenter);
 

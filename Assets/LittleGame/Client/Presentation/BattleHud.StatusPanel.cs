@@ -17,6 +17,7 @@ namespace LittleGame.Client
             private readonly List<Image> waveOutlines = new List<Image>();
             private readonly List<Image> populationSlots = new List<Image>();
             private readonly List<HudTarget> panelTargets = new List<HudTarget>();
+            private readonly List<HudTarget> synergyTargets = new List<HudTarget>();
             private readonly List<RectTransform> synergyTiles = new List<RectTransform>();
             private readonly List<Image> synergyIcons = new List<Image>();
             private readonly List<Text> synergyCounts = new List<Text>();
@@ -85,6 +86,7 @@ namespace LittleGame.Client
                     var tile = hud.Panel(Root, "Synergy_" + i, new Rect(0, 0, .085f, .0478125f), Color.white);
                     CombatUiSkin.Decorate(tile, "CardBack", new Color(.20f, .17f, .26f));
                     synergyTiles.Add(tile);
+                    synergyTargets.Add(new HudTarget { Id = "synergy_" + i, Rect = tile, UiCamera = hud.uiCamera });
                     synergyIcons.Add(hud.Icon(tile, "Shield", new Rect(.25f, .51f, .5f, .43f)));
                     synergyCounts.Add(hud.Text(tile, "", new Rect(.05f, .15f, .9f, .38f), 11, TextAnchor.MiddleCenter, CombatUiSkin.Paper));
                     var dots = new Image[2];
@@ -133,7 +135,7 @@ namespace LittleGame.Client
                 population = popText.text
             };
 
-            public void RegisterTargets() { hud.targets.AddRange(panelTargets); }
+            public void RegisterTargets() { hud.targets.AddRange(panelTargets); hud.targets.AddRange(synergyTargets.Where(t => t.Rect.gameObject.activeSelf)); }
 
             public void Tick(BattleSession session)
             {
@@ -144,7 +146,7 @@ namespace LittleGame.Client
                 instructionRoot.gameObject.SetActive(preparation);
                 var selected = session.Troops.FirstOrDefault(t => t.Id == hud.Selected);
                 if (preparation && Time.unscaledTime >= nextRefresh)
-                    instruction.text = selected != null ? selected.Definition.Name + " · " + string.Join(" / ", selected.Definition.Skills.Take(selected.Star).Where(s => s != null).Select(s => s.Name)) : "拖动或双击候补上阵 · 场上三名同名同星自动升星";
+                    instruction.text = selected != null ? selected.Definition.Name + " · " + string.Join(" / ", selected.Definition.Skills.Take(selected.Star).Where(s => s != null).Select(s => s.Name)) : "拖动或双击候补上阵 · 场上与候补凑三名同名同星自动升星";
                 phaseLabel.text = preparation ? "" : session.Phase == RunPhase.Reward ? "远征奖励" : "";
                 reserveTitle.gameObject.SetActive(false);
                 if (preparation && Time.unscaledTime >= nextRefresh)
@@ -185,6 +187,8 @@ namespace LittleGame.Client
                     int next = thresholds.FirstOrDefault(n => n > count);
                     if (next == 0) next = thresholds.Last();
                     var tile = synergyTiles[visible];
+                    var race = group.Key.Item1; var job = group.Key.Item2;
+                    synergyTargets[visible].Hold = () => hud.ShowSynergyTip(race, job);
                     tile.gameObject.SetActive(true);
                     float tileHeight = .085f * Root.rect.width / Mathf.Max(1, Root.rect.height);
                     float top = HeaderBottom - visible / 4 * (tileHeight + .007f);
@@ -202,6 +206,8 @@ namespace LittleGame.Client
                     visible++;
                 }
                 for (int i = visible; i < synergyTiles.Count; i++) synergyTiles[i].gameObject.SetActive(false);
+                hud.targets.RemoveAll(t => t.Id.StartsWith("synergy_"));
+                hud.targets.AddRange(synergyTargets.Where(t => t.Rect.gameObject.activeSelf));
             }
 
             private void RefreshDamage(BattleSession session)

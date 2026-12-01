@@ -74,6 +74,7 @@ namespace LittleGame.Combat
             session.nextId = save.NextId; session.random.State = save.RandomState; session.Phase = save.Wave > BattleDefinitions.TotalWaves && save.Phase != RunPhase.Lost ? RunPhase.Won : save.Phase;
             if (session.Wave == BattleDefinitions.TotalWaves && (session.Phase == RunPhase.WaveResult || session.Phase == RunPhase.Reward))
                 session.Phase = RunPhase.Won;
+            session.WaveVictoryRemaining = session.Phase == RunPhase.WaveResult ? session.WaveVictoryDuration : 0f;
             session.Speed = save.Speed;
             session.Reels = (TroopKind[])save.Reels.Clone();
             session.rewards.AddRange(save.Rewards);

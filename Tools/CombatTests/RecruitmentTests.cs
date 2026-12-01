@@ -36,29 +36,66 @@ static class RecruitmentTests
         var merge = Restore(save);
         Do(merge, CommandKind.BuyRecruit, 0); Do(merge, CommandKind.BuyRecruit, 1);
         Check(merge.CanRecruitUpgrade("Knight") && merge.Troops.All(t => t.Star == 1), "招募第三名时提示可升星，前两名不自动合成");
+        merge.Troops[0].Hp = 37;
+        int hostId = merge.Troops[0].Id; float hx = merge.Troops[0].HomeX;
         Do(merge, CommandKind.BuyRecruit, 2);
-        Check(merge.Troops.Count == 3 && merge.Troops.Where(t => !t.Deployed).All(merge.CanMerge), "三名已收集，候补提示但不吞卡");
-        var ids = merge.Troops.Select(t => t.Id).ToArray(); merge.Troops[0].Hp = 37;
-        Check(!merge.Execute(new BattleCommand { Kind = CommandKind.Merge, UnitId = ids[0], OtherId = ids[1], ThirdId = ids[2] }).Accepted, "MCP合成不能绕过候补上阵");
-        merge.Execute(new BattleCommand { Kind = CommandKind.Deploy, UnitId = ids[1], Lane = 0, Row = 0 });
-        merge.Execute(new BattleCommand { Kind = CommandKind.Deploy, UnitId = ids[2], Lane = 2, Row = 0 });
-        Check(merge.Troops.Count == 1 && merge.Troops[0].Star == 2 && merge.Troops[0].Hp == 37, "场上三合一、宿主不回血");
+        Check(merge.Troops.Count == 1 && merge.Troops[0].Id == hostId && merge.Troops[0].Deployed && merge.Troops[0].HomeX == hx && merge.Troops[0].Star == 2 && merge.Troops[0].Hp == 37, "招募跨场上候补三合一、宿主站位生命保留");
         var u = merge.Troops[0];u.Mana = 95;u.Cooldown = 5;u.SkillReadyAt[0] = 90;u.Status.Apply(UnitStatus.Frozen, 1, 99);u.Buffs.Apply(UnitModifier.Shield, "test", 400, 99);
         int goldBefore = merge.Gold;
         typeof(BattleSession).GetMethod("FinishWave", BindingFlags.NonPublic | BindingFlags.Instance)!.Invoke(merge, null);
         Check(u.Hp == 37 && u.Mana == 0 && u.Cooldown == 0 && u.SkillReadyAt.All(t => t == 0) && u.Shield == 0 && !u.Status.Has(UnitStatus.Frozen, 0) && merge.Gold == goldBefore + 6, "波后残血、状态护盾冷却法力重置和补给金币");
-        Do(merge, CommandKind.NextWave);Check(u.Hp == 37 && merge.RecruitBusy && merge.RecruitOffers.All(h => h != null), "下一波新卡排、生命保留");
+        Check(!Do(merge, CommandKind.NextWave).Accepted, "胜利倒计时不能手动跳过");
+        merge.AdvancePreparation(merge.WaveVictoryDuration * .5f);
+        Check(merge.Phase == RunPhase.WaveResult, "胜利页保留配置时长");
+        merge.AdvancePreparation(merge.WaveVictoryDuration);
+        Check(merge.Phase == RunPhase.Preparation && merge.Wave == 2, "计时结束自动准备下一波");
+        Check(u.Hp == 37 && merge.RecruitBusy && merge.RecruitOffers.All(h => h != null), "下一波新卡排、生命保留");
         merge.AdvancePreparation(1);Check(Do(merge, CommandKind.StartWave).Accepted && u.Hp == 37, "开战不回血");
         Check(!Do(merge, CommandKind.BuyRecruit).Accepted && !Do(merge, CommandKind.RefreshRecruitment).Accepted && !Do(merge, CommandKind.BuyPopulationExperience).Accepted, "战斗禁止购买刷新买人口");
         var capacitySave = Fresh().Save(); capacitySave.Gold = 100; capacitySave.NextId = 8;
         capacitySave.RecruitOffers = new[] { "Knight", "Knight", "Knight" };
         capacitySave.Troops = Enumerable.Range(1, 7).Select(id => new SaveTroop { Id = id, HeroId = "Knight", Kind = TroopKind.Shield, Star = 1, Hp = 360, Lane = id == 1 ? 1 : -1, Row = id == 1 ? 0 : -1 }).ToList();
         var capacity = Restore(capacitySave);
-        Check(!Do(capacity, CommandKind.BuyRecruit).Accepted && capacity.Gold == 100 && capacity.RecruitOffers[0] == "Knight", "满候补不扣钱、不吞招募卡、不直接合成腾空间");
+        Check(Do(capacity, CommandKind.BuyRecruit).Accepted && capacity.Gold == 99 && capacity.Troops.Count(t => !t.Deployed) < 6, "满候补先合成腾空间再判断容量");
         capacitySave.Troops = capacitySave.Troops.Skip(1).Take(1).ToList();
         var reserveOnly = Restore(capacitySave);
         Do(reserveOnly, CommandKind.BuyRecruit);
         Check(reserveOnly.DeployedCount == 0 && reserveOnly.Troops.Count == 2, "场上空但已有候补时不自动上场新英雄");
+        // 满人口/满候补：仅招募本身凑齐第三张，不借助额外阵位。
+        var edge = Fresh().Save(); edge.Gold = 100; edge.MaxDeployed = 3; edge.NextId = 20;
+        edge.RecruitOffers = new[] { "Knight", "Knight", "Knight" };
+        edge.Troops = new List<SaveTroop> {
+            new SaveTroop { Id=1, HeroId="Knight", Star=1, Hp=37, Lane=1, Row=0 },
+            new SaveTroop { Id=2, HeroId="Ranger", Star=1, Hp=50, Lane=0, Row=1 },
+            new SaveTroop { Id=3, HeroId="Mage", Star=1, Hp=50, Lane=2, Row=1 },
+            new SaveTroop { Id=4, HeroId="Knight", Star=1, Hp=50, Lane=-1, Row=-1 }
+        };
+        var popFull = Restore(edge);
+        Check(popFull.DeployedCount == 3 && Do(popFull, CommandKind.BuyRecruit).Accepted && popFull.Troops.Single(t=>t.Id==1).Star==2 && popFull.DeployedCount==3, "满人口场上A+候补A+购买A直接场上升星");
+        edge.Troops = new List<SaveTroop> {
+            new SaveTroop { Id=1, HeroId="Ranger", Star=1, Hp=50, Lane=1, Row=0 },
+            new SaveTroop { Id=2, HeroId="Mage", Star=1, Hp=50, Lane=0, Row=1 },
+            new SaveTroop { Id=3, HeroId="Rogue", Star=1, Hp=50, Lane=2, Row=1 },
+            new SaveTroop { Id=4, HeroId="Knight", Star=1, Hp=37, Lane=-1, Row=-1 },
+            new SaveTroop { Id=5, HeroId="Knight", Star=1, Hp=50, Lane=-1, Row=-1 },
+            new SaveTroop { Id=6, HeroId="Mage", Star=1, Hp=50, Lane=-1, Row=-1 },
+            new SaveTroop { Id=7, HeroId="Ranger", Star=1, Hp=50, Lane=-1, Row=-1 },
+            new SaveTroop { Id=8, HeroId="Rogue", Star=1, Hp=50, Lane=-1, Row=-1 },
+            new SaveTroop { Id=9, HeroId="Mage", Star=2, Hp=50, Lane=-1, Row=-1 }
+        };
+        var benchFull = Restore(edge);
+        Check(benchFull.DeployedCount==3 && benchFull.Troops.Count(t=>!t.Deployed)==6 && Do(benchFull,CommandKind.BuyRecruit).Accepted && benchFull.Troops.Single(t=>t.Id==4).Star==2 && !benchFull.Troops.Single(t=>t.Id==4).Deployed && benchFull.Troops.Single(t=>t.Id==4).Hp==37, "满人口且满候补，候补A+A+购买A原地升星且不回血");
+        edge.RecruitOffers[0]="Rogue";
+        edge.Troops.RemoveAll(t=>t.Id==8); edge.Troops.Add(new SaveTroop {Id=10,HeroId="Ranger",Star=2,Hp=50,Lane=-1,Row=-1});
+        var noMerge = Restore(edge); int countBefore=noMerge.Troops.Count;
+        Check(!Do(noMerge,CommandKind.BuyRecruit).Accepted && noMerge.Gold==100 && noMerge.Troops.Count==countBefore && noMerge.RecruitOffers[0]=="Rogue", "满候补且无法升星拒绝购买，金币与卡片不变");
+        edge.RecruitOffers[0]="Knight";
+        edge.Troops.RemoveAll(t=>t.Id==1 || t.Id==6 || t.Id==7); edge.Troops.Add(new SaveTroop {Id=11,HeroId="Knight",Star=2,Hp=30,Lane=1,Row=2}); edge.Troops.Add(new SaveTroop {Id=12,HeroId="Knight",Star=2,Hp=50,Lane=-1,Row=-1});
+        var chain = Restore(edge); Check(Do(chain,CommandKind.BuyRecruit).Accepted && chain.Troops.Single(t=>t.Id==11).Star==3 && chain.Troops.Single(t=>t.Id==11).Hp==30, "招募连续一星到二星再到三星，优先场上宿主且保留生命");
+        var rewardSave = popFull.Save(); rewardSave.Wave=4; rewardSave.Phase=RunPhase.WaveResult;
+        var rewardRun = Restore(rewardSave); rewardRun.AdvancePreparation(30);
+        Check(rewardRun.Phase==RunPhase.Reward && rewardRun.Wave==4, "胜利展示后进入已有奖励选择，不跳奖励");
+        Check(rewardRun.Execute(new BattleCommand {Kind=CommandKind.ChooseReward,Reward=RewardKind.Reinforcements}).Accepted && rewardRun.Phase==RunPhase.Preparation && rewardRun.Wave==5, "选奖励后直接进入下波招募，不需继续按钮");
         var bulk = Fresh().Save();bulk.Gold = 50000;bulk.MaxDeployed = 7;var sampler = Restore(bulk);var tiers = new int[3];
         for (int n = 0; n < 2000; n++) { Do(sampler, CommandKind.RefreshRecruitment);sampler.AdvancePreparation(1);foreach (var h in sampler.RecruitOffers) tiers[sampler.Economy.Heroes[h].Tier - 1]++; }
         Check(tiers.Select((count, i) => Math.Abs(count / 60.0 - sampler.Economy.Population[7].Odds[i]) < 3).All(x => x), "6000个招募位品质条件出率在设定值±3个百分点内");
@@ -79,16 +116,16 @@ static class RecruitmentTests
                     if (run.Gold >= 6 && run.MaxDeployed < run.PopulationLimit) Do(run, CommandKind.BuyPopulationExperience);
                     Do(run, CommandKind.StartWave);
                 }
-                else if (run.Phase == RunPhase.WaveResult) Do(run, CommandKind.NextWave);
+                else if (run.Phase == RunPhase.WaveResult) run.AdvancePreparation(2);
                 else if (run.Phase == RunPhase.Reward) run.Execute(new BattleCommand { Kind = CommandKind.ChooseReward, Reward = !run.Rewards.Contains(RewardKind.Reinforcements) ? RewardKind.Reinforcements : RewardKind.WideStorm });
                 else run.Advance(.05f);
             }
             Check(run.Phase == RunPhase.Won || run.Phase == RunPhase.Lost, "正常规则远征可结局 seed=" + seed);
             campaigns.Add(new { seed, phase = run.Phase.ToString(), run.Wave, run.Gold, population = run.MaxDeployed });
         }
-        Directory.CreateDirectory("Reports/Combat/20261130-recruitment");
+        Directory.CreateDirectory("Reports/Combat/20261201-wave-upgrade");
         var report = new { checks, tierSamples = tiers, campaigns, platform = "纯规则导航桩，非Unity/手机平衡结论" };
-        File.WriteAllText("Reports/Combat/20261130-recruitment/domain-tests.json", JsonSerializer.Serialize(report, new JsonSerializerOptions { WriteIndented = true }));
+        File.WriteAllText("Reports/Combat/20261201-wave-upgrade/domain-tests.json", JsonSerializer.Serialize(report, new JsonSerializerOptions { WriteIndented = true }));
         Console.WriteLine(JsonSerializer.Serialize(report));
     }
 }

@@ -15,6 +15,8 @@ namespace LittleGame.Client
         public string Id;
         public RectTransform Rect;
         public Action Click;
+        public Action Hold;
+        public bool Circle;
         public int UnitId;
         public Camera UiCamera;
 
@@ -29,6 +31,13 @@ namespace LittleGame.Client
             }
         }
 
+        public bool Contains(Vector2 point)
+        {
+            if (!RectTransformUtility.RectangleContainsScreenPoint(Rect, point, UiCamera)) return false;
+            if (!Circle) return true;
+            var r = ScreenRect;
+            return new Vector2((point.x - r.center.x) / (r.width * .5f), (point.y - r.center.y) / (r.height * .5f)).sqrMagnitude <= 1;
+        }
         public Vector2 Center => ScreenRect.center;
     }
 
@@ -219,6 +228,7 @@ namespace LittleGame.Client
             using var performanceSample = PerformanceMarker.Auto();
             if (app == null) return;
             var s = app.Session;
+            TickFeedback(s);
 
             // 若离开准备阶段或发生重开，立即清理未播完的飞行动画并揭晓所有单位
             if (s.Phase != RunPhase.Preparation && (recruitFlyAnims.Count > 0 || hiddenReserveIds.Count > 0))
@@ -307,11 +317,16 @@ namespace LittleGame.Client
         {
             if (confirmStart || confirmRestart || confirmRecycle)
             {
-                var modal = targets.LastOrDefault(t => (t.Id == "confirm_cancel" || t.Id == "confirm_accept") && RectTransformUtility.RectangleContainsScreenPoint(t.Rect, screen, uiCamera));
+                var modal = targets.LastOrDefault(t => (t.Id == "confirm_cancel" || t.Id == "confirm_accept") && t.Contains(screen));
                 return modal ?? new HudTarget { Id = "modal_block", Click = () => { } };
             }
-            if (RecruitmentBlocksWorld) return targets.LastOrDefault(t => t.Id.StartsWith("shop_") && RectTransformUtility.RectangleContainsScreenPoint(t.Rect, screen, uiCamera)) ?? new HudTarget { Id = "modal_block", Click = () => { } };
-            return targets.LastOrDefault(t => RectTransformUtility.RectangleContainsScreenPoint(t.Rect, screen, uiCamera));
+            if (RecruitmentBlocksWorld)
+            {
+                var entry = targets.LastOrDefault(t => t.Id == "recruit_open" && t.Contains(screen));
+                if (entry != null) return entry;
+                return targets.LastOrDefault(t => t.Id.StartsWith("shop_") && t.Contains(screen)) ?? new HudTarget { Id = "modal_block", Click = () => { } };
+            }
+            return targets.LastOrDefault(t => t.Contains(screen));
         }
 
         public bool BlocksWorld => confirmStart || confirmRestart || confirmRecycle || RecruitmentBlocksWorld;
@@ -324,6 +339,8 @@ namespace LittleGame.Client
             modal = BlocksWorld,
             skin = CombatUiSkin.Snapshot(),
             recruitment = RecruitmentViewSnapshot(),
+            floatingTip = new { active = floatingTip != null, key = floatingTipKey },
+            victory = new { active = app.Session.Phase == RunPhase.WaveResult, remaining = app.Session.WaveVictoryRemaining, duration = app.Session.WaveVictoryDuration },
             panels = statusPanel.Snapshot(),
             tip = new { text = toastText, isError = toastIsError, active = toastTimer > 0f },
             reserveDropArea = reserveDropZone != null ? new { x = 0.5f, y = 0.25f } : null,

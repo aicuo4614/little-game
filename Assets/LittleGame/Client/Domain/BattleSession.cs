@@ -152,6 +152,7 @@ namespace LittleGame.Combat
         {
             navigation?.Reset();
             Seed = seed; random = new BattleRandom(seed); nextId = 1; Wave = 1; MarchDistance = 0f; Spins = 3;
+            WaveVictoryRemaining = 0f;
             maxDeployed = Economy["InitialPopulation"]; popExp = 0; Gold = Economy["InitialGold"]; ShopRevision = 0; FreeRecruitRefreshes = 0; lastWinRowMid = lastWinColMid = enraged = false;
             misses = spinCount = spawnCursor = 0; LastSpinSequence = 0; Phase = RunPhase.Preparation; Paused = false; Speed = 1; BattleTime = accumulator = 0;
             damageStatistics.Clear();
@@ -277,7 +278,7 @@ namespace LittleGame.Combat
             if (c.Kind == CommandKind.Pause) { if (Phase != RunPhase.Fighting) return Reject("仅战斗中可暂停"); Paused = c.Flag; return new CommandResult(true, Paused ? "已暂停" : "继续战斗"); }
             if (c.Kind == CommandKind.NextWave)
             {
-                if (Phase != RunPhase.WaveResult) return Reject("请先完成本波与奖励选择");
+                if (Phase != RunPhase.WaveResult || WaveVictoryRemaining > 0f) return Reject("胜利展示结束后自动推进，请先完成奖励选择");
                 Wave++; FreeRecruitRefreshes = rewards.Contains(RewardKind.Reinforcements) ? 1 : 0; spawns = null; spawnCursor = 0; Phase = RunPhase.Preparation; Spins = SpinsPerWave; BattleTime = 0; Paused = false;
                 lastWinRowMid = lastWinColMid = enraged = false;
                 MarchDistance += 25f;
@@ -292,6 +293,7 @@ namespace LittleGame.Combat
             {
                 if (Phase != RunPhase.Reward || !Enum.IsDefined(typeof(RewardKind), c.Reward) || rewards.Contains(c.Reward)) return Reject("当前没有此奖励可选");
                 rewards.Add(c.Reward); Phase = RunPhase.WaveResult; Emit("reward_chosen", BattleDefinitions.Name(c.Reward));
+                Execute(new BattleCommand { Kind = CommandKind.NextWave });
                 return new CommandResult(true, "奖励已生效");
             }
             if (Phase == RunPhase.Fighting) return CombatCommand(c);
@@ -329,6 +331,11 @@ namespace LittleGame.Combat
 
         private CommandResult ExecuteDeploy(Troop unit, BattleCommand c)
         {
+            if (CanMerge(unit))
+            {
+                DrainPendingAndAutoMerge();
+                return new CommandResult(true, "已优先合成升星，保留宿主位置");
+            }
             float tx, tz;
             int targetLane, targetRow;
             if (c.UseWorldPos)
@@ -417,9 +424,10 @@ namespace LittleGame.Combat
         {
             var a = troops.Find(t => t.Id == aId); var b = troops.Find(t => t.Id == bId);
             if (a == null || b == null || a == b || a == host || b == host) return Reject("合成需要三个不同单位");
-            if (!host.Deployed || !a.Deployed || !b.Deployed || !host.Alive || !a.Alive || !b.Alive) return Reject("仅场上三名存活的同名同星英雄可以升星，请先部署候补");
+            if (!host.Alive || !a.Alive || !b.Alive) return Reject("仅存活英雄可以升星");
             if (host.Star >= 3 || a.Star != host.Star || b.Star != host.Star || a.Identity != host.Identity || b.Identity != host.Identity) return Reject("需要三个同名同星单位，最高三星");
-            Promote(host, a, b);
+            var ordered = new[] { host, a, b }.OrderByDescending(t => t.Deployed).ThenBy(t => t.Id).ToArray();
+            Promote(ordered[0], ordered[1], ordered[2]);
             DrainPendingAndAutoMerge();
             return new CommandResult(true, "合成成功");
         }
@@ -434,7 +442,7 @@ namespace LittleGame.Combat
         }
 
         /// <summary>
-        /// 自动三兵合成：仅场上三个存活的同名同星英雄合成，候补只提示、不消耗。
+        /// 场上与候补共同自动三合一，优先保留场上宿主及站位，支持连续升星。
         /// </summary>
         private void TryAutoMerge()
         {
@@ -444,7 +452,7 @@ namespace LittleGame.Combat
             {
                 mergedAny = false;
                 var group = troops
-                    .Where(t => t.Deployed && t.Alive && t.Star < 3)
+                    .Where(t => t.Alive && t.Star < 3)
                     .GroupBy(t => new { t.Identity, t.Star })
                     .FirstOrDefault(g => g.Count() >= 3);
 
@@ -528,6 +536,7 @@ namespace LittleGame.Combat
         {
             schemaVersion = 9,
             economy = EconomySnapshot(),
+            waveVictory = new { duration = WaveVictoryDuration, remaining = WaveVictoryRemaining, automatic = true },
             waveRecovery = new { restoreHealth = false, reviveFallen = false, clearTemporaryEffects = true, resetSkillCooldowns = true, startingMana = 0, fallenLeaveAfterWave = true },
             skills = skillInstances.Select(a => new { id = a.Id, source = a.Source, target = a.Target, skill = a.Skill?.Id, trigger = a.Trigger, timelineId = a.TimelineId, phase = a.Phase.ToString(), startedAt = a.StartedAt, launchAt = a.LaunchAt, impactAt = a.ImpactAt, endAt = a.EndAt, targetX = a.TargetX, targetZ = a.TargetZ, facingYaw = a.FacingYaw, cancelReason = a.CancelReason,
                 timingMode = a.Definition.ProjectileSpeed > 0 ? "distance-at-cast" : "timeline", projectileSpeed = a.Definition.ProjectileSpeed }),
@@ -642,7 +651,7 @@ namespace LittleGame.Combat
                 return actions.ToArray();
             }
             if (Phase == RunPhase.Fighting) return new[] { "pause", "set_speed", "restart" };
-            return Phase == RunPhase.Reward ? new[] { "choose_reward", "restart" } : Phase == RunPhase.WaveResult ? new[] { "next_wave", "restart" } : new[] { "restart" };
+            return Phase == RunPhase.Reward ? new[] { "choose_reward", "restart" } : Phase == RunPhase.WaveResult ? new[] { "restart" } : new[] { "restart" };
         }
     }
 }

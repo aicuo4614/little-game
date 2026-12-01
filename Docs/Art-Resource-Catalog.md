@@ -1,5 +1,15 @@
 # 美术资源来源与单位选型
 
+## 2026-12-01 开战战旗按钮
+
+用户要求自行找资源替换旧蓝色开战按钮。继续复用已授权PELibDemo Fantasy RPG：`Component/Label/label_ribbon_01_Demo.png` 红色卷边战旗与 `Component/Icon_ItemIcons_(Original)/icon_itemicon_battle.png` 交叉双剑，复制为CombatUI/BattleBanner、BattleSwords，新GUID，保留原始Sprite九宫格边距。未修改外部工程、无新增付费或网络依赖。精确路径、SHA256见 `Reports/Combat/20261201-wave-upgrade/battle-button-source.json`。Unity检查空军团暗态、上阵后可开战、标题字符实际生成、按下缩放、取消及松手真正开战；未验证手机。
+
+
+## 2026-12-01 圆形招募入口与透明弹窗
+
+用户要求招募入口移至候补上方右侧、改圆形并从按钮展开/收回。继续使用2026-11-24已授权的 `E:/Project/PELibDemo/Assets/Art/3RD_UI/GUI PRO Kit/GUI PRO Kit - Fantasy RPG/ResourcesData/Sprites`：只读检查 `Component/Button/btn_circle_01_purple.png`、`btn_circle_02.png`、多个圆形Frame后，选用 `Component/Frame/frame_iconframe_circle_01_s.png` 金边深靛圆框，原图复制至 `Assets/LittleGame/Resources/CombatUI/RecruitCircle.png`，新GUID、Single Sprite、不切片拉伸。复用已有Helmet图标。无新增付费依赖、网络来源或授权要求；未修改源工程。精确路径与SHA256见 `Reports/Combat/20261201-wave-upgrade/recruit-circle-source.json`。Unity 540×960检查圆形比例、透明边角命中和按钮出入动画；未检查手机包。半透明招募底衬覆盖此前不透明方案，内衬alpha0.42、外层遮罩alpha0.14。
+
+
 ## 2026-11-30 招募弹窗视觉收尾
 
 继续复用已登记的 `Assets/LittleGame/Resources/CombatUI` 中 Panel、Card、ButtonDark、ButtonGold、Helmet，英雄头像来自 UnitPackage/Portrait。增加的深靛实心内衬、分隔线和品质线由现有UGUI Image组成，无新增外部资源、授权或付费依赖。实际卡面、售出、余额不足和常驻底栏在Unity GameView 540×960检查，记录见 `Reports/Combat/20261130-recruitment-ui`；不作为手机验证。

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using LittleGame.Combat;
 using UnityEngine;
@@ -11,8 +11,11 @@ namespace LittleGame.Client
         private bool recruitmentOpen;
         private float recruitmentVisibility;
         private int recruitmentWave = -1, recruitmentSeed, observedShopRevision = -1;
-        private RectTransform recruitmentPanel;
+        private RectTransform recruitmentPanel, recruitmentButton;
+        private const float RecruitButtonX = .90f, RecruitButtonY = .365f, RecruitButtonWidth = .14f;
+        private float RecruitButtonHeight => RecruitButtonWidth * root.rect.width / Mathf.Max(1f, root.rect.height);
         private Image recruitmentShade;
+        private Text startButtonTitle;
         private CanvasGroup recruitmentGroup;
         private readonly CanvasGroup[] recruitmentCards = new CanvasGroup[3];
         public bool RecruitmentBlocksWorld => recruitmentOpen || recruitmentVisibility > 0f;
@@ -43,16 +46,10 @@ namespace LittleGame.Client
         {
             ObserveRecruitment(s);
             float previous = recruitmentVisibility;
-            recruitmentVisibility = Mathf.MoveTowards(recruitmentVisibility, recruitmentOpen ? 1f : 0f, Time.unscaledDeltaTime / (recruitmentOpen ? .25f : .16f));
+            recruitmentVisibility = Mathf.MoveTowards(recruitmentVisibility, recruitmentOpen ? 1f : 0f, Time.unscaledDeltaTime / (recruitmentOpen ? .32f : .24f));
             if (previous > 0 && recruitmentVisibility == 0) Refresh();
             float t = recruitmentVisibility * recruitmentVisibility * (3 - 2 * recruitmentVisibility);
-            if (recruitmentShade != null) recruitmentShade.color = new Color(0, 0, 0, .55f * t);
-            if (recruitmentGroup != null) recruitmentGroup.alpha = t;
-            if (recruitmentPanel != null)
-            {
-                recruitmentPanel.localScale = Vector3.one * Mathf.Lerp(.94f, 1f, t);
-                recruitmentPanel.anchoredPosition = Vector2.down * root.rect.height * .018f * (1 - t);
-            }
+            ApplyRecruitmentTransition(t);
             float elapsed = s.Economy["RevealMilliseconds"] / 1000f - s.RecruitRevealRemaining;
             for (int slot = 0; slot < recruitmentCards.Length; slot++)
             {
@@ -94,10 +91,13 @@ namespace LittleGame.Client
                 if (s.CanMerge(unit)) UpgradeBadge(card);
             }
 
-            var recruit = RecruitTile(dynamic, "recruit_open", new Rect(.025f, .127f, .95f, .061f), "Panel", preparation ? () => SetRecruitmentOpen(true) : (Action)null, preparation ? Color.white : new Color(.6f, .6f, .68f));
-            Icon(recruit, "Helmet", new Rect(.045f, .18f, .07f, .64f));
-            Text(recruit, "英雄招募", new Rect(.14f, 0, .39f, 1), 17, TextAnchor.MiddleLeft, CombatUiSkin.Gold);
-            Text(recruit, preparation ? s.Gold + "金币  ·  " + s.RecruitOffers.Count(h => h != null) + "名可招募  ↑" : s.Gold + "金币  ·  招募已锁定", new Rect(.52f, 0, .43f, 1), 12, TextAnchor.MiddleRight, CombatUiSkin.Paper);
+            float diameterY = RecruitButtonHeight;
+            recruitmentButton = RecruitTile(dynamic, "recruit_open", new Rect(RecruitButtonX - RecruitButtonWidth / 2, RecruitButtonY - diameterY / 2, RecruitButtonWidth, diameterY), "RecruitCircle", preparation ? () => SetRecruitmentOpen(!recruitmentOpen) : (Action)null, preparation ? Color.white : new Color(.55f, .55f, .62f));
+            CombatUiSkin.Decorate(recruitmentButton, "RecruitCircle", preparation ? Color.white : new Color(.55f, .55f, .62f), false);
+            var buttonTarget = targets.LastOrDefault(t => t.Id == "recruit_open");
+            if (buttonTarget != null) buttonTarget.Circle = true;
+            Icon(recruitmentButton, "Helmet", new Rect(.23f, .38f, .54f, .48f));
+            Text(recruitmentButton, "招募", new Rect(.15f, .14f, .70f, .25f), 12, color: CombatUiSkin.Gold);
 
             bool canBuyExperience = preparation && s.MaxDeployed < s.PopulationLimit && s.Gold >= s.Economy["ExperienceCost"] && !s.RecruitBusy;
             var population = RecruitTile(dynamic, "population_buy", new Rect(.025f, .026f, .465f, .085f), "Panel", canBuyExperience ? () => Submit(new BattleCommand { Kind = CommandKind.BuyPopulationExperience }) : (Action)null, canBuyExperience ? Color.white : new Color(.62f, .62f, .7f));
@@ -112,14 +112,23 @@ namespace LittleGame.Client
             bool result = s.Phase == RunPhase.WaveResult;
             bool ended = s.Phase == RunPhase.Won || s.Phase == RunPhase.Lost;
             Action startAction = preparation ? () => Submit(new BattleCommand { Kind = CommandKind.StartWave })
-                : result ? () => { ClearSelection(); Submit(new BattleCommand { Kind = CommandKind.NextWave }); }
+                : result ? (Action)null
                 : ended ? () => Submit(new BattleCommand { Kind = CommandKind.NewRun, Seed = BattleApplication.FreshSeed() }) : (Action)null;
             string actionId = result ? "next_wave" : ended ? "new_run" : "start_wave";
-            var start = RecruitTile(dynamic, actionId, new Rect(.51f, .026f, .465f, .085f), "ButtonBlue", startAction, startAction != null ? Color.white : new Color(.6f, .6f, .68f));
-            Text(start, preparation ? "开始战斗" : result ? "继续推进" : ended ? "重新远征" : s.Phase == RunPhase.Reward ? "先选择奖励" : "战斗中", new Rect(.04f, .39f, .92f, .48f), 21);
-            Text(start, "已上阵 " + s.DeployedCount + "/" + s.MaxDeployed, new Rect(.04f, .12f, .92f, .27f), 12);
+            bool ready = preparation && s.DeployedCount > 0 && !s.RecruitBusy;
+            var start = RecruitTile(dynamic, actionId, new Rect(.51f, .026f, .465f, .085f), "BattleBanner", startAction, ready || ended ? Color.white : new Color(.46f, .41f, .46f));
+            CombatUiSkin.Decorate(start, "BattleBanner", ready || ended ? Color.white : new Color(.46f, .41f, .46f), true, 4);
+            Icon(start, "BattleSwords", new Rect(.07f, .20f, .23f, .66f), ready || ended ? Color.white : new Color(.65f, .61f, .64f));
+            var title = Text(start, preparation ? "开始战斗" : result ? "本波告捷" : ended ? "重新远征" : s.Phase == RunPhase.Reward ? "选择奖励" : "交战中", new Rect(.30f, .35f, .61f, .48f), 21, color: ready || ended ? new Color(1f, .94f, .74f) : new Color(.72f, .67f, .70f));
+            title.fontStyle = FontStyle.Bold; title.verticalOverflow = VerticalWrapMode.Overflow; title.horizontalOverflow = HorizontalWrapMode.Overflow;
+            startButtonTitle = title;
+            var titleShadow = title.gameObject.AddComponent<Shadow>();
+            titleShadow.effectColor = new Color(.24f, .035f, .04f, .9f); titleShadow.effectDistance = new Vector2(1, -2);
+            Text(start, preparation && s.DeployedCount == 0 ? "请先招募英雄" : "已上阵 " + s.DeployedCount + "/" + s.MaxDeployed, new Rect(.30f, .19f, .61f, .24f), 11, color: ready || ended ? new Color(1f, .82f, .56f) : new Color(.65f, .60f, .63f));
 
             if (RecruitmentBlocksWorld) BuildRecruitmentModal(s);
+            if (s.Phase == RunPhase.WaveResult) BuildWaveVictory(s);
+            recruitmentButton.SetAsLastSibling();
         }
 
         private void UpgradeBadge(RectTransform card, bool recruitCard = false)
@@ -135,9 +144,10 @@ namespace LittleGame.Client
             recruitmentShade = shade.GetComponent<Image>(); recruitmentShade.sprite = null; recruitmentShade.type = Image.Type.Simple;
             recruitmentPanel = RecruitTile(dynamic, "shop_surface", new Rect(.07f, .34f, .86f, .395f), "Panel", () => { });
             recruitmentGroup = recruitmentPanel.gameObject.AddComponent<CanvasGroup>();
-            // 素材边框中心带透明度；实心内衬隔离战场颜色，边缘仍保留原有切角。
-            Panel(recruitmentPanel, "OpaqueLining", new Rect(.012f, .012f, .976f, .976f), new Color(.075f, .065f, .115f));
-            Panel(recruitmentPanel, "HeaderLining", new Rect(.024f, .795f, .952f, .18f), new Color(.17f, .13f, .22f));
+            // 半透明底衬保留战场阵型可见性，卡片与文字保持清晰。
+            recruitmentPanel.GetComponent<Image>().color = new Color(1, 1, 1, .32f);
+            Panel(recruitmentPanel, "TranslucentLining", new Rect(.012f, .012f, .976f, .976f), new Color(.075f, .065f, .115f, .42f));
+            Panel(recruitmentPanel, "HeaderLining", new Rect(.024f, .795f, .952f, .18f), new Color(.17f, .13f, .22f, .65f));
             Panel(recruitmentPanel, "HeaderRule", new Rect(.045f, .786f, .91f, .003f), new Color(.65f, .48f, .24f));
             Icon(recruitmentPanel, "Helmet", new Rect(.055f, .835f, .085f, .105f));
             Text(recruitmentPanel, "英雄招募", new Rect(.16f, .835f, .43f, .105f), 22, TextAnchor.MiddleLeft, CombatUiSkin.Gold).fontStyle = FontStyle.Bold;
@@ -174,20 +184,32 @@ namespace LittleGame.Client
             bool canRefresh = !s.RecruitBusy && s.Gold >= s.RecruitRefreshCost;
             var refresh = RecruitTile(recruitmentPanel, "shop_refresh", new Rect(.055f, .085f, .43f, .115f), "ButtonGold", () => Submit(new BattleCommand { Kind = CommandKind.RefreshRecruitment }), canRefresh ? Color.white : new Color(.55f, .53f, .58f));
             Text(refresh, s.RecruitBusy ? "英雄揭晓中…" : "刷新 · " + s.RecruitRefreshCost + "金币", new Rect(.02f, 0, .96f, 1), 15, color: new Color(.22f, .12f, .04f));
-            var hide = RecruitTile(recruitmentPanel, "shop_hide", new Rect(.515f, .085f, .43f, .115f), "ButtonDark", () => SetRecruitmentOpen(false));
+            var hide = RecruitTile(recruitmentPanel, "shop_hide", new Rect(.515f, .085f, .34f, .115f), "ButtonDark", () => SetRecruitmentOpen(false));
             Text(hide, "收起 · 去布阵", new Rect(.02f, 0, .96f, 1), 15);
             Text(recruitmentPanel, "收起保留本组英雄", new Rect(.06f, .025f, .88f, .04f), 10, color: new Color(.57f, .53f, .64f));
             // 新建后立即匹配当前动画帧，避免重建瞬间闪出实心遮罩。
             float t = recruitmentVisibility * recruitmentVisibility * (3 - 2 * recruitmentVisibility);
-            recruitmentShade.color = new Color(0, 0, 0, .55f * t); recruitmentGroup.alpha = t;
+            ApplyRecruitmentTransition(t);
+        }
+
+        private void ApplyRecruitmentTransition(float t)
+        {
+            if (recruitmentShade != null) recruitmentShade.color = new Color(0, 0, 0, .14f * t);
+            if (recruitmentGroup != null) recruitmentGroup.alpha = t;
+            if (recruitmentPanel == null) return;
+            recruitmentPanel.localScale = Vector3.Lerp(new Vector3(RecruitButtonWidth / .86f, RecruitButtonHeight / .395f, 1), Vector3.one, t);
+            recruitmentPanel.anchoredPosition = new Vector2((RecruitButtonX - .5f) * root.rect.width, (RecruitButtonY - .5375f) * root.rect.height) * (1 - t);
         }
 
         private object RecruitmentViewSnapshot() => new
         {
-            dockAlwaysVisible = true, battleControls = "persistent_tiles_no_pause_or_speed",
+            dockAlwaysVisible = true,
+            entry = new { shape = "circle", x = RecruitButtonX, y = RecruitButtonY, width = RecruitButtonWidth, height = RecruitButtonHeight, source = "RecruitCircle" },
+            transition = new { style = "expand_from_button_return_to_button", openDuration = .32f, closeDuration = .24f, scaleX = recruitmentPanel != null ? recruitmentPanel.localScale.x : 0f, scaleY = recruitmentPanel != null ? recruitmentPanel.localScale.y : 0f, offsetX = recruitmentPanel != null ? recruitmentPanel.anchoredPosition.x : 0f, offsetY = recruitmentPanel != null ? recruitmentPanel.anchoredPosition.y : 0f }, battleControls = "persistent_tiles_no_pause_or_speed",
+            startButton = new { style = "crimson_war_banner_crossed_swords", ready = app.Session.Phase == RunPhase.Preparation && app.Session.DeployedCount > 0 && !app.Session.RecruitBusy, pressScale = .96f, title = startButtonTitle != null ? startButtonTitle.text : null, titleVisibleCharacters = startButtonTitle != null ? startButtonTitle.cachedTextGenerator.characterCountVisible : 0 },
             open = recruitmentOpen, visibility = recruitmentVisibility, revealing = app.Session.RecruitBusy,
             shadeAlpha = recruitmentShade != null ? recruitmentShade.color.a : 0f,
-            surfaceStyle = "opaque_indigo_lining_material_frame_quality_cards", surfaceAlpha = 1f,
+            surfaceStyle = "translucent_indigo_material_frame_quality_cards", surfaceAlpha = .42f,
             modal = new { minX = .07f, minY = .34f, width = .86f, height = .395f },
             reserveTile = new { minX = .025f, minY = .205f, width = .95f, height = .09f }
         };

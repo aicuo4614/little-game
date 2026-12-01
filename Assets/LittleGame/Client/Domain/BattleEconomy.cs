@@ -19,8 +19,8 @@ namespace LittleGame.Combat
             Values = Rows(read("economy"), 2).ToDictionary(r => r[0], r => Int(r[1]));
             Heroes = Rows(read("recruitment"), 3).ToDictionary(r => r[0], r => new RecruitDefinition { HeroId = r[0], Tier = Int(r[1]), Price = Int(r[2]) });
             Population = Rows(read("population"), 5).ToDictionary(r => Int(r[0]), r => new PopulationDefinition { Level = Int(r[0]), Experience = Int(r[1]), Odds = r.Skip(2).Select(Int).ToArray() });
-            string[] keys = { "InitialGold", "WaveGold", "BossBonus", "RefreshCost", "ExperienceCost", "ExperienceAmount", "InitialPopulation", "PopulationLimit", "RevealMilliseconds" };
-            if (keys.Any(k => !Values.ContainsKey(k)) || this["RefreshCost"] < 1 || this["ExperienceCost"] < 1 || this["ExperienceAmount"] < 1 || this["RevealMilliseconds"] < 1 || this["PopulationLimit"] > 10 || this["InitialPopulation"] < 1 || this["InitialPopulation"] > this["PopulationLimit"])
+            string[] keys = { "InitialGold", "WaveGold", "BossBonus", "RefreshCost", "ExperienceCost", "ExperienceAmount", "InitialPopulation", "PopulationLimit", "RevealMilliseconds", "WaveVictoryMilliseconds" };
+            if (keys.Any(k => !Values.ContainsKey(k)) || this["RefreshCost"] < 1 || this["ExperienceCost"] < 1 || this["ExperienceAmount"] < 1 || this["WaveVictoryMilliseconds"] < 1 || this["WaveVictoryMilliseconds"] > 30000 || this["RevealMilliseconds"] < 1 || this["PopulationLimit"] > 10 || this["InitialPopulation"] < 1 || this["InitialPopulation"] > this["PopulationLimit"])
                 throw new InvalidDataException("经济配置缺失或范围无效");
             if (!units.Where(u => u.Grade == UnitGrade.Hero).Select(u => u.Id).OrderBy(x => x).SequenceEqual(Heroes.Keys.OrderBy(x => x)) || Heroes.Values.Any(h => h.Price < 1 || h.Tier < 1 || h.Tier > 3)) throw new InvalidDataException("英雄费用/品质表无效");
             for (int level = 1; level <= 10; level++)
@@ -38,6 +38,8 @@ namespace LittleGame.Combat
     public sealed partial class BattleSession
     {
         private readonly string[] recruitOffers = new string[3];
+        public float WaveVictoryDuration => Economy["WaveVictoryMilliseconds"] / 1000f;
+        public float WaveVictoryRemaining { get; private set; }
         public int Gold { get; private set; }
         public int ShopRevision { get; private set; }
         public int FreeRecruitRefreshes { get; private set; }
@@ -68,6 +70,16 @@ namespace LittleGame.Combat
         public void AdvancePreparation(float seconds)
         {
             if (float.IsNaN(seconds) || float.IsInfinity(seconds) || seconds < 0 || seconds > 60) throw new ArgumentOutOfRangeException(nameof(seconds));
+            if (Phase == RunPhase.WaveResult)
+            {
+                WaveVictoryRemaining = Math.Max(0f, WaveVictoryRemaining - seconds);
+                if (WaveVictoryRemaining <= 0f)
+                {
+                    if (BattleTables.Current.HasReward(Wave)) { Phase = RunPhase.Reward; Emit("wave_reward_ready", "选择远征奖励"); }
+                    else Execute(new BattleCommand { Kind = CommandKind.NextWave });
+                }
+                return;
+            }
             if (Phase != RunPhase.Preparation || !RecruitBusy) return;
             RecruitRevealRemaining = Math.Max(0f, RecruitRevealRemaining - seconds);
             if (!RecruitBusy) Emit("shop_revealed", "招募英雄揭晓完成");
@@ -89,14 +101,16 @@ namespace LittleGame.Combat
             string hero = recruitOffers[slot];
             var offer = Economy.Heroes[hero];
             bool autoDeploy = troops.Count == 0;
-            if (!autoDeploy && troops.Count(t => !t.Deployed) >= BattleDefinitions.ReserveCapacity) return Reject("候补军团已满，请先部署或遣散");
+            bool upgrading = CanRecruitUpgrade(hero);
+            if (!autoDeploy && !upgrading && troops.Count(t => !t.Deployed) >= BattleDefinitions.ReserveCapacity) return Reject("候补军团已满，请先部署或遣散");
             if (Gold < offer.Price) return Reject("金币不足，无法招募");
             Gold -= offer.Price;
             recruitOffers[slot] = null;
             AddTroop(hero, autoDeploy ? 1 : -1, autoDeploy ? 0 : -1);
-            RefreshTroopProperties();
-            Emit("hero_recruited", BattleTables.Current.Unit(hero).Name + (autoDeploy ? "自动上场" : "进入候补"), troops.Last().Id, amount: offer.Price);
-            return new CommandResult(true, autoDeploy ? "首名英雄已自动上场" : "英雄已进入候补军团");
+            var recruited = troops.Last();
+            Emit("hero_recruited", BattleTables.Current.Unit(hero).Name + (autoDeploy ? "自动上场" : "进入候补"), recruited.Id, amount: offer.Price);
+            DrainPendingAndAutoMerge();
+            return new CommandResult(true, upgrading ? "英雄已自动合成升星" : autoDeploy ? "首名英雄已自动上场" : "英雄已进入候补军团");
         }
 
         private CommandResult BuyPopulationExperience()

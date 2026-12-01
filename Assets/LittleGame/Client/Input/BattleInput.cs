@@ -24,6 +24,9 @@ namespace LittleGame.Client
         private bool held, dragged, ghostStarted;
         private int heldUnit, finger = -1;
         private string heldButton;
+        private System.Action holdAction;
+        private float holdStarted;
+        private bool holdTriggered;
         private RectTransform pressedVisual;
 
         // 双击候补卡片状态
@@ -40,6 +43,8 @@ namespace LittleGame.Client
         private void Update()
         {
             if (app == null) return;
+            if (held && !dragged && !holdTriggered && holdAction != null && Time.unscaledTime - holdStarted >= .32f)
+            { holdTriggered = true; holdAction(); }
             if (UnityEngine.Input.touchCount > 1) { Cancel(); return; }
             if (UnityEngine.Input.touchCount == 1)
             {
@@ -65,6 +70,7 @@ namespace LittleGame.Client
                 start = point;
                 var hit = hud.Hit(point);
                 heldButton = hit?.Id;
+                holdAction = hit?.Hold; holdStarted = Time.unscaledTime; holdTriggered = false;
                 heldUnit = hit?.UnitId ?? 0;
                 pressedVisual = hit?.Rect;
                 if (pressedVisual != null) pressedVisual.localScale = Vector3.one * .96f;
@@ -79,7 +85,7 @@ namespace LittleGame.Client
 
             if (!held) return;
             float threshold = Mathf.Max(8f, Screen.width * .015f);
-            if (Vector2.Distance(point, start) > threshold) dragged = true;
+            if (Vector2.Distance(point, start) > threshold) { dragged = true; hud.HideFloatingTip(); }
 
             if (phase == "move")
             {
@@ -217,7 +223,7 @@ namespace LittleGame.Client
                     {
                         lastReserveTapUnitId = 0;
                     }
-                    endHit.Click();
+                    endHit.Click?.Invoke();
                 }
                 return;
             }
@@ -284,6 +290,8 @@ namespace LittleGame.Client
 
         private void ClearHoldState(bool keepGhost)
         {
+            hud?.HideFloatingTip();
+            holdAction = null; holdTriggered = false;
             if (pressedVisual != null) pressedVisual.localScale = Vector3.one;
             pressedVisual = null;
             held = dragged = ghostStarted = false;

@@ -69,7 +69,7 @@ public sealed class CombatTools(UnityWebSocketHub hub)
     public Task<CallToolResult> Deploy(int unitId, int lane, int row) => Send("deploy", new { unitId, lane, row });
 
     [McpServerTool(Name = "unity_combat_merge")]
-    [Description("仅场上三名存活同名同星英雄合成，unitId为宿主；部署即自动触发，禁止消耗候补绕过部署，最高三星。")]
+    [Description("场上和候补共同凑三名存活同名同星合成，优先保留场上宿主；招募先升星再判断容量，最高三星。")]
     public Task<CallToolResult> Merge(int unitId, int otherId, int thirdId) => Send("merge", new { unitId, otherId, thirdId });
 
     [McpServerTool(Name = "unity_combat_get_definitions", ReadOnly = true)]
@@ -81,7 +81,7 @@ public sealed class CombatTools(UnityWebSocketHub hub)
     public Task<CallToolResult> StartWave() => Send("start_wave", new { });
 
     [McpServerTool(Name = "unity_combat_next_wave")]
-    [Description("波后正常进入下一波，不回血、阵亡离队不复活；状态和技能冷却重置、法力归零、生成本波英雄卡；不能跳过战斗或奖励。")]
+    [Description("胜利展示后自动进入下一波；兼容请求不能跳过倒计时或奖励。不回血、阵亡离队不复活；状态和技能冷却重置、法力归零、生成本波英雄卡；不能跳过战斗或奖励。")]
     public Task<CallToolResult> NextWave() => Send("next_wave", new { });
 
     [McpServerTool(Name = "unity_combat_choose_reward")]
@@ -89,7 +89,7 @@ public sealed class CombatTools(UnityWebSocketHub hub)
     public Task<CallToolResult> Reward(string reward) => Send("choose_reward", new { reward });
 
     [McpServerTool(Name = "unity_combat_pointer")]
-    [Description("玩家共用触屏/鼠标入口，phase为begin/move/end/cancel，x/y为左下原点0到1。包含命中、起拖、取消与松手验证。")]
+    [Description("玩家共用触屏/鼠标入口，phase为begin/move/end/cancel，x/y为左下原点0到1。包含羁绊长按0.32秒显示tips及松手收起、命中、起拖、取消与松手验证。")]
     public Task<CallToolResult> Pointer(string phase, float x, float y) => Send("pointer", new { phase, x, y });
 
     private async Task<CallToolResult> Send(string operation, object arguments, bool allowWrite = true)

@@ -291,7 +291,8 @@ namespace LittleGame.Combat
             }
             else
             {
-                Phase = BattleTables.Current.HasReward(Wave) ? RunPhase.Reward : RunPhase.WaveResult;
+                Phase = RunPhase.WaveResult;
+                WaveVictoryRemaining = WaveVictoryDuration;
                 Emit("wave_cleared", "本波告捷！保留剩余生命，状态与冷却重置，阵亡不复活，人口经验 +2");
             }
         }

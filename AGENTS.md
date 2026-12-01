@@ -1,6 +1,11 @@
 # little-game 项目规则
 
+- 2026-12-01 用户继续要求替换大蓝色开始战斗按钮：选用已授权PELibDemo同套Fantasy RPG红色卷边战旗label_ribbon_01_Demo.png与交叉双剑icon_itemicon_battle.png，复制为BattleBanner/BattleSwords，金色标题、上阵副标题、空军团/交战暗态与共用pointer按压缩放。仅表现调整，开战仍调用相同StartWave规则；get_view增加样式/ready/标题实际生成字符诊断。验证与来源见Reports/Combat/20261201-wave-upgrade。
+
 ## 最新已确认方向与规则 2026-11-23
+
+- 2026-12-01 用户确认波胜利短暂展示精美小结后自动推进，无需“继续推进”；时长配置于 economy.csv 的 WaveVictoryMilliseconds，当前1800ms。第4/8波展示后仍须选择已有强化，选择即进入下波招募；最终胜利保留结局页。招募底衬必须半透明可看后方阵型，覆盖11-30不透明底衬要求。场上与候补合计三名存活同名同星自动升星，先合成再判断容量，优先保留场上宿主与站位、保留宿主HP并支持连锁升星；覆盖此前仅场上合成/候补不可消耗限制。羁绊长按约0.32秒显示统一浮动tips，列各档真实配表效果，已达成金色高亮、未达成置灰，松手/移动/取消收起。
+- 2026-12-01 用户指定将整条招募瓦片移至候补上方右侧标红处，做成圆形按钮；展开动画从按钮出来，关闭收回按钮。选用已授权PELibDemo同套GUI PRO Kit的 Component/Frame/frame_iconframe_circle_01_s.png，复制为 CombatUI/RecruitCircle.png，复用Helmet图标。外部源只读；具体来源与哈希见 Reports/Combat/20261201-wave-upgrade/recruit-circle-source.json。MCP扩展3.1.0，状态schema9增量兼容；规则测试与Unity正常十波Won/七次自然招募升星、圆形共用pointer开合及动画验证见 Reports/Combat/20261201-wave-upgrade。本轮未构建/安装手机，不作真机性能结论。
 
 - 2026-11-30 用户要求打包到手机，本轮已通过 `Tools/Mobile/mobile_test.py` 重新构建最新源码/内置包，ADB覆盖安装并启动BRA-AL00，保留应用数据。真机验证1金币空军团自动招募、实际触屏买首名自动上场、开战与第一波自然结束、底栏常驻，启动及战斗日志未检测运行错误；结束重启回到1金币空军团招募页并保持前台。记录见 `Reports/Mobile/20261130-201928`。包含招募UI和路肩地标滚动修复；未做真机十波或性能专项测试。
 
