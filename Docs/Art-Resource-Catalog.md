@@ -428,3 +428,8 @@ B07蜘蛛王建议野兽/刺客、U09角冠骨咒师建议亡灵/术士、O07斧
 ## 2026-12-02 赤蔷骑士盾锋派生动作
 
 复用项目已授权KayKit Character Animations的UnitSources/KayKit/Animation/Rig_Medium_CombatMelee.fbx内Melee_Block_Attack，仅派生Knight_ShieldStrike.anim为非循环、清源事件；源FBX/Importer不改，没有新增外部下载或付费内容。现有Knight控制器及生成器增加ShieldStrike状态，沿用Roco/Character与既有剑盾装备。专用技能时间轴、运行验证和边界见Docs/Design/2026-12-02-knight-skill-calibration.md；不将此验证扩大为全部候选角色或逐星级通过。
+
+
+## 2026-12-02 骨盾卫士原目录骨架恢复
+
+继续使用既有授权AutoClash源，未新增采购或下载。准确路径为 `E:/Project/AutoClash_20210125/AutoClash1/Assets/Assets/Characters/003_Undead_BoneGuard/003_Undead_BoneGuard_1.FBX`，原Generic Avatar有效，含Idle/walk/Attack/Die/Run/Spawn与独立剑盾；本轮隔离复制FBX及原Importer设置，仅更换GUID，源只读。其UV可正确使用既有Texture_Character_Ally色板及Roco/Character，替代此前错用缺BITGEM贴图的skeleton_swordsman_animated源。源/复制SHA256一致；既有静态BoneGuard_2模型与新骨架试样分别保留，不自动宣称全部星级或技能验收通过。来源核查、模型恢复及挂点证据：Reports/Skills/20261202-roster-sockets。

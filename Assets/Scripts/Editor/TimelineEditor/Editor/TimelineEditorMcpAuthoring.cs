@@ -271,6 +271,11 @@ internal static class TimelineEditorMcpAuthoring
             return FindAssets(args);
         }
 
+        if (id == "effect_library")
+        {
+            return EffectLibraryCatalog.Query(args);
+        }
+
         var window = Window();
         var control = window.TimelineControl;
         var before = Capture(control);

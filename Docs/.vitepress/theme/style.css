@@ -1,0 +1,14 @@
+:root { --vp-c-brand-1:#9a6127; --vp-c-brand-2:#b47b3c; --vp-c-brand-3:#c28b49; --vp-font-family-base:'Microsoft YaHei','Segoe UI',sans-serif; --vp-layout-max-width:1540px; }
+.VPDoc.has-aside .content-container { max-width:1000px !important; }
+.vp-doc h1 { font-size:2rem; }
+.figure-pair { display:grid; grid-template-columns:minmax(0,1fr) minmax(220px,.85fr); gap:28px; align-items:start; margin:24px 0; padding:24px; background:var(--vp-c-bg-soft); border:1px solid var(--vp-c-divider); border-radius:12px; }
+.figure-copy>:first-child { margin-top:0; }
+.figure-pair figure { margin:0; }
+.figure-open { display:block; width:100%; cursor:zoom-in; }
+.figure-open img { margin:auto; max-height:570px; object-fit:contain; }
+.figure-pair figcaption { margin-top:12px; font-size:14px; line-height:1.6; color:var(--vp-c-text-2); }
+.image-dialog { padding:24px; max-width:94vw; max-height:94vh; overflow:auto; background:var(--vp-c-bg); color:var(--vp-c-text-1); border:1px solid var(--vp-c-divider); border-radius:10px; }
+.image-dialog::backdrop { background:#07111ed9; }
+.image-dialog img { max-height:78vh; object-fit:contain; margin:auto; }
+.dialog-close { display:block; margin:0 0 12px auto; padding:6px 16px; border:1px solid var(--vp-c-divider); border-radius:6px; }
+@media(max-width:800px) { .figure-pair { grid-template-columns:1fr; padding:16px; gap:16px; } }

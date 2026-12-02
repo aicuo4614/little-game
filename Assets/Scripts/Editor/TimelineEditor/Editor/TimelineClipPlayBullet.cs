@@ -32,6 +32,13 @@ public class TimelineClipPlayBullet : TimelineClipBase
 
     public override void Draw()
     {
+        SyncTimingForSave();
+        base.Draw();
+    }
+
+    public override void SyncTimingForSave()
+    {
+        base.SyncTimingForSave();
         ResolveSourceUnitMono();
         ResolveTargetUnitMono();
         RefreshFlyDuration();
@@ -40,9 +47,6 @@ public class TimelineClipPlayBullet : TimelineClipBase
         {
             config.Duration = flyDurations.Max();
         }
-
-
-        base.Draw();
     }
 
     /// <summary>时长由飞行距离/速度计算，快捷键不可改。</summary>

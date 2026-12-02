@@ -211,7 +211,7 @@ public class TimelineEditorUnitsControl
             unitGravitys[i].HitType = HitTranslateType.None;
 
             var a = units[i].Animator;
-            if (a != null && a.isActiveAndEnabled)
+            if (a != null && a.isActiveAndEnabled && a.runtimeAnimatorController != null && a.isInitialized)
             {
                 a.speed = 0f;
                 a.Play(Animator.StringToHash("Idle"), 0, 0f);

@@ -55,6 +55,7 @@ public sealed class TimelineEditorMcpHost : IMcpSkillEditorHost
             });
         }
 
+        window.RefreshUnsavedChangesFlag();
         var control = window.TimelineControl;
         var contentEnd = control != null ? control.ResolvePreviewContentEndTime() : 0f;
         var autoStop = TimelinePreviewRecorder.ResolveAutoStopTime(control, (float)window.CutOffTime);

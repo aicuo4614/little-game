@@ -45,6 +45,13 @@ public class TimelineClipPlayAnimator : TimelineClipBase
 
     public override void Draw()
     {
+        SyncDisplayDuration();
+        base.Draw();
+    }
+
+    /// <summary>保存和加载基线也须同步条长，避免首次绘制才补定帧而误报未保存。</summary>
+    public void SyncDisplayDuration()
+    {
         if (thisConfig != null)
         {
             var contentStart = GetContentTimelineStartTime();
@@ -64,8 +71,12 @@ public class TimelineClipPlayAnimator : TimelineClipBase
                 config.Duration = Mathf.Max(animationLength, 0f);
             }
         }
+    }
 
-        base.Draw();
+    public override void SyncTimingForSave()
+    {
+        base.SyncTimingForSave();
+        SyncDisplayDuration();
     }
 
     protected override void DrawEvents()

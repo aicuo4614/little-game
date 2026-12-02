@@ -1,10 +1,33 @@
 # little-game 项目规则
 
+- 2026-12-02 AI特效知识库首版落地：4包1872个Prefab索引、123组实际代表观察说明，316条代表实看；1871有图/1加载失败，351条Linear六帧补采，其余1520条Gamma单帧。旧Gamma审核锚点不被新采样冒名替换。4条预览阻塞、128待适配（123缺源呈现脚本）降级，35条道具/掉落参考默认排除。AI入口技能编辑器command=effect_library，人工Little Game/Skills/AI特效知识库，索引ArtLibrary/Effects、原包/观察工程E:/Art/effect-library在打包目录外。12处源meta冲突仅按包内身份修副本，不猜测重定向另一GUID。水环斩1个独立样本迁入EffectPackage，真实编辑器双阵营/前后跳转试用后恢复原骑士技能，Combat未脏、GameView540×960、Console Error0；Shader停顿/自然停止/池化/实战手机未验。完整记录Docs/Design/2026-12-02-effect-library-implementation.md及ArtLibrary/Effects/README.md。后续42席技能直接检索此库，选中再做具体角色/轨道验证，不覆盖草稿或把组审核当全库验收。未采购/提交推送。
+
+- 2026-12-02 用户明确特效库是技能编辑器制作技能的基础：每个特效需有特点描述、动态证据、用途限制、空间/时序/依赖和验证记录，便于AI检索与编排；插件以质量、用途正确和本项目适配优先，允许购买，不以免费为优先，也不自动采购。后续建库、选型和技能特效编排先读 `Docs/Design/skill-effect-library-rules.md`，实际观察后描述，未知参数不编造；不能只按Prefab名/换色挑选、不能把商品URP/Mobile声明写成工程验收。源只读、库放打包目录之外，选中独立副本及依赖迁入EffectPackage，检查传递依赖与编辑器采样/生命周期，保护未保存草稿。技术方案见 `Docs/Design/2026-12-02-effect-library-plan.md`；本轮仅分析及写规则，全库资料卡/动态预览/Unity库窗口/MCP检索尚未实现，没有导入/采购/玩法或手机验证。
+
+- 2026-12-02 用户再次因额度不足要求暂停并写摘要。本轮U05已改用原AutoClash同目录003_Undead_BoneGuard_1.FBX的有效Generic骨架、独立剑盾和匹配Ally色板，修复前轮错贴；源只读且SHA256一致，4技能草稿不改写，42配置/连续动作重跑通过。新34名202解剖挂点已迁到实际骨骼，34项跟随检查通过；Root保留单位根，S03双手归属仍待定，所有具体武器/嘴部出手偏移仍未精调。节点截图菜单仅写完尚未成功运行，当前0图；最新重载后编译/最终Console未采，不能外推上轮四类0。手册/资源目录已更新，npm docs:build保存摘要时自然完成（36页检查与构建通过，最新布局尚未浏览）。无正常招募扩容/手机/特效归档/提交推送，HEAD仍bf8e8300。完整续接必读Docs/Design/2026-12-02-next-ai-handoff-roster-sockets.md，证据Reports/Skills/20261202-roster-sockets；不要旧Repair Full Roster Assembly重建H05/H09而破坏新挂点，不要清理/覆盖工作区。当前停止开发。
+
+
+- 2026-12-02 用户恢复完整42席技能制作。本轮实际打开生产台，42席168入口（160时间轴＋8被动）逐项加载/模型路由与未保存保护检查通过；修编辑器首次绘制才补动画/弹体/连接时间导致刚加载误报未保存，MCP状态同步刷新脏标记。B02/B06/B07六派生动作孤立曲线已备份清理，186次完整动作顶点比较差0，源文件不改；全42无缺路径、Idle/Walk/Attack连续Animator检查5171帧均有动作。126图缩略总览完成，非细节验收。O02补同目录原配剑与FBX指定Ally色板，握持仍为试样；U05替代FBX缺原BITGEM贴图、与旧静态网格UV不同，当前错贴明确标为外观阻塞；U09前扑攻击语义待查。生产台提示问题，手册入口更新42。未改正常8名招募/单位技能CSV，34名仍只有动作草稿，未手机构建/特效归档/提交推送。详见Docs/Design/2026-12-02-full-roster-authoring-review.md及Reports/Skills/20261202-all-roster，仍须逐角色挂点、技能设计与实战接入。
+
+
+- 2026-12-02 用户纠正“怎么还是首批”，要求整个角色池而非仅8名；已按42席条件制作清单生成全部编辑记录，34新Candidate模型＋136条只有动作的技能草稿，连既有8名共168编辑槽。42配置/姿态变化检查通过、126张图已生成但未逐图人工验收；B02/B06/B07仍有缺失Generic曲线路径。U05改用同目录带骨架skeleton_swordsman_animated源，O02尝试补武器、H05/H09恢复PolyArt深棕脸，均待新图/挂点核对。新34名未加入正常招募/技能规则，42身份数值仍待定。用户因额度不足要求暂停并写摘要，完整这批尚未提交推送，最后已推送bf8e8300；当前只保存交接，不继续开发。续接必读Docs/Design/2026-12-02-next-ai-handoff.md；全量Reports/Skills/20261202-all-roster，42席生产台UI已改但尚未重新打开验收。外部特效库尚未归档，须放打包目录之外。
+
+- 2026-12-02 装备问答再确认：战场按局外已拥有装备生成本局装备实例，不消耗局外装备本体。只读核对bump魔能秘境已有怪物掉落通知、品质动画与带词条的独立装备奖励，且有局外背包/穿戴/洗炼；未在客户端查到先拥有才能掉落的明确服务端判定，不把本项目规则冒认成bump已验证规则。具体来源和流程见 Docs/Handbook/equipment.md。
+
+
+- 2026-12-02 装备最新明确：装备首先通过各种途径在局外装备系统拥有，只有已拥有装备才有战场掉落资格；装备配置包含属性、掉落概率和词条。战场掉落后进入战场背包，左背包右场上英雄item，直接穿戴；掉落动画复用bump。不能把局外获取与战场掉落资格混为一谈。局内掉落实例是否消耗局外本体、结算归属等继续一问一答。对应 Docs/Handbook/equipment.md 和 decisions.md。
+
+
+- 2026-12-02 文档讨论补充：新版羁绊以 Docs/Handbook/heroes/synergy-design.md 为主要入口，六种族/六职业方向完整列出，运行CSV另列旧配表。Docs/Handbook/decisions.md逐项记录用户确认与待定，疑点一问一答。用户明确装备为怪物掉落进入战场背包，打开页左背包右场上英雄item，页内直接穿戴；装备自身配置含掉落概率和词条；掉落动画复用bump现成MiJingDropItem/BattleMiJingDropPanel流程，已只读定位，尚未迁入运行。掉落概率算法、词条数值、穿戴时机、跨关继承和付费细则仍待定。
+
+
+- 2026-12-02 用户转入批量制作，明确所有角色整理完成后需要把参考特效归档供人工逐个调技能，特效库必须放在打包目录之外，源包只读，选用依赖再迁入运行包。本轮新增角色技能生产台，现有8名可招募英雄32槽位：24独立普攻/主动时间轴（保留Knight两条、新增22条hero_*）及8被动配表入口；不覆盖已存在时间轴。UnitSkillBindings增可选UnitId/SkillId，规则与预热共用选择器，保留旧类型回退；单位/技能CSV及26项旧数据/时间轴逐字节不改。24入口实际模型/动作时长检查及重复生成保留检查通过，正常seed173十波Won，288次实例路由匹配，覆盖7英雄14种绑定；持弩骷髅/三星主动及全部特效美术仍未验收，42席未自动批准或接入。初次MCP中断/程序集引用编译问题均修正重跑，最终Console四类0，无手机构建。生产台菜单Little Game/Skills/角色技能生产台；报告Docs/Design/2026-12-02-skill-production-workbench.md，Reports/Skills/20261202-production。特效全库迁入尚未执行，下一阶段仍先人物闭环。另一路手册工作保留不清理。
+
+- 2026-12-02 战斗文档加入 VitePress 本地工作流：源码 Docs/Handbook，各独立规则分文件，装备/宠物各一完整模块。招募概率、英雄价格、人口经验、金币、当前羁绊由 Tools/Docs/prepare.mjs 从运行 CSV 生成；新页面登记 Tools/Docs/catalog.mjs。预览 npm run docs:dev，修改原CSV/源图后 npm run docs:sync，文档交付执行 npm run docs:build 并实际检查图文布局。当前实现、已确认方向、讨论中分别注明来源，实战/编辑器/概念图注明图注；历史长文与Reports保留。装备、宠物、副本、章节关数及付费细则仍待定，助手提案不得自动记为确认。手册维护细则 Docs/Handbook/workflow.md。
+
 - 2026-12-02 用户恢复继续开发。本轮完成既有赤蔷骑士普攻/盾锋的专用Timeline：Knight/Knight、Attack与派生Melee_Block_Attack→ShieldStrike，命中0.18/0.30秒，含停顿完整收招0.946111/0.761111秒；Knight普攻和ShieldStrike独立Knight绑定，共享shield_basic/shield_skill与storm_basic源文件不改，三星Rally仍旧绑定待验收。修运行播放器停顿重复扣时及总时长未映射结尾；真实模型8姿态对照、编辑器双阵营配置/资源检查、正常1金币招募及前三波通过，到第4波准备，10次采样规则/表现命中与收招差均小于0.001毫秒，盾锋自然满法力释放并扣血。纯规则/绑点测试通过，最终Console四类0；开发探针初次缺省类型/回收回调失败修正后重跑，记录不掩盖。退出Play、Combat未脏、GameView540×960。没有确认42席身份/新职业羁绊，没有新增招募角色或手机构建。详见Docs/Design/2026-12-02-knight-skill-calibration.md，Reports/Skills/20261202-knight；后续先骑士高星级再其余既有角色闭环。
 
 - 2026-12-01 最新用户目标是让已定角色进入正常招募/部署/升星/战斗，要求推进技能闭环，不再只做素材隔离审阅。已转为先校准赤蔷骑士现有普攻/盾锋；发现两条Timeline预览仍指旧Shield/Shield而非实际Knight/Knight，尚未修改。打开技能编辑器时遇storm_basic未保存草稿，未丢弃或覆盖，已备份Reports/Skills/20261201-handoff/preserved-storm-basic-editor-buffer.json及preserved-storm-basic-draft.json。用户因额度不足要求摘要入项目、所有内容立即提交推送，然后先停工；本轮明确授权全部提交到当前dev并推送origin。详细交接Docs/Design/2026-12-01-next-ai-handoff.md；42席仍为待审条件方案，不能自动认定所有称号/职业/技能数值已确认。O02/U05尚未新修复，后续先做实际技能闭环再分批接入。
-
-- 2026-12-02 用户转入批量制作，明确所有角色整理完成后需要把参考特效归档供人工逐个调技能，特效库必须放在打包目录之外，源包只读，选用依赖再迁入运行包。本轮新增角色技能生产台，现有8名可招募英雄32槽位：24独立普攻/主动时间轴（保留Knight两条、新增22条hero_*）及8被动配表入口；不覆盖已存在时间轴。UnitSkillBindings增可选UnitId/SkillId，规则与预热共用选择器，保留旧类型回退；单位/技能CSV及26项旧数据/时间轴逐字节不改。24入口实际模型/动作时长检查及重复生成保留检查通过，正常seed173十波Won，288次实例路由匹配，覆盖7英雄14种绑定；持弩骷髅/三星主动及全部特效美术仍未验收，42席未自动批准或接入。初次MCP中断/程序集引用编译问题均修正重跑，最终Console四类0，无手机构建。生产台菜单Little Game/Skills/角色技能生产台；报告Docs/Design/2026-12-02-skill-production-workbench.md，Reports/Skills/20261202-production。特效全库迁入尚未执行，下一阶段仍先人物闭环。另一路手册工作保留不清理。
 
 - 2026-12-01 继续H05～H09隔离素材修复：源五模型均Generic/NoAvatar，旧预览叠加外层GO与动作root各−90°导致倒地；源待机630曲线/模型均无缺路径。新ZeldaCandidateTrials仅在派生试样去外层重复轴向、生成Generic Avatar，精确选Idle/Walk/NormalAttack01_SwordShield或MagicWand；源Rig/FBX/Clip不改。补原包Sword01/02、Shield01/02、Axe01、Wand01/02，剔除UCX/UBX碰撞壳显示、盾局部X90°校准。H08用源Ally色板，其余PolyArt；H05/H09保留原深棕脸，另给可选FaceReadable暖棕面部材质槽（原色板偏移，不重画贴图、不改顶点UV权重bindpose索引集合，不算用户定肤色）。5席推荐15动作图，Walk/Attack各0～0.6s每0.1s检查，共70姿态/40渲染帧；均站立、外层根稳定、每状态7不同姿态，非完整循环/脚滑/技能时序/逐星级或实战验收。原43/42方案、称号归属用户备注保留，新增candidateAssemblyReview，建议H05/H06继续双骑士候选，仍非批准身份；H07持斧战士、H08/H09术士技能待论证。20使用源资产及此前138配表/绑点JSON/Clip哈希未变，无正常角色接入/玩法/MCP接口/手机构建/提交推送。图文Docs/Design/2026-12-01-zelda-candidate-repair.md，机器Reports/Design/20261201-zelda-candidates；新菜单Probe Zelda Candidate Rigs/Build Zelda Candidate Trials/Validate Zelda Candidate Playback由现有MCP调用。旧28席菜单报告保留历史，不拿旧倒地图作最新结论。
 

@@ -1,0 +1,12 @@
+{
+  "name": "little-game-docs",
+  "private": true,
+  "scripts": {
+    "docs:sync": "node Tools/Docs/prepare.mjs",
+    "docs:dev": "npm run docs:sync && vitepress dev Docs --host 127.0.0.1 --port 5173",
+    "docs:check": "npm run docs:sync && node Tools/Docs/check.mjs",
+    "docs:build": "npm run docs:check && vitepress build Docs",
+    "docs:preview": "vitepress preview Docs --host 127.0.0.1 --port 4173"
+  },
+  "devDependencies": { "vitepress": "1.6.4" }
+}

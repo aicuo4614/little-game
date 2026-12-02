@@ -1,0 +1,6140 @@
+[
+  {
+    "id": "H05",
+    "asset": "Assets/Package_Unit/Low/Base/Candidate_H05/Candidate_H05.prefab",
+    "renderers": [
+      {
+        "name": "Shield01SM",
+        "path": "Model/H05/root/weaponShield_l/Equipped_Shield01SM/Shield01SM",
+        "mesh": "Shield01SM",
+        "materials": [
+          {
+            "asset": "Assets/LittleGame/Art/ZeldaCandidateTrials/Materials/PolyArt.mat",
+            "shader": "Roco/Character",
+            "textures": [
+              "_BaseMap:Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/Zelda/Mapping/PolyArtTex.TGA",
+              "_IDMap:",
+              "_MaskMap:",
+              "_RampMap:"
+            ]
+          }
+        ],
+        "bones": []
+      },
+      {
+        "name": "Sword01SM",
+        "path": "Model/H05/root/weaponShield_r/Equipped_Sword01SM/Sword01SM",
+        "mesh": "Sword01SM",
+        "materials": [
+          {
+            "asset": "Assets/LittleGame/Art/ZeldaCandidateTrials/Materials/PolyArt.mat",
+            "shader": "Roco/Character",
+            "textures": [
+              "_BaseMap:Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/Zelda/Mapping/PolyArtTex.TGA",
+              "_IDMap:",
+              "_MaskMap:",
+              "_RampMap:"
+            ]
+          }
+        ],
+        "bones": []
+      },
+      {
+        "name": "TemplarSK 1",
+        "path": "Model/H05/TemplarSK 1",
+        "mesh": "TemplarSK",
+        "materials": [
+          {
+            "asset": "Assets/LittleGame/Art/ZeldaCandidateTrials/Materials/PolyArt.mat",
+            "shader": "Roco/Character",
+            "textures": [
+              "_BaseMap:Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/Zelda/Mapping/PolyArtTex.TGA",
+              "_IDMap:",
+              "_MaskMap:",
+              "_RampMap:"
+            ]
+          }
+        ],
+        "bones": [
+          "root",
+          "pelvis",
+          "spine_01",
+          "spine_02",
+          "spine_03",
+          "neck_01",
+          "head",
+          "goggle",
+          "clavicle_l",
+          "upperarm_l",
+          "lowerarm_l",
+          "hand_l",
+          "thumb_01_l",
+          "thumb_02_l",
+          "thumb_03_l",
+          "index_01_l",
+          "index_02_l",
+          "index_03_l",
+          "middle_01_l",
+          "middle_02_l",
+          "middle_03_l",
+          "ring_01_l",
+          "ring_02_l",
+          "ring_03_l",
+          "pinky_01_l",
+          "pinky_02_l",
+          "pinky_03_l",
+          "shoulderPad_l",
+          "clavicle_r",
+          "upperarm_r",
+          "lowerarm_r",
+          "hand_r",
+          "thumb_01_r",
+          "thumb_02_r",
+          "thumb_03_r",
+          "index_01_r",
+          "index_02_r",
+          "index_03_r",
+          "middle_01_r",
+          "middle_02_r",
+          "middle_03_r",
+          "ring_01_r",
+          "ring_02_r",
+          "ring_03_r",
+          "pinky_01_r",
+          "pinky_02_r",
+          "pinky_03_r",
+          "shoulderPad_r",
+          "backpackShield01",
+          "backpackShield02",
+          "weaponPosition_l",
+          "weaponPosition_r",
+          "weaponPositionTop",
+          "thigh_l",
+          "calf_l",
+          "foot_l",
+          "ball_l",
+          "thigh_r",
+          "calf_r",
+          "foot_r",
+          "ball_r",
+          "weaponShield_l",
+          "weaponShield_r"
+        ]
+      }
+    ],
+    "nodes": [
+      "Candidate_H05",
+      "Candidate_H05/Node_Root",
+      "Candidate_H05/Node_BodyCenter",
+      "Candidate_H05/Node_Head",
+      "Candidate_H05/Node_Spine",
+      "Candidate_H05/Node_LeftHand",
+      "Candidate_H05/Node_RightHand",
+      "Candidate_H05/Node_Custom1",
+      "Candidate_H05/Model",
+      "",
+      "root",
+      "root/pelvis",
+      "root/pelvis/spine_01",
+      "root/pelvis/spine_01/spine_02",
+      "root/pelvis/spine_01/spine_02/spine_03",
+      "root/pelvis/spine_01/spine_02/spine_03/backpackShield01",
+      "root/pelvis/spine_01/spine_02/spine_03/backpackShield01/backpackShield02",
+      "root/pelvis/spine_01/spine_02/spine_03/backpackShield01/weaponPosition_l",
+      "root/pelvis/spine_01/spine_02/spine_03/backpackShield01/weaponPosition_r",
+      "root/pelvis/spine_01/spine_02/spine_03/backpackShield01/weaponPositionTop",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/shoulderPad_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/index_01_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/index_01_l/index_02_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/index_01_l/index_02_l/index_03_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/middle_01_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/middle_01_l/middle_02_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/middle_01_l/middle_02_l/middle_03_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/pinky_01_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/pinky_01_l/pinky_02_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/pinky_01_l/pinky_02_l/pinky_03_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/ring_01_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/ring_01_l/ring_02_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/ring_01_l/ring_02_l/ring_03_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/thumb_01_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/thumb_01_l/thumb_02_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/thumb_01_l/thumb_02_l/thumb_03_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/shoulderPad_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/index_01_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/index_01_r/index_02_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/index_01_r/index_02_r/index_03_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/middle_01_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/middle_01_r/middle_02_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/middle_01_r/middle_02_r/middle_03_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/pinky_01_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/pinky_01_r/pinky_02_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/pinky_01_r/pinky_02_r/pinky_03_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/ring_01_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/ring_01_r/ring_02_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/ring_01_r/ring_02_r/ring_03_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/thumb_01_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/thumb_01_r/thumb_02_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/thumb_01_r/thumb_02_r/thumb_03_r",
+      "root/pelvis/spine_01/spine_02/spine_03/neck_01",
+      "root/pelvis/spine_01/spine_02/spine_03/neck_01/head",
+      "root/pelvis/spine_01/spine_02/spine_03/neck_01/head/goggle",
+      "root/pelvis/thigh_l",
+      "root/pelvis/thigh_l/calf_l",
+      "root/pelvis/thigh_l/calf_l/foot_l",
+      "root/pelvis/thigh_l/calf_l/foot_l/ball_l",
+      "root/pelvis/thigh_r",
+      "root/pelvis/thigh_r/calf_r",
+      "root/pelvis/thigh_r/calf_r/foot_r",
+      "root/pelvis/thigh_r/calf_r/foot_r/ball_r",
+      "root/weaponShield_l",
+      "root/weaponShield_l/Equipped_Shield01SM",
+      "root/weaponShield_l/Equipped_Shield01SM/Shield01SM",
+      "root/weaponShield_r",
+      "root/weaponShield_r/Equipped_Sword01SM",
+      "root/weaponShield_r/Equipped_Sword01SM/Sword01SM",
+      "TemplarSK 1"
+    ],
+    "missingCurves": []
+  },
+  {
+    "id": "H05",
+    "asset": "Assets/LittleGame/Art/ZeldaCandidateTrials/Prefabs/H05-PolyArt.prefab",
+    "renderers": [
+      {
+        "name": "Shield01SM",
+        "path": "H05/root/weaponShield_l/Equipped_Shield01SM/Shield01SM",
+        "mesh": "Shield01SM",
+        "materials": [
+          {
+            "asset": "Assets/LittleGame/Art/ZeldaCandidateTrials/Materials/PolyArt.mat",
+            "shader": "Roco/Character",
+            "textures": [
+              "_BaseMap:Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/Zelda/Mapping/PolyArtTex.TGA",
+              "_IDMap:",
+              "_MaskMap:",
+              "_RampMap:"
+            ]
+          }
+        ],
+        "bones": []
+      },
+      {
+        "name": "Sword01SM",
+        "path": "H05/root/weaponShield_r/Equipped_Sword01SM/Sword01SM",
+        "mesh": "Sword01SM",
+        "materials": [
+          {
+            "asset": "Assets/LittleGame/Art/ZeldaCandidateTrials/Materials/PolyArt.mat",
+            "shader": "Roco/Character",
+            "textures": [
+              "_BaseMap:Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/Zelda/Mapping/PolyArtTex.TGA",
+              "_IDMap:",
+              "_MaskMap:",
+              "_RampMap:"
+            ]
+          }
+        ],
+        "bones": []
+      },
+      {
+        "name": "TemplarSK 1",
+        "path": "H05/TemplarSK 1",
+        "mesh": "TemplarSK",
+        "materials": [
+          {
+            "asset": "Assets/LittleGame/Art/ZeldaCandidateTrials/Materials/PolyArt.mat",
+            "shader": "Roco/Character",
+            "textures": [
+              "_BaseMap:Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/Zelda/Mapping/PolyArtTex.TGA",
+              "_IDMap:",
+              "_MaskMap:",
+              "_RampMap:"
+            ]
+          }
+        ],
+        "bones": [
+          "root",
+          "pelvis",
+          "spine_01",
+          "spine_02",
+          "spine_03",
+          "neck_01",
+          "head",
+          "goggle",
+          "clavicle_l",
+          "upperarm_l",
+          "lowerarm_l",
+          "hand_l",
+          "thumb_01_l",
+          "thumb_02_l",
+          "thumb_03_l",
+          "index_01_l",
+          "index_02_l",
+          "index_03_l",
+          "middle_01_l",
+          "middle_02_l",
+          "middle_03_l",
+          "ring_01_l",
+          "ring_02_l",
+          "ring_03_l",
+          "pinky_01_l",
+          "pinky_02_l",
+          "pinky_03_l",
+          "shoulderPad_l",
+          "clavicle_r",
+          "upperarm_r",
+          "lowerarm_r",
+          "hand_r",
+          "thumb_01_r",
+          "thumb_02_r",
+          "thumb_03_r",
+          "index_01_r",
+          "index_02_r",
+          "index_03_r",
+          "middle_01_r",
+          "middle_02_r",
+          "middle_03_r",
+          "ring_01_r",
+          "ring_02_r",
+          "ring_03_r",
+          "pinky_01_r",
+          "pinky_02_r",
+          "pinky_03_r",
+          "shoulderPad_r",
+          "backpackShield01",
+          "backpackShield02",
+          "weaponPosition_l",
+          "weaponPosition_r",
+          "weaponPositionTop",
+          "thigh_l",
+          "calf_l",
+          "foot_l",
+          "ball_l",
+          "thigh_r",
+          "calf_r",
+          "foot_r",
+          "ball_r",
+          "weaponShield_l",
+          "weaponShield_r"
+        ]
+      }
+    ],
+    "nodes": [
+      "H05-PolyArt",
+      "",
+      "root",
+      "root/pelvis",
+      "root/pelvis/spine_01",
+      "root/pelvis/spine_01/spine_02",
+      "root/pelvis/spine_01/spine_02/spine_03",
+      "root/pelvis/spine_01/spine_02/spine_03/backpackShield01",
+      "root/pelvis/spine_01/spine_02/spine_03/backpackShield01/backpackShield02",
+      "root/pelvis/spine_01/spine_02/spine_03/backpackShield01/weaponPosition_l",
+      "root/pelvis/spine_01/spine_02/spine_03/backpackShield01/weaponPosition_r",
+      "root/pelvis/spine_01/spine_02/spine_03/backpackShield01/weaponPositionTop",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/shoulderPad_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/index_01_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/index_01_l/index_02_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/index_01_l/index_02_l/index_03_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/middle_01_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/middle_01_l/middle_02_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/middle_01_l/middle_02_l/middle_03_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/pinky_01_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/pinky_01_l/pinky_02_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/pinky_01_l/pinky_02_l/pinky_03_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/ring_01_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/ring_01_l/ring_02_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/ring_01_l/ring_02_l/ring_03_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/thumb_01_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/thumb_01_l/thumb_02_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/thumb_01_l/thumb_02_l/thumb_03_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/shoulderPad_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/index_01_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/index_01_r/index_02_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/index_01_r/index_02_r/index_03_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/middle_01_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/middle_01_r/middle_02_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/middle_01_r/middle_02_r/middle_03_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/pinky_01_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/pinky_01_r/pinky_02_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/pinky_01_r/pinky_02_r/pinky_03_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/ring_01_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/ring_01_r/ring_02_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/ring_01_r/ring_02_r/ring_03_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/thumb_01_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/thumb_01_r/thumb_02_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/thumb_01_r/thumb_02_r/thumb_03_r",
+      "root/pelvis/spine_01/spine_02/spine_03/neck_01",
+      "root/pelvis/spine_01/spine_02/spine_03/neck_01/head",
+      "root/pelvis/spine_01/spine_02/spine_03/neck_01/head/goggle",
+      "root/pelvis/thigh_l",
+      "root/pelvis/thigh_l/calf_l",
+      "root/pelvis/thigh_l/calf_l/foot_l",
+      "root/pelvis/thigh_l/calf_l/foot_l/ball_l",
+      "root/pelvis/thigh_r",
+      "root/pelvis/thigh_r/calf_r",
+      "root/pelvis/thigh_r/calf_r/foot_r",
+      "root/pelvis/thigh_r/calf_r/foot_r/ball_r",
+      "root/weaponShield_l",
+      "root/weaponShield_l/Equipped_Shield01SM",
+      "root/weaponShield_l/Equipped_Shield01SM/Shield01SM",
+      "root/weaponShield_r",
+      "root/weaponShield_r/Equipped_Sword01SM",
+      "root/weaponShield_r/Equipped_Sword01SM/Sword01SM",
+      "TemplarSK 1"
+    ],
+    "missingCurves": []
+  },
+  {
+    "id": "H09",
+    "asset": "Assets/Package_Unit/Low/Base/Candidate_H09/Candidate_H09.prefab",
+    "renderers": [
+      {
+        "name": "BattleMageSK 1",
+        "path": "Model/H09/BattleMageSK 1",
+        "mesh": "BattleMageSK",
+        "materials": [
+          {
+            "asset": "Assets/LittleGame/Art/ZeldaCandidateTrials/Materials/PolyArt.mat",
+            "shader": "Roco/Character",
+            "textures": [
+              "_BaseMap:Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/Zelda/Mapping/PolyArtTex.TGA",
+              "_IDMap:",
+              "_MaskMap:",
+              "_RampMap:"
+            ]
+          }
+        ],
+        "bones": [
+          "root",
+          "pelvis",
+          "spine_01",
+          "spine_02",
+          "spine_03",
+          "neck_01",
+          "head",
+          "goggle",
+          "clavicle_l",
+          "upperarm_l",
+          "lowerarm_l",
+          "hand_l",
+          "thumb_01_l",
+          "thumb_02_l",
+          "thumb_03_l",
+          "index_01_l",
+          "index_02_l",
+          "index_03_l",
+          "middle_01_l",
+          "middle_02_l",
+          "middle_03_l",
+          "ring_01_l",
+          "ring_02_l",
+          "ring_03_l",
+          "pinky_01_l",
+          "pinky_02_l",
+          "pinky_03_l",
+          "shoulderPad_l",
+          "clavicle_r",
+          "upperarm_r",
+          "lowerarm_r",
+          "hand_r",
+          "thumb_01_r",
+          "thumb_02_r",
+          "thumb_03_r",
+          "index_01_r",
+          "index_02_r",
+          "index_03_r",
+          "middle_01_r",
+          "middle_02_r",
+          "middle_03_r",
+          "ring_01_r",
+          "ring_02_r",
+          "ring_03_r",
+          "pinky_01_r",
+          "pinky_02_r",
+          "pinky_03_r",
+          "shoulderPad_r",
+          "backpackShield01",
+          "backpackShield02",
+          "weaponPosition_l",
+          "weaponPosition_r",
+          "weaponPositionTop",
+          "thigh_l",
+          "calf_l",
+          "foot_l",
+          "ball_l",
+          "thigh_r",
+          "calf_r",
+          "foot_r",
+          "ball_r",
+          "weaponShield_l",
+          "weaponShield_r"
+        ]
+      },
+      {
+        "name": "Equipped_Wand02SM",
+        "path": "Model/H09/root/weaponShield_r/Equipped_Wand02SM",
+        "mesh": "Wand02SM",
+        "materials": [
+          {
+            "asset": "Assets/LittleGame/Art/ZeldaCandidateTrials/Materials/PolyArt.mat",
+            "shader": "Roco/Character",
+            "textures": [
+              "_BaseMap:Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/Zelda/Mapping/PolyArtTex.TGA",
+              "_IDMap:",
+              "_MaskMap:",
+              "_RampMap:"
+            ]
+          }
+        ],
+        "bones": []
+      }
+    ],
+    "nodes": [
+      "Candidate_H09",
+      "Candidate_H09/Node_Root",
+      "Candidate_H09/Node_BodyCenter",
+      "Candidate_H09/Node_Head",
+      "Candidate_H09/Node_Spine",
+      "Candidate_H09/Node_LeftHand",
+      "Candidate_H09/Node_RightHand",
+      "Candidate_H09/Node_Custom1",
+      "Candidate_H09/Model",
+      "",
+      "BattleMageSK 1",
+      "root",
+      "root/pelvis",
+      "root/pelvis/spine_01",
+      "root/pelvis/spine_01/spine_02",
+      "root/pelvis/spine_01/spine_02/spine_03",
+      "root/pelvis/spine_01/spine_02/spine_03/backpackShield01",
+      "root/pelvis/spine_01/spine_02/spine_03/backpackShield01/backpackShield02",
+      "root/pelvis/spine_01/spine_02/spine_03/backpackShield01/weaponPosition_l",
+      "root/pelvis/spine_01/spine_02/spine_03/backpackShield01/weaponPosition_r",
+      "root/pelvis/spine_01/spine_02/spine_03/backpackShield01/weaponPositionTop",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/shoulderPad_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/index_01_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/index_01_l/index_02_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/index_01_l/index_02_l/index_03_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/middle_01_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/middle_01_l/middle_02_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/middle_01_l/middle_02_l/middle_03_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/pinky_01_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/pinky_01_l/pinky_02_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/pinky_01_l/pinky_02_l/pinky_03_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/ring_01_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/ring_01_l/ring_02_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/ring_01_l/ring_02_l/ring_03_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/thumb_01_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/thumb_01_l/thumb_02_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/thumb_01_l/thumb_02_l/thumb_03_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/shoulderPad_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/index_01_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/index_01_r/index_02_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/index_01_r/index_02_r/index_03_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/middle_01_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/middle_01_r/middle_02_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/middle_01_r/middle_02_r/middle_03_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/pinky_01_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/pinky_01_r/pinky_02_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/pinky_01_r/pinky_02_r/pinky_03_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/ring_01_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/ring_01_r/ring_02_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/ring_01_r/ring_02_r/ring_03_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/thumb_01_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/thumb_01_r/thumb_02_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/thumb_01_r/thumb_02_r/thumb_03_r",
+      "root/pelvis/spine_01/spine_02/spine_03/neck_01",
+      "root/pelvis/spine_01/spine_02/spine_03/neck_01/head",
+      "root/pelvis/spine_01/spine_02/spine_03/neck_01/head/goggle",
+      "root/pelvis/thigh_l",
+      "root/pelvis/thigh_l/calf_l",
+      "root/pelvis/thigh_l/calf_l/foot_l",
+      "root/pelvis/thigh_l/calf_l/foot_l/ball_l",
+      "root/pelvis/thigh_r",
+      "root/pelvis/thigh_r/calf_r",
+      "root/pelvis/thigh_r/calf_r/foot_r",
+      "root/pelvis/thigh_r/calf_r/foot_r/ball_r",
+      "root/weaponShield_l",
+      "root/weaponShield_r",
+      "root/weaponShield_r/Equipped_Wand02SM"
+    ],
+    "missingCurves": []
+  },
+  {
+    "id": "H09",
+    "asset": "Assets/LittleGame/Art/ZeldaCandidateTrials/Prefabs/H09-PolyArt.prefab",
+    "renderers": [
+      {
+        "name": "BattleMageSK 1",
+        "path": "H09/BattleMageSK 1",
+        "mesh": "BattleMageSK",
+        "materials": [
+          {
+            "asset": "Assets/LittleGame/Art/ZeldaCandidateTrials/Materials/PolyArt.mat",
+            "shader": "Roco/Character",
+            "textures": [
+              "_BaseMap:Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/Zelda/Mapping/PolyArtTex.TGA",
+              "_IDMap:",
+              "_MaskMap:",
+              "_RampMap:"
+            ]
+          }
+        ],
+        "bones": [
+          "root",
+          "pelvis",
+          "spine_01",
+          "spine_02",
+          "spine_03",
+          "neck_01",
+          "head",
+          "goggle",
+          "clavicle_l",
+          "upperarm_l",
+          "lowerarm_l",
+          "hand_l",
+          "thumb_01_l",
+          "thumb_02_l",
+          "thumb_03_l",
+          "index_01_l",
+          "index_02_l",
+          "index_03_l",
+          "middle_01_l",
+          "middle_02_l",
+          "middle_03_l",
+          "ring_01_l",
+          "ring_02_l",
+          "ring_03_l",
+          "pinky_01_l",
+          "pinky_02_l",
+          "pinky_03_l",
+          "shoulderPad_l",
+          "clavicle_r",
+          "upperarm_r",
+          "lowerarm_r",
+          "hand_r",
+          "thumb_01_r",
+          "thumb_02_r",
+          "thumb_03_r",
+          "index_01_r",
+          "index_02_r",
+          "index_03_r",
+          "middle_01_r",
+          "middle_02_r",
+          "middle_03_r",
+          "ring_01_r",
+          "ring_02_r",
+          "ring_03_r",
+          "pinky_01_r",
+          "pinky_02_r",
+          "pinky_03_r",
+          "shoulderPad_r",
+          "backpackShield01",
+          "backpackShield02",
+          "weaponPosition_l",
+          "weaponPosition_r",
+          "weaponPositionTop",
+          "thigh_l",
+          "calf_l",
+          "foot_l",
+          "ball_l",
+          "thigh_r",
+          "calf_r",
+          "foot_r",
+          "ball_r",
+          "weaponShield_l",
+          "weaponShield_r"
+        ]
+      },
+      {
+        "name": "Equipped_Wand02SM",
+        "path": "H09/root/weaponShield_r/Equipped_Wand02SM",
+        "mesh": "Wand02SM",
+        "materials": [
+          {
+            "asset": "Assets/LittleGame/Art/ZeldaCandidateTrials/Materials/PolyArt.mat",
+            "shader": "Roco/Character",
+            "textures": [
+              "_BaseMap:Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/Zelda/Mapping/PolyArtTex.TGA",
+              "_IDMap:",
+              "_MaskMap:",
+              "_RampMap:"
+            ]
+          }
+        ],
+        "bones": []
+      }
+    ],
+    "nodes": [
+      "H09-PolyArt",
+      "",
+      "BattleMageSK 1",
+      "root",
+      "root/pelvis",
+      "root/pelvis/spine_01",
+      "root/pelvis/spine_01/spine_02",
+      "root/pelvis/spine_01/spine_02/spine_03",
+      "root/pelvis/spine_01/spine_02/spine_03/backpackShield01",
+      "root/pelvis/spine_01/spine_02/spine_03/backpackShield01/backpackShield02",
+      "root/pelvis/spine_01/spine_02/spine_03/backpackShield01/weaponPosition_l",
+      "root/pelvis/spine_01/spine_02/spine_03/backpackShield01/weaponPosition_r",
+      "root/pelvis/spine_01/spine_02/spine_03/backpackShield01/weaponPositionTop",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/shoulderPad_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/index_01_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/index_01_l/index_02_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/index_01_l/index_02_l/index_03_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/middle_01_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/middle_01_l/middle_02_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/middle_01_l/middle_02_l/middle_03_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/pinky_01_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/pinky_01_l/pinky_02_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/pinky_01_l/pinky_02_l/pinky_03_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/ring_01_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/ring_01_l/ring_02_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/ring_01_l/ring_02_l/ring_03_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/thumb_01_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/thumb_01_l/thumb_02_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/thumb_01_l/thumb_02_l/thumb_03_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/shoulderPad_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/index_01_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/index_01_r/index_02_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/index_01_r/index_02_r/index_03_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/middle_01_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/middle_01_r/middle_02_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/middle_01_r/middle_02_r/middle_03_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/pinky_01_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/pinky_01_r/pinky_02_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/pinky_01_r/pinky_02_r/pinky_03_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/ring_01_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/ring_01_r/ring_02_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/ring_01_r/ring_02_r/ring_03_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/thumb_01_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/thumb_01_r/thumb_02_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/thumb_01_r/thumb_02_r/thumb_03_r",
+      "root/pelvis/spine_01/spine_02/spine_03/neck_01",
+      "root/pelvis/spine_01/spine_02/spine_03/neck_01/head",
+      "root/pelvis/spine_01/spine_02/spine_03/neck_01/head/goggle",
+      "root/pelvis/thigh_l",
+      "root/pelvis/thigh_l/calf_l",
+      "root/pelvis/thigh_l/calf_l/foot_l",
+      "root/pelvis/thigh_l/calf_l/foot_l/ball_l",
+      "root/pelvis/thigh_r",
+      "root/pelvis/thigh_r/calf_r",
+      "root/pelvis/thigh_r/calf_r/foot_r",
+      "root/pelvis/thigh_r/calf_r/foot_r/ball_r",
+      "root/weaponShield_l",
+      "root/weaponShield_r",
+      "root/weaponShield_r/Equipped_Wand02SM"
+    ],
+    "missingCurves": []
+  },
+  {
+    "id": "U05",
+    "asset": "Assets/Package_Unit/Low/Base/Candidate_U05/Candidate_U05.prefab",
+    "renderers": [
+      {
+        "name": "skeleton_swordsman",
+        "path": "Model/skeleton_swordsman",
+        "mesh": "skeleton_swordsman",
+        "materials": [
+          {
+            "asset": "Assets/LittleGame/Art/LocalRosterTrials/Materials/ffe382140d611ae0150cde5081658024.mat",
+            "shader": "Roco/Character",
+            "textures": [
+              "_BaseMap:Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/Characters/000_Texture&Material/Texture_Character_Ally.png",
+              "_IDMap:",
+              "_MaskMap:",
+              "_RampMap:"
+            ]
+          }
+        ],
+        "bones": [
+          "root",
+          "pelvis",
+          "belt1",
+          "front_flap_01",
+          "front_flap_02",
+          "front_flap_03",
+          "thigh_l",
+          "calf_l",
+          "foot_l",
+          "ball_l",
+          "thigh_r",
+          "calf_r",
+          "foot_r",
+          "ball_r",
+          "spine_01",
+          "spine_02",
+          "spine_03",
+          "clavicle_l",
+          "upperarm_l",
+          "lowerarm_l",
+          "hand_l",
+          "shield",
+          "thumb_01_l",
+          "thumb_02_l",
+          "thumb_03_l",
+          "index_01_l",
+          "index_02_l",
+          "index_03_l",
+          "middle_01_l",
+          "middle_02_l",
+          "middle_03_l",
+          "ring_01_l",
+          "ring_02_l",
+          "ring_03_l",
+          "clavicle_r",
+          "upperarm_r",
+          "lowerarm_r",
+          "hand_r",
+          "sword",
+          "thumb_01_r",
+          "thumb_02_r",
+          "thumb_03_r",
+          "index_01_r",
+          "index_02_r",
+          "index_03_r",
+          "middle_01_r",
+          "middle_02_r",
+          "middle_03_r",
+          "ring_01_r",
+          "ring_02_r",
+          "ring_03_r",
+          "neck_01",
+          "head",
+          "jaw"
+        ]
+      },
+      {
+        "name": "skeleton_swordsman_sword",
+        "path": "Model/skeleton_swordsman_sword",
+        "mesh": "skeleton_swordsman_sword",
+        "materials": [
+          {
+            "asset": "Assets/LittleGame/Art/LocalRosterTrials/Materials/ffe382140d611ae0150cde5081658024.mat",
+            "shader": "Roco/Character",
+            "textures": [
+              "_BaseMap:Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/Characters/000_Texture&Material/Texture_Character_Ally.png",
+              "_IDMap:",
+              "_MaskMap:",
+              "_RampMap:"
+            ]
+          }
+        ],
+        "bones": [
+          "root",
+          "pelvis",
+          "belt1",
+          "front_flap_01",
+          "front_flap_02",
+          "front_flap_03",
+          "thigh_l",
+          "calf_l",
+          "foot_l",
+          "ball_l",
+          "thigh_r",
+          "calf_r",
+          "foot_r",
+          "ball_r",
+          "spine_01",
+          "spine_02",
+          "spine_03",
+          "clavicle_l",
+          "upperarm_l",
+          "lowerarm_l",
+          "hand_l",
+          "shield",
+          "thumb_01_l",
+          "thumb_02_l",
+          "thumb_03_l",
+          "index_01_l",
+          "index_02_l",
+          "index_03_l",
+          "middle_01_l",
+          "middle_02_l",
+          "middle_03_l",
+          "ring_01_l",
+          "ring_02_l",
+          "ring_03_l",
+          "clavicle_r",
+          "upperarm_r",
+          "lowerarm_r",
+          "hand_r",
+          "sword",
+          "thumb_01_r",
+          "thumb_02_r",
+          "thumb_03_r",
+          "index_01_r",
+          "index_02_r",
+          "index_03_r",
+          "middle_01_r",
+          "middle_02_r",
+          "middle_03_r",
+          "ring_01_r",
+          "ring_02_r",
+          "ring_03_r",
+          "neck_01",
+          "head",
+          "jaw"
+        ]
+      }
+    ],
+    "nodes": [
+      "Candidate_U05",
+      "",
+      "root",
+      "root/pelvis",
+      "root/pelvis/belt1",
+      "root/pelvis/belt1/front_flap_01",
+      "root/pelvis/belt1/front_flap_01/front_flap_02",
+      "root/pelvis/belt1/front_flap_01/front_flap_02/front_flap_03",
+      "root/pelvis/spine_01",
+      "root/pelvis/spine_01/spine_02",
+      "root/pelvis/spine_01/spine_02/spine_03",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/index_01_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/index_01_l/index_02_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/index_01_l/index_02_l/index_03_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/middle_01_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/middle_01_l/middle_02_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/middle_01_l/middle_02_l/middle_03_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/ring_01_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/ring_01_l/ring_02_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/ring_01_l/ring_02_l/ring_03_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/shield",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/thumb_01_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/thumb_01_l/thumb_02_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/thumb_01_l/thumb_02_l/thumb_03_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/index_01_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/index_01_r/index_02_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/index_01_r/index_02_r/index_03_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/middle_01_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/middle_01_r/middle_02_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/middle_01_r/middle_02_r/middle_03_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/ring_01_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/ring_01_r/ring_02_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/ring_01_r/ring_02_r/ring_03_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/sword",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/thumb_01_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/thumb_01_r/thumb_02_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/thumb_01_r/thumb_02_r/thumb_03_r",
+      "root/pelvis/spine_01/spine_02/spine_03/neck_01",
+      "root/pelvis/spine_01/spine_02/spine_03/neck_01/head",
+      "root/pelvis/spine_01/spine_02/spine_03/neck_01/head/jaw",
+      "root/pelvis/thigh_l",
+      "root/pelvis/thigh_l/calf_l",
+      "root/pelvis/thigh_l/calf_l/foot_l",
+      "root/pelvis/thigh_l/calf_l/foot_l/ball_l",
+      "root/pelvis/thigh_r",
+      "root/pelvis/thigh_r/calf_r",
+      "root/pelvis/thigh_r/calf_r/foot_r",
+      "root/pelvis/thigh_r/calf_r/foot_r/ball_r",
+      "skeleton_swordsman",
+      "skeleton_swordsman_sword",
+      "Candidate_U05/Node_Root",
+      "Candidate_U05/Node_BodyCenter",
+      "Candidate_U05/Node_Head",
+      "Candidate_U05/Node_Spine",
+      "Candidate_U05/Node_LeftHand",
+      "Candidate_U05/Node_RightHand",
+      "Candidate_U05/Node_Custom1"
+    ],
+    "missingCurves": []
+  },
+  {
+    "id": "U05",
+    "asset": "Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/Characters/003_Undead_BoneGuard/skeleton_swordsman_animated.fbx",
+    "renderers": [
+      {
+        "name": "skeleton_swordsman",
+        "path": "skeleton_swordsman",
+        "mesh": "skeleton_swordsman",
+        "materials": [
+          {
+            "asset": "Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/Characters/003_Undead_BoneGuard/skeleton_swordsman_animated.fbx",
+            "shader": "Universal Render Pipeline/Lit",
+            "textures": [
+              "_MainTex:",
+              "_BaseMap:",
+              "_BumpMap:",
+              "_DetailNormalMap:",
+              "_SpecGlossMap:",
+              "_ParallaxMap:",
+              "_OcclusionMap:",
+              "_EmissionMap:",
+              "_DetailMask:",
+              "_DetailAlbedoMap:",
+              "_MetallicGlossMap:",
+              "unity_Lightmaps:",
+              "unity_LightmapsInd:",
+              "unity_ShadowMasks:"
+            ]
+          }
+        ],
+        "bones": [
+          "root",
+          "pelvis",
+          "belt1",
+          "front_flap_01",
+          "front_flap_02",
+          "front_flap_03",
+          "thigh_l",
+          "calf_l",
+          "foot_l",
+          "ball_l",
+          "thigh_r",
+          "calf_r",
+          "foot_r",
+          "ball_r",
+          "spine_01",
+          "spine_02",
+          "spine_03",
+          "clavicle_l",
+          "upperarm_l",
+          "lowerarm_l",
+          "hand_l",
+          "shield",
+          "thumb_01_l",
+          "thumb_02_l",
+          "thumb_03_l",
+          "index_01_l",
+          "index_02_l",
+          "index_03_l",
+          "middle_01_l",
+          "middle_02_l",
+          "middle_03_l",
+          "ring_01_l",
+          "ring_02_l",
+          "ring_03_l",
+          "clavicle_r",
+          "upperarm_r",
+          "lowerarm_r",
+          "hand_r",
+          "sword",
+          "thumb_01_r",
+          "thumb_02_r",
+          "thumb_03_r",
+          "index_01_r",
+          "index_02_r",
+          "index_03_r",
+          "middle_01_r",
+          "middle_02_r",
+          "middle_03_r",
+          "ring_01_r",
+          "ring_02_r",
+          "ring_03_r",
+          "neck_01",
+          "head",
+          "jaw"
+        ]
+      },
+      {
+        "name": "skeleton_swordsman_sword",
+        "path": "skeleton_swordsman_sword",
+        "mesh": "skeleton_swordsman_sword",
+        "materials": [
+          {
+            "asset": "Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/Characters/003_Undead_BoneGuard/skeleton_swordsman_animated.fbx",
+            "shader": "Universal Render Pipeline/Lit",
+            "textures": [
+              "_MainTex:",
+              "_BaseMap:",
+              "_BumpMap:",
+              "_DetailNormalMap:",
+              "_SpecGlossMap:",
+              "_ParallaxMap:",
+              "_OcclusionMap:",
+              "_EmissionMap:",
+              "_DetailMask:",
+              "_DetailAlbedoMap:",
+              "_MetallicGlossMap:",
+              "unity_Lightmaps:",
+              "unity_LightmapsInd:",
+              "unity_ShadowMasks:"
+            ]
+          }
+        ],
+        "bones": [
+          "root",
+          "pelvis",
+          "belt1",
+          "front_flap_01",
+          "front_flap_02",
+          "front_flap_03",
+          "thigh_l",
+          "calf_l",
+          "foot_l",
+          "ball_l",
+          "thigh_r",
+          "calf_r",
+          "foot_r",
+          "ball_r",
+          "spine_01",
+          "spine_02",
+          "spine_03",
+          "clavicle_l",
+          "upperarm_l",
+          "lowerarm_l",
+          "hand_l",
+          "shield",
+          "thumb_01_l",
+          "thumb_02_l",
+          "thumb_03_l",
+          "index_01_l",
+          "index_02_l",
+          "index_03_l",
+          "middle_01_l",
+          "middle_02_l",
+          "middle_03_l",
+          "ring_01_l",
+          "ring_02_l",
+          "ring_03_l",
+          "clavicle_r",
+          "upperarm_r",
+          "lowerarm_r",
+          "hand_r",
+          "sword",
+          "thumb_01_r",
+          "thumb_02_r",
+          "thumb_03_r",
+          "index_01_r",
+          "index_02_r",
+          "index_03_r",
+          "middle_01_r",
+          "middle_02_r",
+          "middle_03_r",
+          "ring_01_r",
+          "ring_02_r",
+          "ring_03_r",
+          "neck_01",
+          "head",
+          "jaw"
+        ]
+      }
+    ],
+    "nodes": [
+      "",
+      "root",
+      "root/pelvis",
+      "root/pelvis/belt1",
+      "root/pelvis/belt1/front_flap_01",
+      "root/pelvis/belt1/front_flap_01/front_flap_02",
+      "root/pelvis/belt1/front_flap_01/front_flap_02/front_flap_03",
+      "root/pelvis/spine_01",
+      "root/pelvis/spine_01/spine_02",
+      "root/pelvis/spine_01/spine_02/spine_03",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/index_01_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/index_01_l/index_02_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/index_01_l/index_02_l/index_03_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/middle_01_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/middle_01_l/middle_02_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/middle_01_l/middle_02_l/middle_03_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/ring_01_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/ring_01_l/ring_02_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/ring_01_l/ring_02_l/ring_03_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/shield",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/thumb_01_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/thumb_01_l/thumb_02_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/thumb_01_l/thumb_02_l/thumb_03_l",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/index_01_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/index_01_r/index_02_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/index_01_r/index_02_r/index_03_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/middle_01_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/middle_01_r/middle_02_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/middle_01_r/middle_02_r/middle_03_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/ring_01_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/ring_01_r/ring_02_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/ring_01_r/ring_02_r/ring_03_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/sword",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/thumb_01_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/thumb_01_r/thumb_02_r",
+      "root/pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/hand_r/thumb_01_r/thumb_02_r/thumb_03_r",
+      "root/pelvis/spine_01/spine_02/spine_03/neck_01",
+      "root/pelvis/spine_01/spine_02/spine_03/neck_01/head",
+      "root/pelvis/spine_01/spine_02/spine_03/neck_01/head/jaw",
+      "root/pelvis/thigh_l",
+      "root/pelvis/thigh_l/calf_l",
+      "root/pelvis/thigh_l/calf_l/foot_l",
+      "root/pelvis/thigh_l/calf_l/foot_l/ball_l",
+      "root/pelvis/thigh_r",
+      "root/pelvis/thigh_r/calf_r",
+      "root/pelvis/thigh_r/calf_r/foot_r",
+      "root/pelvis/thigh_r/calf_r/foot_r/ball_r",
+      "skeleton_swordsman",
+      "skeleton_swordsman_sword"
+    ]
+  },
+  {
+    "id": "B02",
+    "asset": "Assets/Package_Unit/Low/Base/Candidate_B02/Candidate_B02.prefab",
+    "renderers": [
+      {
+        "name": "DaggerMesh",
+        "path": "Model/B02/Body/Spine01/Spine02/Spine03/UpperArm_R/LowerArm_R/Hand_R/Dagger/DaggerMesh",
+        "mesh": "DaggerMesh",
+        "materials": [
+          {
+            "asset": "Assets/LittleGame/Art/LocalRosterTrials/Materials/5768ca2e37034530b5d73879754dadb8.mat",
+            "shader": "Roco/Character",
+            "textures": [
+              "_BaseMap:Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/RPGMonsterWave02Polyart/Textures/PolyartDefaultTex.png",
+              "_IDMap:",
+              "_MaskMap:",
+              "_RampMap:"
+            ]
+          }
+        ],
+        "bones": []
+      },
+      {
+        "name": "RatAssasinMesh",
+        "path": "Model/B02/RatAssasinMesh",
+        "mesh": "RatAssasinMesh",
+        "materials": [
+          {
+            "asset": "Assets/LittleGame/Art/LocalRosterTrials/Materials/5768ca2e37034530b5d73879754dadb8.mat",
+            "shader": "Roco/Character",
+            "textures": [
+              "_BaseMap:Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/RPGMonsterWave02Polyart/Textures/PolyartDefaultTex.png",
+              "_IDMap:",
+              "_MaskMap:",
+              "_RampMap:"
+            ]
+          }
+        ],
+        "bones": [
+          "Body",
+          "Spine01",
+          "Spine02",
+          "Spine03",
+          "Neck",
+          "Head",
+          "LowerJaw01",
+          "LowerJaw02",
+          "LowerJaw03",
+          "LowerJaw04",
+          "UpperJaw01",
+          "UpperJaw02",
+          "UpperJaw03",
+          "Nose",
+          "LowerEyelid_L",
+          "UpperEyelid_L",
+          "UpperEyelid_R",
+          "LowerEyelid_R",
+          "Ear01_L",
+          "Ear02_L",
+          "Ear01_R",
+          "Ear02_R",
+          "UpperArm_L",
+          "LowerArm_L",
+          "Hand_L",
+          "Thumb01_L",
+          "Thumb02_L",
+          "Thumb03_L",
+          "Index01_L",
+          "Index02_L",
+          "Index03_L",
+          "Middle01_L",
+          "Middle02_L",
+          "Middle03_L",
+          "Pinky01_L",
+          "Pinky02_L",
+          "Pinky03_L",
+          "UpperArm_R",
+          "LowerArm_R",
+          "Hand_R",
+          "Thumb01_R",
+          "Thumb02_R",
+          "Thumb03_R",
+          "Index01_R",
+          "Index02_R",
+          "Index03_R",
+          "Middle01_R",
+          "Middle02_R",
+          "Middle03_R",
+          "Pinky01_R",
+          "Pinky02_R",
+          "Pinky03_R",
+          "Dagger",
+          "UpperLeg_L",
+          "LowerLeg_L",
+          "Foot_L",
+          "FootBall_L",
+          "Toe_L",
+          "UpperLeg_R",
+          "LowerLeg_R",
+          "Foot_R",
+          "FootBall_R",
+          "Toe_R",
+          "Tail01",
+          "Tail02",
+          "Tail03",
+          "Tail04",
+          "Tail05",
+          "Tail06"
+        ]
+      }
+    ],
+    "nodes": [
+      "Candidate_B02",
+      "Candidate_B02/Model",
+      "",
+      "Body",
+      "Body/Spine01",
+      "Body/Spine01/Spine02",
+      "Body/Spine01/Spine02/Spine03",
+      "Body/Spine01/Spine02/Spine03/Neck",
+      "Body/Spine01/Spine02/Spine03/Neck/Head",
+      "Body/Spine01/Spine02/Spine03/Neck/Head/Ear01_L",
+      "Body/Spine01/Spine02/Spine03/Neck/Head/Ear01_L/Ear02_L",
+      "Body/Spine01/Spine02/Spine03/Neck/Head/Ear01_R",
+      "Body/Spine01/Spine02/Spine03/Neck/Head/Ear01_R/Ear02_R",
+      "Body/Spine01/Spine02/Spine03/Neck/Head/LowerJaw01",
+      "Body/Spine01/Spine02/Spine03/Neck/Head/LowerJaw01/LowerJaw02",
+      "Body/Spine01/Spine02/Spine03/Neck/Head/LowerJaw01/LowerJaw02/LowerJaw03",
+      "Body/Spine01/Spine02/Spine03/Neck/Head/LowerJaw01/LowerJaw04",
+      "Body/Spine01/Spine02/Spine03/Neck/Head/UpperJaw01",
+      "Body/Spine01/Spine02/Spine03/Neck/Head/UpperJaw01/UpperJaw02",
+      "Body/Spine01/Spine02/Spine03/Neck/Head/UpperJaw01/UpperJaw02/LowerEyelid_L",
+      "Body/Spine01/Spine02/Spine03/Neck/Head/UpperJaw01/UpperJaw02/LowerEyelid_R",
+      "Body/Spine01/Spine02/Spine03/Neck/Head/UpperJaw01/UpperJaw02/UpperEyelid_L",
+      "Body/Spine01/Spine02/Spine03/Neck/Head/UpperJaw01/UpperJaw02/UpperEyelid_R",
+      "Body/Spine01/Spine02/Spine03/Neck/Head/UpperJaw01/UpperJaw02/UpperJaw03",
+      "Body/Spine01/Spine02/Spine03/Neck/Head/UpperJaw01/UpperJaw02/UpperJaw03/Nose",
+      "Body/Spine01/Spine02/Spine03/UpperArm_L",
+      "Body/Spine01/Spine02/Spine03/UpperArm_L/LowerArm_L",
+      "Body/Spine01/Spine02/Spine03/UpperArm_L/LowerArm_L/Hand_L",
+      "Body/Spine01/Spine02/Spine03/UpperArm_L/LowerArm_L/Hand_L/Index01_L",
+      "Body/Spine01/Spine02/Spine03/UpperArm_L/LowerArm_L/Hand_L/Index01_L/Index02_L",
+      "Body/Spine01/Spine02/Spine03/UpperArm_L/LowerArm_L/Hand_L/Index01_L/Index02_L/Index03_L",
+      "Body/Spine01/Spine02/Spine03/UpperArm_L/LowerArm_L/Hand_L/Middle01_L",
+      "Body/Spine01/Spine02/Spine03/UpperArm_L/LowerArm_L/Hand_L/Middle01_L/Middle02_L",
+      "Body/Spine01/Spine02/Spine03/UpperArm_L/LowerArm_L/Hand_L/Middle01_L/Middle02_L/Middle03_L",
+      "Body/Spine01/Spine02/Spine03/UpperArm_L/LowerArm_L/Hand_L/Pinky01_L",
+      "Body/Spine01/Spine02/Spine03/UpperArm_L/LowerArm_L/Hand_L/Pinky01_L/Pinky02_L",
+      "Body/Spine01/Spine02/Spine03/UpperArm_L/LowerArm_L/Hand_L/Pinky01_L/Pinky02_L/Pinky03_L",
+      "Body/Spine01/Spine02/Spine03/UpperArm_L/LowerArm_L/Hand_L/Thumb01_L",
+      "Body/Spine01/Spine02/Spine03/UpperArm_L/LowerArm_L/Hand_L/Thumb01_L/Thumb02_L",
+      "Body/Spine01/Spine02/Spine03/UpperArm_L/LowerArm_L/Hand_L/Thumb01_L/Thumb02_L/Thumb03_L",
+      "Body/Spine01/Spine02/Spine03/UpperArm_R",
+      "Body/Spine01/Spine02/Spine03/UpperArm_R/LowerArm_R",
+      "Body/Spine01/Spine02/Spine03/UpperArm_R/LowerArm_R/Hand_R",
+      "Body/Spine01/Spine02/Spine03/UpperArm_R/LowerArm_R/Hand_R/Dagger",
+      "Body/Spine01/Spine02/Spine03/UpperArm_R/LowerArm_R/Hand_R/Dagger/DaggerMesh",
+      "Body/Spine01/Spine02/Spine03/UpperArm_R/LowerArm_R/Hand_R/Index01_R",
+      "Body/Spine01/Spine02/Spine03/UpperArm_R/LowerArm_R/Hand_R/Index01_R/Index02_R",
+      "Body/Spine01/Spine02/Spine03/UpperArm_R/LowerArm_R/Hand_R/Index01_R/Index02_R/Index03_R",
+      "Body/Spine01/Spine02/Spine03/UpperArm_R/LowerArm_R/Hand_R/Middle01_R",
+      "Body/Spine01/Spine02/Spine03/UpperArm_R/LowerArm_R/Hand_R/Middle01_R/Middle02_R",
+      "Body/Spine01/Spine02/Spine03/UpperArm_R/LowerArm_R/Hand_R/Middle01_R/Middle02_R/Middle03_R",
+      "Body/Spine01/Spine02/Spine03/UpperArm_R/LowerArm_R/Hand_R/Pinky01_R",
+      "Body/Spine01/Spine02/Spine03/UpperArm_R/LowerArm_R/Hand_R/Pinky01_R/Pinky02_R",
+      "Body/Spine01/Spine02/Spine03/UpperArm_R/LowerArm_R/Hand_R/Pinky01_R/Pinky02_R/Pinky03_R",
+      "Body/Spine01/Spine02/Spine03/UpperArm_R/LowerArm_R/Hand_R/Thumb01_R",
+      "Body/Spine01/Spine02/Spine03/UpperArm_R/LowerArm_R/Hand_R/Thumb01_R/Thumb02_R",
+      "Body/Spine01/Spine02/Spine03/UpperArm_R/LowerArm_R/Hand_R/Thumb01_R/Thumb02_R/Thumb03_R",
+      "Body/Tail01",
+      "Body/Tail01/Tail02",
+      "Body/Tail01/Tail02/Tail03",
+      "Body/Tail01/Tail02/Tail03/Tail04",
+      "Body/Tail01/Tail02/Tail03/Tail04/Tail05",
+      "Body/Tail01/Tail02/Tail03/Tail04/Tail05/Tail06",
+      "Body/UpperLeg_L",
+      "Body/UpperLeg_L/LowerLeg_L",
+      "Body/UpperLeg_L/LowerLeg_L/Foot_L",
+      "Body/UpperLeg_L/LowerLeg_L/Foot_L/FootBall_L",
+      "Body/UpperLeg_L/LowerLeg_L/Foot_L/FootBall_L/Toe_L",
+      "Body/UpperLeg_R",
+      "Body/UpperLeg_R/LowerLeg_R",
+      "Body/UpperLeg_R/LowerLeg_R/Foot_R",
+      "Body/UpperLeg_R/LowerLeg_R/Foot_R/FootBall_R",
+      "Body/UpperLeg_R/LowerLeg_R/Foot_R/FootBall_R/Toe_R",
+      "RatAssasinMesh",
+      "Candidate_B02/Node_Root",
+      "Candidate_B02/Node_BodyCenter",
+      "Candidate_B02/Node_Head",
+      "Candidate_B02/Node_Spine",
+      "Candidate_B02/Node_LeftHand",
+      "Candidate_B02/Node_RightHand",
+      "Candidate_B02/Node_Custom1"
+    ],
+    "missingCurves": [
+      {
+        "clip": "Candidate_B02_Idle",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Candidate_B02_Idle",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Candidate_B02_Idle",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Candidate_B02_Idle",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Candidate_B02_Idle",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Candidate_B02_Idle",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Candidate_B02_Idle",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Candidate_B02_Idle",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Candidate_B02_Idle",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Candidate_B02_Idle",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Candidate_B02_Walk",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Candidate_B02_Walk",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Candidate_B02_Walk",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Candidate_B02_Walk",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Candidate_B02_Walk",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Candidate_B02_Walk",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Candidate_B02_Walk",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Candidate_B02_Walk",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Candidate_B02_Walk",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Candidate_B02_Walk",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Candidate_B02_Attack",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Candidate_B02_Attack",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Candidate_B02_Attack",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Candidate_B02_Attack",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Candidate_B02_Attack",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Candidate_B02_Attack",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Candidate_B02_Attack",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Candidate_B02_Attack",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Candidate_B02_Attack",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Candidate_B02_Attack",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      }
+    ]
+  },
+  {
+    "id": "B02",
+    "asset": "Assets/LittleGame/Art/LocalRosterTrials/Prefabs/B02.prefab",
+    "renderers": [
+      {
+        "name": "DaggerMesh",
+        "path": "B02/Body/Spine01/Spine02/Spine03/UpperArm_R/LowerArm_R/Hand_R/Dagger/DaggerMesh",
+        "mesh": "DaggerMesh",
+        "materials": [
+          {
+            "asset": "Assets/LittleGame/Art/LocalRosterTrials/Materials/5768ca2e37034530b5d73879754dadb8.mat",
+            "shader": "Roco/Character",
+            "textures": [
+              "_BaseMap:Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/RPGMonsterWave02Polyart/Textures/PolyartDefaultTex.png",
+              "_IDMap:",
+              "_MaskMap:",
+              "_RampMap:"
+            ]
+          }
+        ],
+        "bones": []
+      },
+      {
+        "name": "RatAssasinMesh",
+        "path": "B02/RatAssasinMesh",
+        "mesh": "RatAssasinMesh",
+        "materials": [
+          {
+            "asset": "Assets/LittleGame/Art/LocalRosterTrials/Materials/5768ca2e37034530b5d73879754dadb8.mat",
+            "shader": "Roco/Character",
+            "textures": [
+              "_BaseMap:Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/RPGMonsterWave02Polyart/Textures/PolyartDefaultTex.png",
+              "_IDMap:",
+              "_MaskMap:",
+              "_RampMap:"
+            ]
+          }
+        ],
+        "bones": [
+          "Body",
+          "Spine01",
+          "Spine02",
+          "Spine03",
+          "Neck",
+          "Head",
+          "LowerJaw01",
+          "LowerJaw02",
+          "LowerJaw03",
+          "LowerJaw04",
+          "UpperJaw01",
+          "UpperJaw02",
+          "UpperJaw03",
+          "Nose",
+          "LowerEyelid_L",
+          "UpperEyelid_L",
+          "UpperEyelid_R",
+          "LowerEyelid_R",
+          "Ear01_L",
+          "Ear02_L",
+          "Ear01_R",
+          "Ear02_R",
+          "UpperArm_L",
+          "LowerArm_L",
+          "Hand_L",
+          "Thumb01_L",
+          "Thumb02_L",
+          "Thumb03_L",
+          "Index01_L",
+          "Index02_L",
+          "Index03_L",
+          "Middle01_L",
+          "Middle02_L",
+          "Middle03_L",
+          "Pinky01_L",
+          "Pinky02_L",
+          "Pinky03_L",
+          "UpperArm_R",
+          "LowerArm_R",
+          "Hand_R",
+          "Thumb01_R",
+          "Thumb02_R",
+          "Thumb03_R",
+          "Index01_R",
+          "Index02_R",
+          "Index03_R",
+          "Middle01_R",
+          "Middle02_R",
+          "Middle03_R",
+          "Pinky01_R",
+          "Pinky02_R",
+          "Pinky03_R",
+          "Dagger",
+          "UpperLeg_L",
+          "LowerLeg_L",
+          "Foot_L",
+          "FootBall_L",
+          "Toe_L",
+          "UpperLeg_R",
+          "LowerLeg_R",
+          "Foot_R",
+          "FootBall_R",
+          "Toe_R",
+          "Tail01",
+          "Tail02",
+          "Tail03",
+          "Tail04",
+          "Tail05",
+          "Tail06"
+        ]
+      }
+    ],
+    "nodes": [
+      "B02",
+      "",
+      "Body",
+      "Body/Spine01",
+      "Body/Spine01/Spine02",
+      "Body/Spine01/Spine02/Spine03",
+      "Body/Spine01/Spine02/Spine03/Neck",
+      "Body/Spine01/Spine02/Spine03/Neck/Head",
+      "Body/Spine01/Spine02/Spine03/Neck/Head/Ear01_L",
+      "Body/Spine01/Spine02/Spine03/Neck/Head/Ear01_L/Ear02_L",
+      "Body/Spine01/Spine02/Spine03/Neck/Head/Ear01_R",
+      "Body/Spine01/Spine02/Spine03/Neck/Head/Ear01_R/Ear02_R",
+      "Body/Spine01/Spine02/Spine03/Neck/Head/LowerJaw01",
+      "Body/Spine01/Spine02/Spine03/Neck/Head/LowerJaw01/LowerJaw02",
+      "Body/Spine01/Spine02/Spine03/Neck/Head/LowerJaw01/LowerJaw02/LowerJaw03",
+      "Body/Spine01/Spine02/Spine03/Neck/Head/LowerJaw01/LowerJaw04",
+      "Body/Spine01/Spine02/Spine03/Neck/Head/UpperJaw01",
+      "Body/Spine01/Spine02/Spine03/Neck/Head/UpperJaw01/UpperJaw02",
+      "Body/Spine01/Spine02/Spine03/Neck/Head/UpperJaw01/UpperJaw02/LowerEyelid_L",
+      "Body/Spine01/Spine02/Spine03/Neck/Head/UpperJaw01/UpperJaw02/LowerEyelid_R",
+      "Body/Spine01/Spine02/Spine03/Neck/Head/UpperJaw01/UpperJaw02/UpperEyelid_L",
+      "Body/Spine01/Spine02/Spine03/Neck/Head/UpperJaw01/UpperJaw02/UpperEyelid_R",
+      "Body/Spine01/Spine02/Spine03/Neck/Head/UpperJaw01/UpperJaw02/UpperJaw03",
+      "Body/Spine01/Spine02/Spine03/Neck/Head/UpperJaw01/UpperJaw02/UpperJaw03/Nose",
+      "Body/Spine01/Spine02/Spine03/UpperArm_L",
+      "Body/Spine01/Spine02/Spine03/UpperArm_L/LowerArm_L",
+      "Body/Spine01/Spine02/Spine03/UpperArm_L/LowerArm_L/Hand_L",
+      "Body/Spine01/Spine02/Spine03/UpperArm_L/LowerArm_L/Hand_L/Index01_L",
+      "Body/Spine01/Spine02/Spine03/UpperArm_L/LowerArm_L/Hand_L/Index01_L/Index02_L",
+      "Body/Spine01/Spine02/Spine03/UpperArm_L/LowerArm_L/Hand_L/Index01_L/Index02_L/Index03_L",
+      "Body/Spine01/Spine02/Spine03/UpperArm_L/LowerArm_L/Hand_L/Middle01_L",
+      "Body/Spine01/Spine02/Spine03/UpperArm_L/LowerArm_L/Hand_L/Middle01_L/Middle02_L",
+      "Body/Spine01/Spine02/Spine03/UpperArm_L/LowerArm_L/Hand_L/Middle01_L/Middle02_L/Middle03_L",
+      "Body/Spine01/Spine02/Spine03/UpperArm_L/LowerArm_L/Hand_L/Pinky01_L",
+      "Body/Spine01/Spine02/Spine03/UpperArm_L/LowerArm_L/Hand_L/Pinky01_L/Pinky02_L",
+      "Body/Spine01/Spine02/Spine03/UpperArm_L/LowerArm_L/Hand_L/Pinky01_L/Pinky02_L/Pinky03_L",
+      "Body/Spine01/Spine02/Spine03/UpperArm_L/LowerArm_L/Hand_L/Thumb01_L",
+      "Body/Spine01/Spine02/Spine03/UpperArm_L/LowerArm_L/Hand_L/Thumb01_L/Thumb02_L",
+      "Body/Spine01/Spine02/Spine03/UpperArm_L/LowerArm_L/Hand_L/Thumb01_L/Thumb02_L/Thumb03_L",
+      "Body/Spine01/Spine02/Spine03/UpperArm_R",
+      "Body/Spine01/Spine02/Spine03/UpperArm_R/LowerArm_R",
+      "Body/Spine01/Spine02/Spine03/UpperArm_R/LowerArm_R/Hand_R",
+      "Body/Spine01/Spine02/Spine03/UpperArm_R/LowerArm_R/Hand_R/Dagger",
+      "Body/Spine01/Spine02/Spine03/UpperArm_R/LowerArm_R/Hand_R/Dagger/DaggerMesh",
+      "Body/Spine01/Spine02/Spine03/UpperArm_R/LowerArm_R/Hand_R/Index01_R",
+      "Body/Spine01/Spine02/Spine03/UpperArm_R/LowerArm_R/Hand_R/Index01_R/Index02_R",
+      "Body/Spine01/Spine02/Spine03/UpperArm_R/LowerArm_R/Hand_R/Index01_R/Index02_R/Index03_R",
+      "Body/Spine01/Spine02/Spine03/UpperArm_R/LowerArm_R/Hand_R/Middle01_R",
+      "Body/Spine01/Spine02/Spine03/UpperArm_R/LowerArm_R/Hand_R/Middle01_R/Middle02_R",
+      "Body/Spine01/Spine02/Spine03/UpperArm_R/LowerArm_R/Hand_R/Middle01_R/Middle02_R/Middle03_R",
+      "Body/Spine01/Spine02/Spine03/UpperArm_R/LowerArm_R/Hand_R/Pinky01_R",
+      "Body/Spine01/Spine02/Spine03/UpperArm_R/LowerArm_R/Hand_R/Pinky01_R/Pinky02_R",
+      "Body/Spine01/Spine02/Spine03/UpperArm_R/LowerArm_R/Hand_R/Pinky01_R/Pinky02_R/Pinky03_R",
+      "Body/Spine01/Spine02/Spine03/UpperArm_R/LowerArm_R/Hand_R/Thumb01_R",
+      "Body/Spine01/Spine02/Spine03/UpperArm_R/LowerArm_R/Hand_R/Thumb01_R/Thumb02_R",
+      "Body/Spine01/Spine02/Spine03/UpperArm_R/LowerArm_R/Hand_R/Thumb01_R/Thumb02_R/Thumb03_R",
+      "Body/Tail01",
+      "Body/Tail01/Tail02",
+      "Body/Tail01/Tail02/Tail03",
+      "Body/Tail01/Tail02/Tail03/Tail04",
+      "Body/Tail01/Tail02/Tail03/Tail04/Tail05",
+      "Body/Tail01/Tail02/Tail03/Tail04/Tail05/Tail06",
+      "Body/UpperLeg_L",
+      "Body/UpperLeg_L/LowerLeg_L",
+      "Body/UpperLeg_L/LowerLeg_L/Foot_L",
+      "Body/UpperLeg_L/LowerLeg_L/Foot_L/FootBall_L",
+      "Body/UpperLeg_L/LowerLeg_L/Foot_L/FootBall_L/Toe_L",
+      "Body/UpperLeg_R",
+      "Body/UpperLeg_R/LowerLeg_R",
+      "Body/UpperLeg_R/LowerLeg_R/Foot_R",
+      "Body/UpperLeg_R/LowerLeg_R/Foot_R/FootBall_R",
+      "Body/UpperLeg_R/LowerLeg_R/Foot_R/FootBall_R/Toe_R",
+      "RatAssasinMesh"
+    ],
+    "missingCurves": [
+      {
+        "clip": "IdleNormal",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "IdleNormal",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "IdleNormal",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "IdleNormal",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "IdleNormal",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "IdleNormal",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "IdleNormal",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "IdleNormal",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "IdleNormal",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "IdleNormal",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "IdleBattle",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "IdleBattle",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "IdleBattle",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "IdleBattle",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "IdleBattle",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "IdleBattle",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "IdleBattle",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "IdleBattle",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "IdleBattle",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "IdleBattle",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Attack01",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Attack01",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Attack01",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Attack01",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Attack01",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Attack01",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Attack01",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Attack01",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Attack01",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Attack01",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Attack02",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Attack02",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Attack02",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Attack02",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Attack02",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Attack02",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Attack02",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Attack02",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Attack02",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Attack02",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Taunting",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Taunting",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Taunting",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Taunting",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Taunting",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Taunting",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Taunting",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Taunting",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Taunting",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Taunting",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Victory",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Victory",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Victory",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Victory",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Victory",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Victory",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Victory",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Victory",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Victory",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Victory",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Walk",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Walk",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Walk",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Walk",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Walk",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Walk",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Walk",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Walk",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Walk",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Walk",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "WalkBack",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "WalkBack",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "WalkBack",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "WalkBack",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "WalkBack",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "WalkBack",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "WalkBack",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "WalkBack",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "WalkBack",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "WalkBack",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "WalkLeft",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "WalkLeft",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "WalkLeft",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "WalkLeft",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "WalkLeft",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "WalkLeft",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "WalkLeft",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "WalkLeft",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "WalkLeft",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "WalkLeft",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "WalkRight",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "WalkRight",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "WalkRight",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "WalkRight",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "WalkRight",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "WalkRight",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "WalkRight",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "WalkRight",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "WalkRight",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "WalkRight",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Run",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Run",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Run",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Run",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Run",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Run",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Run",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Run",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Run",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Run",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "SenseSomethingST",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "SenseSomethingST",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "SenseSomethingST",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "SenseSomethingST",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "SenseSomethingST",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "SenseSomethingST",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "SenseSomethingST",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "SenseSomethingST",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "SenseSomethingST",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "SenseSomethingST",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "SenseSomethingRPT",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "SenseSomethingRPT",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "SenseSomethingRPT",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "SenseSomethingRPT",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "SenseSomethingRPT",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "SenseSomethingRPT",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "SenseSomethingRPT",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "SenseSomethingRPT",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "SenseSomethingRPT",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "SenseSomethingRPT",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "GetHit",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "GetHit",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "GetHit",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "GetHit",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "GetHit",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "GetHit",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "GetHit",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "GetHit",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "GetHit",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "GetHit",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Dizzy",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Dizzy",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Dizzy",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Dizzy",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Dizzy",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Dizzy",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Dizzy",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Dizzy",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Dizzy",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Dizzy",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Die",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Die",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Die",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Die",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Die",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Die",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Die",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Die",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Die",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Die",
+        "path": "DaggerMesh",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      }
+    ]
+  },
+  {
+    "id": "B06",
+    "asset": "Assets/Package_Unit/Low/Base/Candidate_B06/Candidate_B06.prefab",
+    "renderers": [
+      {
+        "name": "Burrow",
+        "path": "Model/Burrow/Burrow",
+        "mesh": "Burrow",
+        "materials": [
+          {
+            "asset": "Assets/LittleGame/Art/ExpansionTrials/Materials/Burrow_b282a40c.mat",
+            "shader": "Roco/Character",
+            "textures": [
+              "_BaseMap:Assets/LittleGame/Art/ExpansionSources/20261201/pack03/Monsters Ultimate Pack 03 Cute Series/Burrow Cute Series/Textures/Burrow.psd",
+              "_IDMap:",
+              "_MaskMap:",
+              "_RampMap:"
+            ]
+          }
+        ],
+        "bones": [
+          "RigPelvis",
+          "RigSpine1",
+          "RigRLeg1",
+          "RigHead",
+          "RigRibcage",
+          "RigRArm1",
+          "RigRLeg2",
+          "RigTail1",
+          "RigRArmFinger1",
+          "RigRArmPalm",
+          "RigRArmFinger3",
+          "RigRArm2",
+          "RigRLegAnkle",
+          "RigRLegFoot1",
+          "RigRArmFinger2",
+          "RigTail2",
+          "RigTail3",
+          "RigLLeg1",
+          "RigLLeg2",
+          "RigNeck",
+          "RigLArm1",
+          "RigLLegAnkle",
+          "RigLLegFoot1",
+          "RigLArm2",
+          "RigLArmFinger1",
+          "RigLArmPalm",
+          "RigLArmFinger2",
+          "RigLArmFinger3"
+        ]
+      }
+    ],
+    "nodes": [
+      "Candidate_B06",
+      "Candidate_B06/Model",
+      "",
+      "Burrow",
+      "Rig",
+      "RigLLegPlatform",
+      "RigPelvis",
+      "RigPelvis/RigLLeg1",
+      "RigPelvis/RigLLeg1/RigLLeg2",
+      "RigPelvis/RigLLeg1/RigLLeg2/RigLLegAnkle",
+      "RigPelvis/RigLLeg1/RigLLeg2/RigLLegAnkle/RigLLegFoot1",
+      "RigPelvis/RigRLeg1",
+      "RigPelvis/RigRLeg1/RigRLeg2",
+      "RigPelvis/RigRLeg1/RigRLeg2/RigRLegAnkle",
+      "RigPelvis/RigRLeg1/RigRLeg2/RigRLegAnkle/RigRLegFoot1",
+      "RigPelvis/RigSpine1",
+      "RigPelvis/RigSpine1/RigSpine2",
+      "RigPelvis/RigSpine1/RigSpine2/RigRibcage",
+      "RigPelvis/RigSpine1/RigSpine2/RigRibcage/RigLArm1",
+      "RigPelvis/RigSpine1/RigSpine2/RigRibcage/RigLArm1/RigLArm2",
+      "RigPelvis/RigSpine1/RigSpine2/RigRibcage/RigLArm1/RigLArm2/RigLArmPalm",
+      "RigPelvis/RigSpine1/RigSpine2/RigRibcage/RigLArm1/RigLArm2/RigLArmPalm/RigLArmFinger1",
+      "RigPelvis/RigSpine1/RigSpine2/RigRibcage/RigLArm1/RigLArm2/RigLArmPalm/RigLArmFinger1/RigLArmFinger2",
+      "RigPelvis/RigSpine1/RigSpine2/RigRibcage/RigLArm1/RigLArm2/RigLArmPalm/RigLArmFinger1/RigLArmFinger2/RigLArmFinger3",
+      "RigPelvis/RigSpine1/RigSpine2/RigRibcage/RigNeck",
+      "RigPelvis/RigSpine1/RigSpine2/RigRibcage/RigNeck/RigHead",
+      "RigPelvis/RigSpine1/RigSpine2/RigRibcage/RigRArm1",
+      "RigPelvis/RigSpine1/RigSpine2/RigRibcage/RigRArm1/RigRArm2",
+      "RigPelvis/RigSpine1/RigSpine2/RigRibcage/RigRArm1/RigRArm2/RigRArmPalm",
+      "RigPelvis/RigSpine1/RigSpine2/RigRibcage/RigRArm1/RigRArm2/RigRArmPalm/RigRArmFinger1",
+      "RigPelvis/RigSpine1/RigSpine2/RigRibcage/RigRArm1/RigRArm2/RigRArmPalm/RigRArmFinger1/RigRArmFinger2",
+      "RigPelvis/RigSpine1/RigSpine2/RigRibcage/RigRArm1/RigRArm2/RigRArmPalm/RigRArmFinger1/RigRArmFinger2/RigRArmFinger3",
+      "RigPelvis/RigTail1",
+      "RigPelvis/RigTail1/RigTail2",
+      "RigPelvis/RigTail1/RigTail2/RigTail3",
+      "RigRLegPlatform",
+      "Candidate_B06/Node_Root",
+      "Candidate_B06/Node_BodyCenter",
+      "Candidate_B06/Node_Head",
+      "Candidate_B06/Node_Spine",
+      "Candidate_B06/Node_LeftHand",
+      "Candidate_B06/Node_RightHand",
+      "Candidate_B06/Node_Custom1"
+    ],
+    "missingCurves": [
+      {
+        "clip": "Candidate_B06_Attack",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Candidate_B06_Attack",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Candidate_B06_Attack",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Candidate_B06_Attack",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Candidate_B06_Attack",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Candidate_B06_Attack",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Candidate_B06_Attack",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Candidate_B06_Attack",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Candidate_B06_Attack",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Candidate_B06_Attack",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      }
+    ]
+  },
+  {
+    "id": "B06",
+    "asset": "Assets/LittleGame/Art/ExpansionTrials/Prefabs/Burrow.prefab",
+    "renderers": [
+      {
+        "name": "Burrow",
+        "path": "Burrow/Burrow",
+        "mesh": "Burrow",
+        "materials": [
+          {
+            "asset": "Assets/LittleGame/Art/ExpansionTrials/Materials/Burrow_b282a40c.mat",
+            "shader": "Roco/Character",
+            "textures": [
+              "_BaseMap:Assets/LittleGame/Art/ExpansionSources/20261201/pack03/Monsters Ultimate Pack 03 Cute Series/Burrow Cute Series/Textures/Burrow.psd",
+              "_IDMap:",
+              "_MaskMap:",
+              "_RampMap:"
+            ]
+          }
+        ],
+        "bones": [
+          "RigPelvis",
+          "RigSpine1",
+          "RigRLeg1",
+          "RigHead",
+          "RigRibcage",
+          "RigRArm1",
+          "RigRLeg2",
+          "RigTail1",
+          "RigRArmFinger1",
+          "RigRArmPalm",
+          "RigRArmFinger3",
+          "RigRArm2",
+          "RigRLegAnkle",
+          "RigRLegFoot1",
+          "RigRArmFinger2",
+          "RigTail2",
+          "RigTail3",
+          "RigLLeg1",
+          "RigLLeg2",
+          "RigNeck",
+          "RigLArm1",
+          "RigLLegAnkle",
+          "RigLLegFoot1",
+          "RigLArm2",
+          "RigLArmFinger1",
+          "RigLArmPalm",
+          "RigLArmFinger2",
+          "RigLArmFinger3"
+        ]
+      }
+    ],
+    "nodes": [
+      "Burrow",
+      "",
+      "Burrow",
+      "Rig",
+      "RigLLegPlatform",
+      "RigPelvis",
+      "RigPelvis/RigLLeg1",
+      "RigPelvis/RigLLeg1/RigLLeg2",
+      "RigPelvis/RigLLeg1/RigLLeg2/RigLLegAnkle",
+      "RigPelvis/RigLLeg1/RigLLeg2/RigLLegAnkle/RigLLegFoot1",
+      "RigPelvis/RigRLeg1",
+      "RigPelvis/RigRLeg1/RigRLeg2",
+      "RigPelvis/RigRLeg1/RigRLeg2/RigRLegAnkle",
+      "RigPelvis/RigRLeg1/RigRLeg2/RigRLegAnkle/RigRLegFoot1",
+      "RigPelvis/RigSpine1",
+      "RigPelvis/RigSpine1/RigSpine2",
+      "RigPelvis/RigSpine1/RigSpine2/RigRibcage",
+      "RigPelvis/RigSpine1/RigSpine2/RigRibcage/RigLArm1",
+      "RigPelvis/RigSpine1/RigSpine2/RigRibcage/RigLArm1/RigLArm2",
+      "RigPelvis/RigSpine1/RigSpine2/RigRibcage/RigLArm1/RigLArm2/RigLArmPalm",
+      "RigPelvis/RigSpine1/RigSpine2/RigRibcage/RigLArm1/RigLArm2/RigLArmPalm/RigLArmFinger1",
+      "RigPelvis/RigSpine1/RigSpine2/RigRibcage/RigLArm1/RigLArm2/RigLArmPalm/RigLArmFinger1/RigLArmFinger2",
+      "RigPelvis/RigSpine1/RigSpine2/RigRibcage/RigLArm1/RigLArm2/RigLArmPalm/RigLArmFinger1/RigLArmFinger2/RigLArmFinger3",
+      "RigPelvis/RigSpine1/RigSpine2/RigRibcage/RigNeck",
+      "RigPelvis/RigSpine1/RigSpine2/RigRibcage/RigNeck/RigHead",
+      "RigPelvis/RigSpine1/RigSpine2/RigRibcage/RigRArm1",
+      "RigPelvis/RigSpine1/RigSpine2/RigRibcage/RigRArm1/RigRArm2",
+      "RigPelvis/RigSpine1/RigSpine2/RigRibcage/RigRArm1/RigRArm2/RigRArmPalm",
+      "RigPelvis/RigSpine1/RigSpine2/RigRibcage/RigRArm1/RigRArm2/RigRArmPalm/RigRArmFinger1",
+      "RigPelvis/RigSpine1/RigSpine2/RigRibcage/RigRArm1/RigRArm2/RigRArmPalm/RigRArmFinger1/RigRArmFinger2",
+      "RigPelvis/RigSpine1/RigSpine2/RigRibcage/RigRArm1/RigRArm2/RigRArmPalm/RigRArmFinger1/RigRArmFinger2/RigRArmFinger3",
+      "RigPelvis/RigTail1",
+      "RigPelvis/RigTail1/RigTail2",
+      "RigPelvis/RigTail1/RigTail2/RigTail3",
+      "RigRLegPlatform"
+    ],
+    "missingCurves": [
+      {
+        "clip": "Head Attack In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Head Attack In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Head Attack In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Head Attack In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Head Attack In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Head Attack In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Head Attack In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Head Attack In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Head Attack In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Head Attack In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Head Attack W Root",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Head Attack W Root",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Head Attack W Root",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Head Attack W Root",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Head Attack W Root",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Head Attack W Root",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Head Attack W Root",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Head Attack W Root",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Head Attack W Root",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Head Attack W Root",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Head Only Idle to Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Head Only Idle to Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Head Only Idle to Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Head Only Idle to Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Head Only Idle to Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Head Only Idle to Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Head Only Idle to Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Head Only Idle to Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Head Only Idle to Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Head Only Idle to Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Head Only Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Head Only Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Head Only Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Head Only Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Head Only Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Head Only Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Head Only Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Head Only Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Head Only Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Head Only Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Head Only Move Forward In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Head Only Move Forward In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Head Only Move Forward In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Head Only Move Forward In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Head Only Move Forward In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Head Only Move Forward In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Head Only Move Forward In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Head Only Move Forward In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Head Only Move Forward In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Head Only Move Forward In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Head Only Move Forward W Root",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Head Only Move Forward W Root",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Head Only Move Forward W Root",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Head Only Move Forward W Root",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Head Only Move Forward W Root",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Head Only Move Forward W Root",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Head Only Move Forward W Root",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Head Only Move Forward W Root",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Head Only Move Forward W Root",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Head Only Move Forward W Root",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Idle to Head Only Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Idle to Head Only Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Idle to Head Only Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Idle to Head Only Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Idle to Head Only Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Idle to Head Only Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Idle to Head Only Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Idle to Head Only Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Idle to Head Only Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Idle to Head Only Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Underground to Head Only",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Underground to Head Only",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Underground to Head Only",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Underground to Head Only",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Underground to Head Only",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Underground to Head Only",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Underground to Head Only",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Underground to Head Only",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Underground to Head Only",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Underground to Head Only",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Underground",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Underground",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Underground",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Underground",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Underground",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Underground",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Underground",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Underground",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Underground",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Underground",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Head Only Move Forward In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Head Only Move Forward In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Head Only Move Forward In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Head Only Move Forward In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Head Only Move Forward In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Head Only Move Forward In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Head Only Move Forward In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Head Only Move Forward In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Head Only Move Forward In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Head Only Move Forward In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Head Only Move Forward In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Head Only Move Forward In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Head Only Move Forward In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Head Only Move Forward In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Head Only Move Forward In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Head Only Move Forward In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Head Only Move Forward In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Head Only Move Forward In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Head Only Move Forward In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Head Only Move Forward In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Head Only Idle to Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Head Only Idle to Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Head Only Idle to Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Head Only Idle to Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Head Only Idle to Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Head Only Idle to Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Head Only Idle to Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Head Only Idle to Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Head Only Idle to Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Head Only Idle to Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Idle to Underground",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Idle to Underground",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Idle to Underground",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Idle to Underground",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Idle to Underground",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Idle to Underground",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Idle to Underground",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Idle to Underground",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Idle to Underground",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Idle to Underground",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Underground",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Underground",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Underground",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Underground",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Underground",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Underground",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Underground",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Underground",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Underground",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Underground",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Underground to Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Underground to Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Underground to Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Underground to Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Underground to Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Underground to Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Underground to Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Underground to Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Underground to Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Underground to Idle",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Jump W Root",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Jump W Root",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Jump W Root",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Jump W Root",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Jump W Root",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Jump W Root",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Jump W Root",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Jump W Root",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Jump W Root",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Jump W Root",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Jump In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Jump In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Jump In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Jump In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Jump In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Jump In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Jump In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Jump In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Jump In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Jump In Place",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Turn Left",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Turn Left",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Turn Left",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Turn Left",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Turn Left",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Turn Left",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Turn Left",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Turn Right",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Turn Right",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Turn Right",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Turn Right",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Turn Right",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Turn Right",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Turn Right",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      }
+    ]
+  },
+  {
+    "id": "O02",
+    "asset": "Assets/Package_Unit/Low/Base/Candidate_O02/Candidate_O02.prefab",
+    "renderers": [
+      {
+        "name": "arms_orc_warrior",
+        "path": "Model/O02/arms_orc_warrior",
+        "mesh": "arms_orc_warrior",
+        "materials": [
+          {
+            "asset": "Assets/LittleGame/Art/LocalRosterTrials/Materials/373421a4ad8cb69a595ad6a4aae3b43c.mat",
+            "shader": "Roco/Character",
+            "textures": [
+              "_BaseMap:Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/Characters/012_Orc_Berserker/Textures/orc_warrior_albedo.tga",
+              "_IDMap:",
+              "_MaskMap:",
+              "_RampMap:"
+            ]
+          }
+        ],
+        "bones": [
+          "upperarm_r",
+          "lowerarm_r",
+          "thumb_03_r",
+          "index_03_r",
+          "ring_02_r",
+          "Character1_RightHand",
+          "middle_02_r",
+          "index_02_r",
+          "thumb_01_r",
+          "thumb_02_r",
+          "ring_01_r",
+          "middle_01_r",
+          "index_01_r",
+          "upperarm_l",
+          "lowerarm_l",
+          "index_03_l",
+          "thumb_03_l",
+          "ring_02_l",
+          "hand_l",
+          "middle_02_l",
+          "index_02_l",
+          "thumb_01_l",
+          "thumb_02_l",
+          "ring_01_l",
+          "middle_01_l",
+          "index_01_l"
+        ]
+      },
+      {
+        "name": "chest_orc_warrior",
+        "path": "Model/O02/chest_orc_warrior",
+        "mesh": "chest_orc_warrior",
+        "materials": [
+          {
+            "asset": "Assets/LittleGame/Art/LocalRosterTrials/Materials/373421a4ad8cb69a595ad6a4aae3b43c.mat",
+            "shader": "Roco/Character",
+            "textures": [
+              "_BaseMap:Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/Characters/012_Orc_Berserker/Textures/orc_warrior_albedo.tga",
+              "_IDMap:",
+              "_MaskMap:",
+              "_RampMap:"
+            ]
+          }
+        ],
+        "bones": [
+          "spine_01",
+          "spine_02",
+          "spine_03",
+          "pelvis"
+        ]
+      },
+      {
+        "name": "head_orc_warrior",
+        "path": "Model/O02/head_orc_warrior",
+        "mesh": "head_orc_warrior",
+        "materials": [
+          {
+            "asset": "Assets/LittleGame/Art/LocalRosterTrials/Materials/373421a4ad8cb69a595ad6a4aae3b43c.mat",
+            "shader": "Roco/Character",
+            "textures": [
+              "_BaseMap:Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/Characters/012_Orc_Berserker/Textures/orc_warrior_albedo.tga",
+              "_IDMap:",
+              "_MaskMap:",
+              "_RampMap:"
+            ]
+          }
+        ],
+        "bones": [
+          "pupil_left",
+          "head",
+          "hair_2",
+          "hair_3",
+          "hair_root",
+          "pupil_right"
+        ]
+      },
+      {
+        "name": "hips_orc_warrior",
+        "path": "Model/O02/hips_orc_warrior",
+        "mesh": "hips_orc_warrior",
+        "materials": [
+          {
+            "asset": "Assets/LittleGame/Art/LocalRosterTrials/Materials/373421a4ad8cb69a595ad6a4aae3b43c.mat",
+            "shader": "Roco/Character",
+            "textures": [
+              "_BaseMap:Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/Characters/012_Orc_Berserker/Textures/orc_warrior_albedo.tga",
+              "_IDMap:",
+              "_MaskMap:",
+              "_RampMap:"
+            ]
+          }
+        ],
+        "bones": [
+          "pelvis"
+        ]
+      },
+      {
+        "name": "legs_orc_warrior",
+        "path": "Model/O02/legs_orc_warrior",
+        "mesh": "legs_orc_warrior",
+        "materials": [
+          {
+            "asset": "Assets/LittleGame/Art/LocalRosterTrials/Materials/373421a4ad8cb69a595ad6a4aae3b43c.mat",
+            "shader": "Roco/Character",
+            "textures": [
+              "_BaseMap:Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/Characters/012_Orc_Berserker/Textures/orc_warrior_albedo.tga",
+              "_IDMap:",
+              "_MaskMap:",
+              "_RampMap:"
+            ]
+          }
+        ],
+        "bones": [
+          "ball_l",
+          "foot_l",
+          "calf_l",
+          "thigh_l",
+          "ball_r",
+          "foot_r",
+          "calf_r",
+          "thigh_r"
+        ]
+      }
+    ],
+    "nodes": [
+      "Candidate_O02",
+      "Candidate_O02/Model",
+      "",
+      "arms_orc_warrior",
+      "chest_orc_warrior",
+      "head_orc_warrior",
+      "hips_orc_warrior",
+      "legs_orc_warrior",
+      "pelvis",
+      "pelvis/spine_01",
+      "pelvis/spine_01/spine_02",
+      "pelvis/spine_01/spine_02/spine_03",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_l",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/index_01_l",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/index_01_l/index_02_l",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/index_01_l/index_02_l/index_03_l",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/middle_01_l",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/middle_01_l/middle_02_l",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/middle_01_l/middle_02_l/middle_03_l",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/ring_01_l",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/ring_01_l/ring_02_l",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/ring_01_l/ring_02_l/ring_03_l",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/thumb_01_l",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/thumb_01_l/thumb_02_l",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/thumb_01_l/thumb_02_l/thumb_03_l",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_r",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/Character1_RightHand",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/Character1_RightHand/index_01_r",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/Character1_RightHand/index_01_r/index_02_r",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/Character1_RightHand/index_01_r/index_02_r/index_03_r",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/Character1_RightHand/middle_01_r",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/Character1_RightHand/middle_01_r/middle_02_r",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/Character1_RightHand/middle_01_r/middle_02_r/middle_03_r",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/Character1_RightHand/ring_01_r",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/Character1_RightHand/ring_01_r/ring_02_r",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/Character1_RightHand/ring_01_r/ring_02_r/ring_03_r",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/Character1_RightHand/thumb_01_r",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/Character1_RightHand/thumb_01_r/thumb_02_r",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/Character1_RightHand/thumb_01_r/thumb_02_r/thumb_03_r",
+      "pelvis/spine_01/spine_02/spine_03/neck_01",
+      "pelvis/spine_01/spine_02/spine_03/neck_01/head",
+      "pelvis/spine_01/spine_02/spine_03/neck_01/head/hair_root",
+      "pelvis/spine_01/spine_02/spine_03/neck_01/head/hair_root/hair_1",
+      "pelvis/spine_01/spine_02/spine_03/neck_01/head/hair_root/hair_1/hair_2",
+      "pelvis/spine_01/spine_02/spine_03/neck_01/head/hair_root/hair_1/hair_2/hair_3",
+      "pelvis/spine_01/spine_02/spine_03/neck_01/head/hair_root/hair_1/hair_2/hair_3/hair_4",
+      "pelvis/spine_01/spine_02/spine_03/neck_01/head/pupil_left",
+      "pelvis/spine_01/spine_02/spine_03/neck_01/head/pupil_right",
+      "pelvis/thigh_l",
+      "pelvis/thigh_l/calf_l",
+      "pelvis/thigh_l/calf_l/foot_l",
+      "pelvis/thigh_l/calf_l/foot_l/ball_l",
+      "pelvis/thigh_r",
+      "pelvis/thigh_r/calf_r",
+      "pelvis/thigh_r/calf_r/foot_r",
+      "pelvis/thigh_r/calf_r/foot_r/ball_r",
+      "Candidate_O02/Node_Root",
+      "Candidate_O02/Node_BodyCenter",
+      "Candidate_O02/Node_Head",
+      "Candidate_O02/Node_Spine",
+      "Candidate_O02/Node_LeftHand",
+      "Candidate_O02/Node_RightHand",
+      "Candidate_O02/Node_Custom1"
+    ],
+    "missingCurves": []
+  },
+  {
+    "id": "O02",
+    "asset": "Assets/LittleGame/Art/LocalRosterTrials/Prefabs/O02.prefab",
+    "renderers": [
+      {
+        "name": "arms_orc_warrior",
+        "path": "O02/arms_orc_warrior",
+        "mesh": "arms_orc_warrior",
+        "materials": [
+          {
+            "asset": "Assets/LittleGame/Art/LocalRosterTrials/Materials/373421a4ad8cb69a595ad6a4aae3b43c.mat",
+            "shader": "Roco/Character",
+            "textures": [
+              "_BaseMap:Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/Characters/012_Orc_Berserker/Textures/orc_warrior_albedo.tga",
+              "_IDMap:",
+              "_MaskMap:",
+              "_RampMap:"
+            ]
+          }
+        ],
+        "bones": [
+          "upperarm_r",
+          "lowerarm_r",
+          "thumb_03_r",
+          "index_03_r",
+          "ring_02_r",
+          "Character1_RightHand",
+          "middle_02_r",
+          "index_02_r",
+          "thumb_01_r",
+          "thumb_02_r",
+          "ring_01_r",
+          "middle_01_r",
+          "index_01_r",
+          "upperarm_l",
+          "lowerarm_l",
+          "index_03_l",
+          "thumb_03_l",
+          "ring_02_l",
+          "hand_l",
+          "middle_02_l",
+          "index_02_l",
+          "thumb_01_l",
+          "thumb_02_l",
+          "ring_01_l",
+          "middle_01_l",
+          "index_01_l"
+        ]
+      },
+      {
+        "name": "chest_orc_warrior",
+        "path": "O02/chest_orc_warrior",
+        "mesh": "chest_orc_warrior",
+        "materials": [
+          {
+            "asset": "Assets/LittleGame/Art/LocalRosterTrials/Materials/373421a4ad8cb69a595ad6a4aae3b43c.mat",
+            "shader": "Roco/Character",
+            "textures": [
+              "_BaseMap:Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/Characters/012_Orc_Berserker/Textures/orc_warrior_albedo.tga",
+              "_IDMap:",
+              "_MaskMap:",
+              "_RampMap:"
+            ]
+          }
+        ],
+        "bones": [
+          "spine_01",
+          "spine_02",
+          "spine_03",
+          "pelvis"
+        ]
+      },
+      {
+        "name": "head_orc_warrior",
+        "path": "O02/head_orc_warrior",
+        "mesh": "head_orc_warrior",
+        "materials": [
+          {
+            "asset": "Assets/LittleGame/Art/LocalRosterTrials/Materials/373421a4ad8cb69a595ad6a4aae3b43c.mat",
+            "shader": "Roco/Character",
+            "textures": [
+              "_BaseMap:Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/Characters/012_Orc_Berserker/Textures/orc_warrior_albedo.tga",
+              "_IDMap:",
+              "_MaskMap:",
+              "_RampMap:"
+            ]
+          }
+        ],
+        "bones": [
+          "pupil_left",
+          "head",
+          "hair_2",
+          "hair_3",
+          "hair_root",
+          "pupil_right"
+        ]
+      },
+      {
+        "name": "hips_orc_warrior",
+        "path": "O02/hips_orc_warrior",
+        "mesh": "hips_orc_warrior",
+        "materials": [
+          {
+            "asset": "Assets/LittleGame/Art/LocalRosterTrials/Materials/373421a4ad8cb69a595ad6a4aae3b43c.mat",
+            "shader": "Roco/Character",
+            "textures": [
+              "_BaseMap:Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/Characters/012_Orc_Berserker/Textures/orc_warrior_albedo.tga",
+              "_IDMap:",
+              "_MaskMap:",
+              "_RampMap:"
+            ]
+          }
+        ],
+        "bones": [
+          "pelvis"
+        ]
+      },
+      {
+        "name": "legs_orc_warrior",
+        "path": "O02/legs_orc_warrior",
+        "mesh": "legs_orc_warrior",
+        "materials": [
+          {
+            "asset": "Assets/LittleGame/Art/LocalRosterTrials/Materials/373421a4ad8cb69a595ad6a4aae3b43c.mat",
+            "shader": "Roco/Character",
+            "textures": [
+              "_BaseMap:Assets/LittleGame/Art/LocalRosterSources/20261201/autoclash/Assets/Characters/012_Orc_Berserker/Textures/orc_warrior_albedo.tga",
+              "_IDMap:",
+              "_MaskMap:",
+              "_RampMap:"
+            ]
+          }
+        ],
+        "bones": [
+          "ball_l",
+          "foot_l",
+          "calf_l",
+          "thigh_l",
+          "ball_r",
+          "foot_r",
+          "calf_r",
+          "thigh_r"
+        ]
+      }
+    ],
+    "nodes": [
+      "O02",
+      "",
+      "arms_orc_warrior",
+      "chest_orc_warrior",
+      "head_orc_warrior",
+      "hips_orc_warrior",
+      "legs_orc_warrior",
+      "pelvis",
+      "pelvis/spine_01",
+      "pelvis/spine_01/spine_02",
+      "pelvis/spine_01/spine_02/spine_03",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_l",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/index_01_l",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/index_01_l/index_02_l",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/index_01_l/index_02_l/index_03_l",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/middle_01_l",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/middle_01_l/middle_02_l",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/middle_01_l/middle_02_l/middle_03_l",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/ring_01_l",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/ring_01_l/ring_02_l",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/ring_01_l/ring_02_l/ring_03_l",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/thumb_01_l",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/thumb_01_l/thumb_02_l",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_l/upperarm_l/lowerarm_l/hand_l/thumb_01_l/thumb_02_l/thumb_03_l",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_r",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/Character1_RightHand",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/Character1_RightHand/index_01_r",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/Character1_RightHand/index_01_r/index_02_r",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/Character1_RightHand/index_01_r/index_02_r/index_03_r",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/Character1_RightHand/middle_01_r",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/Character1_RightHand/middle_01_r/middle_02_r",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/Character1_RightHand/middle_01_r/middle_02_r/middle_03_r",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/Character1_RightHand/ring_01_r",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/Character1_RightHand/ring_01_r/ring_02_r",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/Character1_RightHand/ring_01_r/ring_02_r/ring_03_r",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/Character1_RightHand/thumb_01_r",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/Character1_RightHand/thumb_01_r/thumb_02_r",
+      "pelvis/spine_01/spine_02/spine_03/clavicle_r/upperarm_r/lowerarm_r/Character1_RightHand/thumb_01_r/thumb_02_r/thumb_03_r",
+      "pelvis/spine_01/spine_02/spine_03/neck_01",
+      "pelvis/spine_01/spine_02/spine_03/neck_01/head",
+      "pelvis/spine_01/spine_02/spine_03/neck_01/head/hair_root",
+      "pelvis/spine_01/spine_02/spine_03/neck_01/head/hair_root/hair_1",
+      "pelvis/spine_01/spine_02/spine_03/neck_01/head/hair_root/hair_1/hair_2",
+      "pelvis/spine_01/spine_02/spine_03/neck_01/head/hair_root/hair_1/hair_2/hair_3",
+      "pelvis/spine_01/spine_02/spine_03/neck_01/head/hair_root/hair_1/hair_2/hair_3/hair_4",
+      "pelvis/spine_01/spine_02/spine_03/neck_01/head/pupil_left",
+      "pelvis/spine_01/spine_02/spine_03/neck_01/head/pupil_right",
+      "pelvis/thigh_l",
+      "pelvis/thigh_l/calf_l",
+      "pelvis/thigh_l/calf_l/foot_l",
+      "pelvis/thigh_l/calf_l/foot_l/ball_l",
+      "pelvis/thigh_r",
+      "pelvis/thigh_r/calf_r",
+      "pelvis/thigh_r/calf_r/foot_r",
+      "pelvis/thigh_r/calf_r/foot_r/ball_r"
+    ]
+  },
+  {
+    "id": "B07",
+    "asset": "Assets/Package_Unit/Low/Base/Candidate_B07/Candidate_B07.prefab",
+    "renderers": [
+      {
+        "name": "Spider King",
+        "path": "Model/B07/Spider King",
+        "mesh": "Spider King",
+        "materials": [
+          {
+            "asset": "Assets/LittleGame/Art/LocalRosterTrials/Materials/b44af0da1313c1f92ec102c23baedf5a.mat",
+            "shader": "Roco/Character",
+            "textures": [
+              "_BaseMap:Assets/LittleGame/Art/RosterSupplementSources/20261201/autoclash/Assets/Spider King Cute Series/Textures/Spider King.psd",
+              "_IDMap:",
+              "_MaskMap:",
+              "_RampMap:"
+            ]
+          }
+        ],
+        "bones": [
+          "RigHub",
+          "RigL2Leg1",
+          "RigTail1",
+          "RigR3Leg1",
+          "RigR4Leg1",
+          "RigRArm1",
+          "RigHead",
+          "RigJaw",
+          "RigSpine",
+          "RigLArm1",
+          "RigL3Leg1",
+          "RigL4Leg1",
+          "RigTail4",
+          "RigR3Leg2",
+          "RigL3Leg2",
+          "RigR4Leg2",
+          "RigTail3",
+          "RigTail5",
+          "RigTail6",
+          "RigL4Leg2",
+          "RigTail2",
+          "RigTail7",
+          "RigR2Leg3",
+          "RigR2Leg2",
+          "RigR2Leg1",
+          "RigR3Leg3",
+          "RigR4Leg3",
+          "RigL2Leg3",
+          "RigL2Leg2",
+          "RigL3Leg3",
+          "RigL4Leg3",
+          "RigRArmDigit12",
+          "RigRArmPalm",
+          "RigRArm2",
+          "RigRArmDigit11",
+          "RigLArmDigit12",
+          "RigLArm2",
+          "RigLArmPalm",
+          "RigLArmDigit11"
+        ]
+      }
+    ],
+    "nodes": [
+      "Candidate_B07",
+      "Candidate_B07/Model",
+      "",
+      "Rig",
+      "RigHeadGizmo",
+      "RigHub",
+      "RigHub/RigL2Leg1",
+      "RigHub/RigL2Leg1/RigL2Leg2",
+      "RigHub/RigL2Leg1/RigL2Leg2/RigL2Leg3",
+      "RigHub/RigL3Leg1",
+      "RigHub/RigL3Leg1/RigL3Leg2",
+      "RigHub/RigL3Leg1/RigL3Leg2/RigL3Leg3",
+      "RigHub/RigL4Leg1",
+      "RigHub/RigL4Leg1/RigL4Leg2",
+      "RigHub/RigL4Leg1/RigL4Leg2/RigL4Leg3",
+      "RigHub/RigLArm1",
+      "RigHub/RigLArm1/RigLArm2",
+      "RigHub/RigLArm1/RigLArm2/RigLArmPalm",
+      "RigHub/RigLArm1/RigLArm2/RigLArmPalm/RigLArmDigit11",
+      "RigHub/RigLArm1/RigLArm2/RigLArmPalm/RigLArmDigit11/RigLArmDigit12",
+      "RigHub/RigR2Leg1",
+      "RigHub/RigR2Leg1/RigR2Leg2",
+      "RigHub/RigR2Leg1/RigR2Leg2/RigR2Leg3",
+      "RigHub/RigR3Leg1",
+      "RigHub/RigR3Leg1/RigR3Leg2",
+      "RigHub/RigR3Leg1/RigR3Leg2/RigR3Leg3",
+      "RigHub/RigR4Leg1",
+      "RigHub/RigR4Leg1/RigR4Leg2",
+      "RigHub/RigR4Leg1/RigR4Leg2/RigR4Leg3",
+      "RigHub/RigRArm1",
+      "RigHub/RigRArm1/RigRArm2",
+      "RigHub/RigRArm1/RigRArm2/RigRArmPalm",
+      "RigHub/RigRArm1/RigRArm2/RigRArmPalm/RigRArmDigit11",
+      "RigHub/RigRArm1/RigRArm2/RigRArmPalm/RigRArmDigit11/RigRArmDigit12",
+      "RigHub/RigSpine",
+      "RigHub/RigSpine/RigHead",
+      "RigHub/RigSpine/RigHead/RigJaw",
+      "RigHub/RigTail1",
+      "RigHub/RigTail1/RigTail2",
+      "RigHub/RigTail1/RigTail2/RigTail3",
+      "RigHub/RigTail1/RigTail2/RigTail3/RigTail4",
+      "RigHub/RigTail1/RigTail2/RigTail3/RigTail4/RigTail5",
+      "RigHub/RigTail1/RigTail2/RigTail3/RigTail4/RigTail5/RigTail6",
+      "RigHub/RigTail1/RigTail2/RigTail3/RigTail4/RigTail5/RigTail6/RigTail7",
+      "RigHubGizmo",
+      "RigJawGizmo",
+      "RigL2LegPlatform",
+      "RigL3LegPlatform",
+      "RigL4LegPlatform",
+      "RigLArm1Gizmo",
+      "RigLArm2Gizmo",
+      "RigLArmPalmGizmo",
+      "RigR2LegPlatform",
+      "RigR3LegPlatform",
+      "RigR4LegPlatform",
+      "RigRArm1Gizmo",
+      "RigRArm2Gizmo",
+      "RigRArmPalmGizmo",
+      "RigTail1Gizmo",
+      "RigTail2Gizmo",
+      "RigTail3Gizmo",
+      "RigTail4Gizmo",
+      "RigTail5Gizmo",
+      "RigTail6Gizmo",
+      "RigTail7Gizmo",
+      "Spider King",
+      "Candidate_B07/Node_Root",
+      "Candidate_B07/Node_BodyCenter",
+      "Candidate_B07/Node_Head",
+      "Candidate_B07/Node_Spine",
+      "Candidate_B07/Node_LeftHand",
+      "Candidate_B07/Node_RightHand",
+      "Candidate_B07/Node_Custom1"
+    ],
+    "missingCurves": [
+      {
+        "clip": "Candidate_B07_Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Candidate_B07_Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Candidate_B07_Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Candidate_B07_Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Candidate_B07_Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Candidate_B07_Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Candidate_B07_Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Candidate_B07_Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Candidate_B07_Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Candidate_B07_Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Candidate_B07_Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Candidate_B07_Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Candidate_B07_Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Candidate_B07_Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Candidate_B07_Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Candidate_B07_Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Candidate_B07_Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Candidate_B07_Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Candidate_B07_Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Candidate_B07_Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      }
+    ]
+  },
+  {
+    "id": "B07",
+    "asset": "Assets/LittleGame/Art/LocalRosterTrials/Prefabs/B07.prefab",
+    "renderers": [
+      {
+        "name": "Spider King",
+        "path": "B07/Spider King",
+        "mesh": "Spider King",
+        "materials": [
+          {
+            "asset": "Assets/LittleGame/Art/LocalRosterTrials/Materials/b44af0da1313c1f92ec102c23baedf5a.mat",
+            "shader": "Roco/Character",
+            "textures": [
+              "_BaseMap:Assets/LittleGame/Art/RosterSupplementSources/20261201/autoclash/Assets/Spider King Cute Series/Textures/Spider King.psd",
+              "_IDMap:",
+              "_MaskMap:",
+              "_RampMap:"
+            ]
+          }
+        ],
+        "bones": [
+          "RigHub",
+          "RigL2Leg1",
+          "RigTail1",
+          "RigR3Leg1",
+          "RigR4Leg1",
+          "RigRArm1",
+          "RigHead",
+          "RigJaw",
+          "RigSpine",
+          "RigLArm1",
+          "RigL3Leg1",
+          "RigL4Leg1",
+          "RigTail4",
+          "RigR3Leg2",
+          "RigL3Leg2",
+          "RigR4Leg2",
+          "RigTail3",
+          "RigTail5",
+          "RigTail6",
+          "RigL4Leg2",
+          "RigTail2",
+          "RigTail7",
+          "RigR2Leg3",
+          "RigR2Leg2",
+          "RigR2Leg1",
+          "RigR3Leg3",
+          "RigR4Leg3",
+          "RigL2Leg3",
+          "RigL2Leg2",
+          "RigL3Leg3",
+          "RigL4Leg3",
+          "RigRArmDigit12",
+          "RigRArmPalm",
+          "RigRArm2",
+          "RigRArmDigit11",
+          "RigLArmDigit12",
+          "RigLArm2",
+          "RigLArmPalm",
+          "RigLArmDigit11"
+        ]
+      }
+    ],
+    "nodes": [
+      "B07",
+      "",
+      "Rig",
+      "RigHeadGizmo",
+      "RigHub",
+      "RigHub/RigL2Leg1",
+      "RigHub/RigL2Leg1/RigL2Leg2",
+      "RigHub/RigL2Leg1/RigL2Leg2/RigL2Leg3",
+      "RigHub/RigL3Leg1",
+      "RigHub/RigL3Leg1/RigL3Leg2",
+      "RigHub/RigL3Leg1/RigL3Leg2/RigL3Leg3",
+      "RigHub/RigL4Leg1",
+      "RigHub/RigL4Leg1/RigL4Leg2",
+      "RigHub/RigL4Leg1/RigL4Leg2/RigL4Leg3",
+      "RigHub/RigLArm1",
+      "RigHub/RigLArm1/RigLArm2",
+      "RigHub/RigLArm1/RigLArm2/RigLArmPalm",
+      "RigHub/RigLArm1/RigLArm2/RigLArmPalm/RigLArmDigit11",
+      "RigHub/RigLArm1/RigLArm2/RigLArmPalm/RigLArmDigit11/RigLArmDigit12",
+      "RigHub/RigR2Leg1",
+      "RigHub/RigR2Leg1/RigR2Leg2",
+      "RigHub/RigR2Leg1/RigR2Leg2/RigR2Leg3",
+      "RigHub/RigR3Leg1",
+      "RigHub/RigR3Leg1/RigR3Leg2",
+      "RigHub/RigR3Leg1/RigR3Leg2/RigR3Leg3",
+      "RigHub/RigR4Leg1",
+      "RigHub/RigR4Leg1/RigR4Leg2",
+      "RigHub/RigR4Leg1/RigR4Leg2/RigR4Leg3",
+      "RigHub/RigRArm1",
+      "RigHub/RigRArm1/RigRArm2",
+      "RigHub/RigRArm1/RigRArm2/RigRArmPalm",
+      "RigHub/RigRArm1/RigRArm2/RigRArmPalm/RigRArmDigit11",
+      "RigHub/RigRArm1/RigRArm2/RigRArmPalm/RigRArmDigit11/RigRArmDigit12",
+      "RigHub/RigSpine",
+      "RigHub/RigSpine/RigHead",
+      "RigHub/RigSpine/RigHead/RigJaw",
+      "RigHub/RigTail1",
+      "RigHub/RigTail1/RigTail2",
+      "RigHub/RigTail1/RigTail2/RigTail3",
+      "RigHub/RigTail1/RigTail2/RigTail3/RigTail4",
+      "RigHub/RigTail1/RigTail2/RigTail3/RigTail4/RigTail5",
+      "RigHub/RigTail1/RigTail2/RigTail3/RigTail4/RigTail5/RigTail6",
+      "RigHub/RigTail1/RigTail2/RigTail3/RigTail4/RigTail5/RigTail6/RigTail7",
+      "RigHubGizmo",
+      "RigJawGizmo",
+      "RigL2LegPlatform",
+      "RigL3LegPlatform",
+      "RigL4LegPlatform",
+      "RigLArm1Gizmo",
+      "RigLArm2Gizmo",
+      "RigLArmPalmGizmo",
+      "RigR2LegPlatform",
+      "RigR3LegPlatform",
+      "RigR4LegPlatform",
+      "RigRArm1Gizmo",
+      "RigRArm2Gizmo",
+      "RigRArmPalmGizmo",
+      "RigTail1Gizmo",
+      "RigTail2Gizmo",
+      "RigTail3Gizmo",
+      "RigTail4Gizmo",
+      "RigTail5Gizmo",
+      "RigTail6Gizmo",
+      "RigTail7Gizmo",
+      "Spider King"
+    ],
+    "missingCurves": [
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Bite Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Bite Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Bite Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Bite Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Bite Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Bite Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Bite Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Bite Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Bite Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Bite Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Cast Spell",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Cast Spell",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Cast Spell",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Cast Spell",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Cast Spell",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Cast Spell",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Cast Spell",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Cast Spell",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Cast Spell",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Cast Spell",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Claw Left Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Claw Left Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Claw Left Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Claw Left Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Claw Left Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Claw Left Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Claw Left Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Claw Left Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Claw Left Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Claw Left Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Claw Right Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Claw Right Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Claw Right Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Claw Right Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Claw Right Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Claw Right Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Claw Right Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Claw Right Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Claw Right Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Claw Right Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Die",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Die",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Die",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Die",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Die",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Die",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Die",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Die",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Die",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Die",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Projectile Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Projectile Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Projectile Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Projectile Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Projectile Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Projectile Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Projectile Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Projectile Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Projectile Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Projectile Attack",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Take Damage",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Take Damage",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Take Damage",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Take Damage",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Take Damage",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Take Damage",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Take Damage",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Take Damage",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Take Damage",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Take Damage",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Turn Left",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Turn Left",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Turn Left",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Turn Left",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Turn Left",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Turn Left",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Turn Left",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Turn Left",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Turn Left",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Turn Left",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Turn Left",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Turn Left",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Turn Left",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Turn Left",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Turn Left",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Turn Left",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Turn Left",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Turn Right",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Turn Right",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Turn Right",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Turn Right",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Turn Right",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Turn Right",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Turn Right",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Turn Right",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Turn Right",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Turn Right",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Turn Right",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Turn Right",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Turn Right",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Turn Right",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Turn Right",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Turn Right",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Turn Right",
+        "path": "Dummy001",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.x"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.y"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.z"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalRotation.w"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.x"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.y"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalPosition.z"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.x"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.y"
+      },
+      {
+        "clip": "Idle",
+        "path": "RigLArmIKTarget",
+        "type": "Transform",
+        "property": "m_LocalScale.z"
+      }
+    ]
+  }
+]

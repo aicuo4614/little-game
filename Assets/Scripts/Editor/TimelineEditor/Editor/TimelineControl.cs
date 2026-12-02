@@ -900,6 +900,19 @@ public class TimelineControl
         }
 
         bool isSucceed = true;
+        // 所有片段已初始化，此时可正确解析单位绑定与 HitStop。
+        // 不依赖 GUI 首帧补时长，否则加载基线与第一次绘制后的内容不同。
+        for (int pass = 0; pass <= clips.Count; pass++)
+        {
+            bool changed = false;
+            foreach (var clip in clips)
+            {
+                float start = clip.Config.StartTime, duration = clip.Config.Duration;
+                clip.SyncTimingForSave();
+                changed |= start != clip.Config.StartTime || duration != clip.Config.Duration;
+            }
+            if (!changed) break;
+        }
         for (var i = 0; i < clips.Count; i++)
         {
             isSucceed = clips[i].SyncEventConfigsBeforeSave();

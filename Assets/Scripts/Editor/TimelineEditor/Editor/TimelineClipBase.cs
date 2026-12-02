@@ -1079,6 +1079,13 @@ public class TimelineClipBase
         }
     }
 
+    /// <summary>加载/保存前同步依赖时间，避免首次绘制改变文档基线。</summary>
+    public virtual void SyncTimingForSave()
+    {
+        AdjustStartTimeByPreClipKeyLogic();
+        control.SyncClipDurationFromCatch(config);
+    }
+
     #endregion
 
     #region 生命周期

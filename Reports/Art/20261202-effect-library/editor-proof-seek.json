@@ -1,0 +1,1327 @@
+{
+  "checks": [
+    {
+      "time": 0.31,
+      "snapshot": {
+        "schema": "kabu.timeline.preview-record",
+        "version": 1,
+        "t": 0.31,
+        "catalog": {
+          "entities": [
+            {
+              "id": "unit:caster",
+              "kind": "unit",
+              "role": "caster",
+              "prefab": "Knight/Knight",
+              "team": "TeamB",
+              "origin": {
+                "pos": [
+                  0.65,
+                  0.187,
+                  0
+                ],
+                "euler": [
+                  0,
+                  270,
+                  0
+                ],
+                "scale": [
+                  0.434,
+                  0.434,
+                  0.434
+                ]
+              }
+            },
+            {
+              "id": "unit:opp:0",
+              "kind": "unit",
+              "role": "opponent",
+              "prefab": "Grunt/Grunt",
+              "team": "TeamA",
+              "origin": {
+                "pos": [
+                  -0.65,
+                  0.226,
+                  0
+                ],
+                "euler": [
+                  0,
+                  90,
+                  0
+                ],
+                "scale": [
+                  0.372,
+                  0.372,
+                  0.372
+                ]
+              }
+            },
+            {
+              "id": "unit:opp:1",
+              "kind": "unit",
+              "role": "opponent",
+              "prefab": "Grunt/Grunt",
+              "team": "TeamA",
+              "origin": {
+                "pos": [
+                  -0.65,
+                  0.226,
+                  2.15
+                ],
+                "euler": [
+                  0,
+                  90,
+                  0
+                ],
+                "scale": [
+                  0.372,
+                  0.372,
+                  0.372
+                ]
+              }
+            },
+            {
+              "id": "unit:opp:2",
+              "kind": "unit",
+              "role": "opponent",
+              "prefab": "Grunt/Grunt",
+              "team": "TeamA",
+              "origin": {
+                "pos": [
+                  -0.65,
+                  0.226,
+                  -2.15
+                ],
+                "euler": [
+                  0,
+                  90,
+                  0
+                ],
+                "scale": [
+                  0.372,
+                  0.372,
+                  0.372
+                ]
+              }
+            },
+            {
+              "id": "camera:battle",
+              "kind": "camera",
+              "origin": {
+                "pos": [
+                  7.792,
+                  6.253,
+                  -15.538
+                ],
+                "euler": [
+                  18,
+                  335,
+                  0
+                ],
+                "fov": 36,
+                "orthographic": true,
+                "orthographicSize": 1.38144565,
+                "aspect": 1.77777779
+              }
+            }
+          ]
+        },
+        "entities": {
+          "unit:caster": {
+            "pos": [
+              0.65,
+              0.187,
+              0
+            ],
+            "euler": [
+              0,
+              270,
+              0
+            ],
+            "scale": [
+              0.434,
+              0.434,
+              0.434
+            ],
+            "active": true
+          },
+          "unit:opp:0": {
+            "pos": [
+              -0.65,
+              0.226,
+              0
+            ],
+            "euler": [
+              0,
+              90,
+              0
+            ],
+            "scale": [
+              0.372,
+              0.372,
+              0.372
+            ],
+            "active": true
+          },
+          "unit:opp:1": {
+            "pos": [
+              -0.65,
+              0.226,
+              2.15
+            ],
+            "euler": [
+              0,
+              90,
+              0
+            ],
+            "scale": [
+              0.372,
+              0.372,
+              0.372
+            ],
+            "active": true
+          },
+          "unit:opp:2": {
+            "pos": [
+              -0.65,
+              0.226,
+              -2.15
+            ],
+            "euler": [
+              0,
+              90,
+              0
+            ],
+            "scale": [
+              0.372,
+              0.372,
+              0.372
+            ],
+            "active": true
+          },
+          "camera:battle": {
+            "pos": [
+              7.792,
+              6.253,
+              -15.538
+            ],
+            "euler": [
+              18,
+              335,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "fov": 36
+          }
+        }
+      }
+    },
+    {
+      "time": 0.34,
+      "snapshot": {
+        "schema": "kabu.timeline.preview-record",
+        "version": 1,
+        "t": 0.34,
+        "catalog": {
+          "entities": [
+            {
+              "id": "unit:caster",
+              "kind": "unit",
+              "role": "caster",
+              "prefab": "Knight/Knight",
+              "team": "TeamB",
+              "origin": {
+                "pos": [
+                  0.65,
+                  0.187,
+                  0
+                ],
+                "euler": [
+                  0,
+                  270,
+                  0
+                ],
+                "scale": [
+                  0.434,
+                  0.434,
+                  0.434
+                ]
+              }
+            },
+            {
+              "id": "unit:opp:0",
+              "kind": "unit",
+              "role": "opponent",
+              "prefab": "Grunt/Grunt",
+              "team": "TeamA",
+              "origin": {
+                "pos": [
+                  -0.65,
+                  0.226,
+                  0
+                ],
+                "euler": [
+                  0,
+                  90,
+                  0
+                ],
+                "scale": [
+                  0.372,
+                  0.372,
+                  0.372
+                ]
+              }
+            },
+            {
+              "id": "unit:opp:1",
+              "kind": "unit",
+              "role": "opponent",
+              "prefab": "Grunt/Grunt",
+              "team": "TeamA",
+              "origin": {
+                "pos": [
+                  -0.65,
+                  0.226,
+                  2.15
+                ],
+                "euler": [
+                  0,
+                  90,
+                  0
+                ],
+                "scale": [
+                  0.372,
+                  0.372,
+                  0.372
+                ]
+              }
+            },
+            {
+              "id": "unit:opp:2",
+              "kind": "unit",
+              "role": "opponent",
+              "prefab": "Grunt/Grunt",
+              "team": "TeamA",
+              "origin": {
+                "pos": [
+                  -0.65,
+                  0.226,
+                  -2.15
+                ],
+                "euler": [
+                  0,
+                  90,
+                  0
+                ],
+                "scale": [
+                  0.372,
+                  0.372,
+                  0.372
+                ]
+              }
+            },
+            {
+              "id": "camera:battle",
+              "kind": "camera",
+              "origin": {
+                "pos": [
+                  7.792,
+                  6.253,
+                  -15.538
+                ],
+                "euler": [
+                  18,
+                  335,
+                  0
+                ],
+                "fov": 36,
+                "orthographic": true,
+                "orthographicSize": 1.38144565,
+                "aspect": 1.77777779
+              }
+            }
+          ]
+        },
+        "entities": {
+          "unit:caster": {
+            "pos": [
+              0.65,
+              0.187,
+              0
+            ],
+            "euler": [
+              0,
+              270,
+              0
+            ],
+            "scale": [
+              0.434,
+              0.434,
+              0.434
+            ],
+            "active": true
+          },
+          "unit:opp:0": {
+            "pos": [
+              -0.65,
+              0.226,
+              0
+            ],
+            "euler": [
+              0,
+              90,
+              0
+            ],
+            "scale": [
+              0.372,
+              0.372,
+              0.372
+            ],
+            "active": true
+          },
+          "unit:opp:1": {
+            "pos": [
+              -0.65,
+              0.226,
+              2.15
+            ],
+            "euler": [
+              0,
+              90,
+              0
+            ],
+            "scale": [
+              0.372,
+              0.372,
+              0.372
+            ],
+            "active": true
+          },
+          "unit:opp:2": {
+            "pos": [
+              -0.65,
+              0.226,
+              -2.15
+            ],
+            "euler": [
+              0,
+              90,
+              0
+            ],
+            "scale": [
+              0.372,
+              0.372,
+              0.372
+            ],
+            "active": true
+          },
+          "camera:battle": {
+            "pos": [
+              7.792,
+              6.253,
+              -15.538
+            ],
+            "euler": [
+              18,
+              335,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "fov": 36
+          }
+        }
+      }
+    },
+    {
+      "time": 0.55,
+      "snapshot": {
+        "schema": "kabu.timeline.preview-record",
+        "version": 1,
+        "t": 0.55,
+        "catalog": {
+          "entities": [
+            {
+              "id": "unit:caster",
+              "kind": "unit",
+              "role": "caster",
+              "prefab": "Knight/Knight",
+              "team": "TeamB",
+              "origin": {
+                "pos": [
+                  0.65,
+                  0.187,
+                  0
+                ],
+                "euler": [
+                  0,
+                  270,
+                  0
+                ],
+                "scale": [
+                  0.434,
+                  0.434,
+                  0.434
+                ]
+              }
+            },
+            {
+              "id": "unit:opp:0",
+              "kind": "unit",
+              "role": "opponent",
+              "prefab": "Grunt/Grunt",
+              "team": "TeamA",
+              "origin": {
+                "pos": [
+                  -0.65,
+                  0.226,
+                  0
+                ],
+                "euler": [
+                  0,
+                  90,
+                  0
+                ],
+                "scale": [
+                  0.372,
+                  0.372,
+                  0.372
+                ]
+              }
+            },
+            {
+              "id": "unit:opp:1",
+              "kind": "unit",
+              "role": "opponent",
+              "prefab": "Grunt/Grunt",
+              "team": "TeamA",
+              "origin": {
+                "pos": [
+                  -0.65,
+                  0.226,
+                  2.15
+                ],
+                "euler": [
+                  0,
+                  90,
+                  0
+                ],
+                "scale": [
+                  0.372,
+                  0.372,
+                  0.372
+                ]
+              }
+            },
+            {
+              "id": "unit:opp:2",
+              "kind": "unit",
+              "role": "opponent",
+              "prefab": "Grunt/Grunt",
+              "team": "TeamA",
+              "origin": {
+                "pos": [
+                  -0.65,
+                  0.226,
+                  -2.15
+                ],
+                "euler": [
+                  0,
+                  90,
+                  0
+                ],
+                "scale": [
+                  0.372,
+                  0.372,
+                  0.372
+                ]
+              }
+            },
+            {
+              "id": "camera:battle",
+              "kind": "camera",
+              "origin": {
+                "pos": [
+                  7.792,
+                  6.253,
+                  -15.538
+                ],
+                "euler": [
+                  18,
+                  335,
+                  0
+                ],
+                "fov": 36,
+                "orthographic": true,
+                "orthographicSize": 1.38144565,
+                "aspect": 1.77777779
+              }
+            }
+          ]
+        },
+        "entities": {
+          "unit:caster": {
+            "pos": [
+              0.65,
+              0.187,
+              0
+            ],
+            "euler": [
+              0,
+              270,
+              0
+            ],
+            "scale": [
+              0.434,
+              0.434,
+              0.434
+            ],
+            "active": true
+          },
+          "unit:opp:0": {
+            "pos": [
+              -0.65,
+              0.226,
+              0
+            ],
+            "euler": [
+              0,
+              90,
+              0
+            ],
+            "scale": [
+              0.372,
+              0.372,
+              0.372
+            ],
+            "active": true
+          },
+          "unit:opp:1": {
+            "pos": [
+              -0.65,
+              0.226,
+              2.15
+            ],
+            "euler": [
+              0,
+              90,
+              0
+            ],
+            "scale": [
+              0.372,
+              0.372,
+              0.372
+            ],
+            "active": true
+          },
+          "unit:opp:2": {
+            "pos": [
+              -0.65,
+              0.226,
+              -2.15
+            ],
+            "euler": [
+              0,
+              90,
+              0
+            ],
+            "scale": [
+              0.372,
+              0.372,
+              0.372
+            ],
+            "active": true
+          },
+          "camera:battle": {
+            "pos": [
+              7.792,
+              6.253,
+              -15.538
+            ],
+            "euler": [
+              18,
+              335,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "fov": 36
+          }
+        }
+      }
+    },
+    {
+      "time": 0.1,
+      "snapshot": {
+        "schema": "kabu.timeline.preview-record",
+        "version": 1,
+        "t": 0.1,
+        "catalog": {
+          "entities": [
+            {
+              "id": "unit:caster",
+              "kind": "unit",
+              "role": "caster",
+              "prefab": "Knight/Knight",
+              "team": "TeamB",
+              "origin": {
+                "pos": [
+                  0.65,
+                  0.187,
+                  0
+                ],
+                "euler": [
+                  0,
+                  270,
+                  0
+                ],
+                "scale": [
+                  0.434,
+                  0.434,
+                  0.434
+                ]
+              }
+            },
+            {
+              "id": "unit:opp:0",
+              "kind": "unit",
+              "role": "opponent",
+              "prefab": "Grunt/Grunt",
+              "team": "TeamA",
+              "origin": {
+                "pos": [
+                  -0.65,
+                  0.226,
+                  0
+                ],
+                "euler": [
+                  0,
+                  90,
+                  0
+                ],
+                "scale": [
+                  0.372,
+                  0.372,
+                  0.372
+                ]
+              }
+            },
+            {
+              "id": "unit:opp:1",
+              "kind": "unit",
+              "role": "opponent",
+              "prefab": "Grunt/Grunt",
+              "team": "TeamA",
+              "origin": {
+                "pos": [
+                  -0.65,
+                  0.226,
+                  2.15
+                ],
+                "euler": [
+                  0,
+                  90,
+                  0
+                ],
+                "scale": [
+                  0.372,
+                  0.372,
+                  0.372
+                ]
+              }
+            },
+            {
+              "id": "unit:opp:2",
+              "kind": "unit",
+              "role": "opponent",
+              "prefab": "Grunt/Grunt",
+              "team": "TeamA",
+              "origin": {
+                "pos": [
+                  -0.65,
+                  0.226,
+                  -2.15
+                ],
+                "euler": [
+                  0,
+                  90,
+                  0
+                ],
+                "scale": [
+                  0.372,
+                  0.372,
+                  0.372
+                ]
+              }
+            },
+            {
+              "id": "camera:battle",
+              "kind": "camera",
+              "origin": {
+                "pos": [
+                  7.792,
+                  6.253,
+                  -15.538
+                ],
+                "euler": [
+                  18,
+                  335,
+                  0
+                ],
+                "fov": 36,
+                "orthographic": true,
+                "orthographicSize": 1.38144565,
+                "aspect": 1.77777779
+              }
+            }
+          ]
+        },
+        "entities": {
+          "unit:caster": {
+            "pos": [
+              0.65,
+              0.187,
+              0
+            ],
+            "euler": [
+              0,
+              270,
+              0
+            ],
+            "scale": [
+              0.434,
+              0.434,
+              0.434
+            ],
+            "active": true
+          },
+          "unit:opp:0": {
+            "pos": [
+              -0.65,
+              0.226,
+              0
+            ],
+            "euler": [
+              0,
+              90,
+              0
+            ],
+            "scale": [
+              0.372,
+              0.372,
+              0.372
+            ],
+            "active": true
+          },
+          "unit:opp:1": {
+            "pos": [
+              -0.65,
+              0.226,
+              2.15
+            ],
+            "euler": [
+              0,
+              90,
+              0
+            ],
+            "scale": [
+              0.372,
+              0.372,
+              0.372
+            ],
+            "active": true
+          },
+          "unit:opp:2": {
+            "pos": [
+              -0.65,
+              0.226,
+              -2.15
+            ],
+            "euler": [
+              0,
+              90,
+              0
+            ],
+            "scale": [
+              0.372,
+              0.372,
+              0.372
+            ],
+            "active": true
+          },
+          "camera:battle": {
+            "pos": [
+              7.792,
+              6.253,
+              -15.538
+            ],
+            "euler": [
+              18,
+              335,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "fov": 36
+          }
+        }
+      }
+    },
+    {
+      "time": 0.55,
+      "snapshot": {
+        "schema": "kabu.timeline.preview-record",
+        "version": 1,
+        "t": 0.55,
+        "catalog": {
+          "entities": [
+            {
+              "id": "unit:caster",
+              "kind": "unit",
+              "role": "caster",
+              "prefab": "Knight/Knight",
+              "team": "TeamB",
+              "origin": {
+                "pos": [
+                  0.65,
+                  0.187,
+                  0
+                ],
+                "euler": [
+                  0,
+                  270,
+                  0
+                ],
+                "scale": [
+                  0.434,
+                  0.434,
+                  0.434
+                ]
+              }
+            },
+            {
+              "id": "unit:opp:0",
+              "kind": "unit",
+              "role": "opponent",
+              "prefab": "Grunt/Grunt",
+              "team": "TeamA",
+              "origin": {
+                "pos": [
+                  -0.65,
+                  0.226,
+                  0
+                ],
+                "euler": [
+                  0,
+                  90,
+                  0
+                ],
+                "scale": [
+                  0.372,
+                  0.372,
+                  0.372
+                ]
+              }
+            },
+            {
+              "id": "unit:opp:1",
+              "kind": "unit",
+              "role": "opponent",
+              "prefab": "Grunt/Grunt",
+              "team": "TeamA",
+              "origin": {
+                "pos": [
+                  -0.65,
+                  0.226,
+                  2.15
+                ],
+                "euler": [
+                  0,
+                  90,
+                  0
+                ],
+                "scale": [
+                  0.372,
+                  0.372,
+                  0.372
+                ]
+              }
+            },
+            {
+              "id": "unit:opp:2",
+              "kind": "unit",
+              "role": "opponent",
+              "prefab": "Grunt/Grunt",
+              "team": "TeamA",
+              "origin": {
+                "pos": [
+                  -0.65,
+                  0.226,
+                  -2.15
+                ],
+                "euler": [
+                  0,
+                  90,
+                  0
+                ],
+                "scale": [
+                  0.372,
+                  0.372,
+                  0.372
+                ]
+              }
+            },
+            {
+              "id": "camera:battle",
+              "kind": "camera",
+              "origin": {
+                "pos": [
+                  7.792,
+                  6.253,
+                  -15.538
+                ],
+                "euler": [
+                  18,
+                  335,
+                  0
+                ],
+                "fov": 36,
+                "orthographic": true,
+                "orthographicSize": 1.38144565,
+                "aspect": 1.77777779
+              }
+            }
+          ]
+        },
+        "entities": {
+          "unit:caster": {
+            "pos": [
+              0.65,
+              0.187,
+              0
+            ],
+            "euler": [
+              0,
+              270,
+              0
+            ],
+            "scale": [
+              0.434,
+              0.434,
+              0.434
+            ],
+            "active": true
+          },
+          "unit:opp:0": {
+            "pos": [
+              -0.65,
+              0.226,
+              0
+            ],
+            "euler": [
+              0,
+              90,
+              0
+            ],
+            "scale": [
+              0.372,
+              0.372,
+              0.372
+            ],
+            "active": true
+          },
+          "unit:opp:1": {
+            "pos": [
+              -0.65,
+              0.226,
+              2.15
+            ],
+            "euler": [
+              0,
+              90,
+              0
+            ],
+            "scale": [
+              0.372,
+              0.372,
+              0.372
+            ],
+            "active": true
+          },
+          "unit:opp:2": {
+            "pos": [
+              -0.65,
+              0.226,
+              -2.15
+            ],
+            "euler": [
+              0,
+              90,
+              0
+            ],
+            "scale": [
+              0.372,
+              0.372,
+              0.372
+            ],
+            "active": true
+          },
+          "camera:battle": {
+            "pos": [
+              7.792,
+              6.253,
+              -15.538
+            ],
+            "euler": [
+              18,
+              335,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "fov": 36
+          }
+        }
+      }
+    },
+    {
+      "time": 1.3,
+      "snapshot": {
+        "schema": "kabu.timeline.preview-record",
+        "version": 1,
+        "t": 1.3,
+        "catalog": {
+          "entities": [
+            {
+              "id": "unit:caster",
+              "kind": "unit",
+              "role": "caster",
+              "prefab": "Knight/Knight",
+              "team": "TeamB",
+              "origin": {
+                "pos": [
+                  0.65,
+                  0.187,
+                  0
+                ],
+                "euler": [
+                  0,
+                  270,
+                  0
+                ],
+                "scale": [
+                  0.434,
+                  0.434,
+                  0.434
+                ]
+              }
+            },
+            {
+              "id": "unit:opp:0",
+              "kind": "unit",
+              "role": "opponent",
+              "prefab": "Grunt/Grunt",
+              "team": "TeamA",
+              "origin": {
+                "pos": [
+                  -0.65,
+                  0.226,
+                  0
+                ],
+                "euler": [
+                  0,
+                  90,
+                  0
+                ],
+                "scale": [
+                  0.372,
+                  0.372,
+                  0.372
+                ]
+              }
+            },
+            {
+              "id": "unit:opp:1",
+              "kind": "unit",
+              "role": "opponent",
+              "prefab": "Grunt/Grunt",
+              "team": "TeamA",
+              "origin": {
+                "pos": [
+                  -0.65,
+                  0.226,
+                  2.15
+                ],
+                "euler": [
+                  0,
+                  90,
+                  0
+                ],
+                "scale": [
+                  0.372,
+                  0.372,
+                  0.372
+                ]
+              }
+            },
+            {
+              "id": "unit:opp:2",
+              "kind": "unit",
+              "role": "opponent",
+              "prefab": "Grunt/Grunt",
+              "team": "TeamA",
+              "origin": {
+                "pos": [
+                  -0.65,
+                  0.226,
+                  -2.15
+                ],
+                "euler": [
+                  0,
+                  90,
+                  0
+                ],
+                "scale": [
+                  0.372,
+                  0.372,
+                  0.372
+                ]
+              }
+            },
+            {
+              "id": "camera:battle",
+              "kind": "camera",
+              "origin": {
+                "pos": [
+                  7.792,
+                  6.253,
+                  -15.538
+                ],
+                "euler": [
+                  18,
+                  335,
+                  0
+                ],
+                "fov": 36,
+                "orthographic": true,
+                "orthographicSize": 1.38144565,
+                "aspect": 1.77777779
+              }
+            }
+          ]
+        },
+        "entities": {
+          "unit:caster": {
+            "pos": [
+              0.65,
+              0.187,
+              0
+            ],
+            "euler": [
+              0,
+              270,
+              0
+            ],
+            "scale": [
+              0.434,
+              0.434,
+              0.434
+            ],
+            "active": true
+          },
+          "unit:opp:0": {
+            "pos": [
+              -0.65,
+              0.226,
+              0
+            ],
+            "euler": [
+              0,
+              90,
+              0
+            ],
+            "scale": [
+              0.372,
+              0.372,
+              0.372
+            ],
+            "active": true
+          },
+          "unit:opp:1": {
+            "pos": [
+              -0.65,
+              0.226,
+              2.15
+            ],
+            "euler": [
+              0,
+              90,
+              0
+            ],
+            "scale": [
+              0.372,
+              0.372,
+              0.372
+            ],
+            "active": true
+          },
+          "unit:opp:2": {
+            "pos": [
+              -0.65,
+              0.226,
+              -2.15
+            ],
+            "euler": [
+              0,
+              90,
+              0
+            ],
+            "scale": [
+              0.372,
+              0.372,
+              0.372
+            ],
+            "active": true
+          },
+          "camera:battle": {
+            "pos": [
+              7.792,
+              6.253,
+              -15.538
+            ],
+            "euler": [
+              18,
+              335,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "fov": 36
+          }
+        }
+      }
+    }
+  ],
+  "restoredTimeline": "knight_shield_strike",
+  "restoredDirty": false,
+  "note": "Forward/backward/replay API checks; snapshots are transform evidence, not pixel-perfect shader-time or pool runtime acceptance."
+}

@@ -35,6 +35,12 @@ public class TimelineClipPlayHit : TimelineClipBase
         UpdateEffectTransforms();
     }
 
+    public override void SyncTimingForSave()
+    {
+        base.SyncTimingForSave();
+        SyncHitDisplayDuration();
+    }
+
     /// <summary>快捷键改受击逻辑时长；纯动画自动模式不可改。</summary>
     public override bool TryNudgeEditableDuration(float frameStep, int frameDelta)
     {

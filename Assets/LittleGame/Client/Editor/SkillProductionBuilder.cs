@@ -87,19 +87,64 @@ namespace LittleGame.Client.Editor
     internal sealed class SkillProductionWindow : EditorWindow
     {
         private Vector2 scroll;
+        private string search = "";
         private void OnEnable() => minSize = new Vector2(640, 380);
         [MenuItem("Little Game/Skills/角色技能生产台")]
         private static void Open() => GetWindow<SkillProductionWindow>("角色技能生产台");
         private void OnGUI()
         {
-            EditorGUILayout.HelpBox("每名角色独立普攻和主动技能。现有技能模板待人工调整；被动在配表中编辑。点击技能打开原技能编辑器，未保存草稿会阻止切换。", MessageType.Info);
+            EditorGUILayout.HelpBox("完整42席角色制作清单。候选身份和新技能仍待人工确认；点击技能打开原技能编辑器。未保存草稿会阻止切换。", MessageType.Info);
             if (!File.Exists(SkillProductionBuilder.Manifest)) { EditorGUILayout.LabelField("请先执行 Prepare Existing Hero Timelines"); return; }
+            search = EditorGUILayout.TextField("搜索角色 / 编号", search);
+            var entries = ReadEntries(search, out int total, out int ready);
+            EditorGUILayout.LabelField("全部 " + total + " 席  ·  编辑入口已准备 " + ready + "  ·  当前显示 " + entries.OfType<JObject>().Select(r => (string)r["heroId"]).Distinct().Count() + " 席");
+            DrawEntries(entries);
+        }
+
+        internal static JArray ReadEntries(string query, out int total, out int ready)
+        {
+            JArray entries;
+            string fullManifest = FullRosterSkillProduction.Report + "/manifest.json";
+            if (File.Exists(fullManifest))
+            {
+                var roster = JArray.Parse(File.ReadAllText(fullManifest));
+                string reviewPath = FullRosterSkillProduction.Report + "/visual-review.json";
+                var reviews = File.Exists(reviewPath) ? JArray.Parse(File.ReadAllText(reviewPath)).OfType<JObject>().ToDictionary(r => (string)r["id"]) : new System.Collections.Generic.Dictionary<string, JObject>();
+                total = roster.Count; ready = roster.Count(r => (string)r["status"] != "blocked");
+                entries = new JArray();
+                foreach (JObject role in roster)
+                {
+                    if (query.Length > 0 && (role["id"] + " " + role["name"]).IndexOf(query, StringComparison.OrdinalIgnoreCase) < 0) continue;
+                    if (role["skills"] is JArray skills)
+                        foreach (JObject skill in skills)
+                        {
+                            var entry = (JObject)skill.DeepClone(); entry["heroId"] = role["id"]; entry["name"] = role["name"];
+                            entry["proposal"] = role["raceProposal"] + " / " + role["jobProposal"] + "（归属提案）"; entries.Add(entry);
+                            if (reviews.TryGetValue((string)role["id"], out var review) && review["warning"] != null) entry["reviewWarning"] = review["warning"];
+                        }
+                    else entries.Add(new JObject { ["heroId"] = role["id"], ["name"] = role["name"], ["error"] = role["error"] });
+                }
+            }
+            else
+            {
+                entries = JArray.Parse(File.ReadAllText(SkillProductionBuilder.Manifest));
+                total = ready = entries.OfType<JObject>().Select(r => (string)r["heroId"]).Distinct().Count();
+                entries = new JArray(entries.Where(r => (r["heroId"] + " " + r["name"]).IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0));
+            }
+            return entries;
+        }
+
+        private void DrawEntries(JArray entries)
+        {
             scroll = EditorGUILayout.BeginScrollView(scroll);
-            foreach (var group in JArray.Parse(File.ReadAllText(SkillProductionBuilder.Manifest)).OfType<JObject>().GroupBy(r => (string)r["heroId"]))
+            foreach (var group in entries.OfType<JObject>().GroupBy(r => (string)r["heroId"]))
             {
                 EditorGUILayout.LabelField((string)group.First()["name"] + "  [" + group.Key + "]", EditorStyles.boldLabel);
+                if (group.First()["proposal"] != null) EditorGUILayout.LabelField((string)group.First()["proposal"], EditorStyles.miniLabel);
+                if (group.First()["reviewWarning"] != null) EditorGUILayout.HelpBox((string)group.First()["reviewWarning"], MessageType.Warning);
                 foreach (var row in group)
                 {
+                    if (row["error"] != null) { EditorGUILayout.HelpBox((string)row["error"], MessageType.Error); continue; }
                     EditorGUILayout.BeginHorizontal();
                     EditorGUILayout.LabelField("槽" + row["slot"] + "  " + row["skillName"], GUILayout.Width(180));
                     if ((bool?)row["passive"] == true)

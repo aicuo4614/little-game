@@ -1,5 +1,9 @@
 # 当前客户端入口
 
+战斗规则按模块维护于 [战斗设计手册](Handbook/index.md)。在项目根目录执行 `npm ci`、`npm run docs:dev` 打开 VitePress 本地预览。交付前执行 `npm run docs:build`，详细流程见 [文档工作流](Handbook/workflow.md)。人口品质概率、英雄价格、人口经验、金币与运行羁绊均由 CSV 生成，浏览器中与 Unity 实图并排查阅。
+
+下文保留历史入口说明。最新玩法、待定方案和验证边界以手册模块、最新 AGENTS 记录及各次实际报告为准。
+
 2026-11-24 场景已更新为使用 AutoClash 模型与 Demo URP Shader 的遗迹庭院，资源取舍、MCP观测及验证见 [Courtyard-Scene.md](Courtyard-Scene.md)。
 
 当前方向为海外竖屏 3D 军团手游，IAP 尚未接入；历史拆解原型退出当前客户端。最新用户认可规则、目录、迁入取舍和启动流程见 [Combat-Architecture.md](Combat-Architecture.md)。

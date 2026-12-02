@@ -26,6 +26,7 @@ internal static class TimelineEditorMcpCatalog
         "game_view() [temporary landscape state and restore target]", "close(keepDraft?=false) [restores previous GameView size; keepDraft stores unsaved document in this Editor session for next open]",
         "select(target=clip|head|tail|event, key?|query?)", "step(frames=1)",
         "assets(type=Prefab|AnimationClip|Material|TextAsset, query?, offset?, limit?, scope=runtime|all; default runtime only Package_* assets)",
+        "effect_library(action=search|detail|groups, query?, id?, pack?, group?, reviewed?, offset?, limit?; read-only, does not open or modify skill drafts)",
         "animations(clipKey?)", "preview_unit(revision, address?)", "preview_units()",
         "timeline_view(frameRate?, displayFrames?, frameSnap?, edgeSnap?, cutoffSeconds?)",
         "select_next(query)", "locate_clip(key)",

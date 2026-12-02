@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-02",
+  "scope": "仅以下3组代表六帧再次实看；其余Linear图为采样未复审，不能外推所有351条已实看。",
+  "context": "Unity2022.3/URP14/Linear/无Bloom/固定种子/30度相机",
+  "groups": [
+    {
+      "id": "super-magic-1.8/lightning/aura",
+      "observedIds": [
+        "super-magic-1.8/79624fd85131bfe49ba77799564d83d8",
+        "super-magic-1.8/ae8f585c9728d6e409ce5fadc6262009"
+      ],
+      "image": "E:\\Art\\effect-library\\atlases\\super-magic-1.8__lightning__aura--time-57cf1d3b03d2.png"
+    },
+    {
+      "id": "super-magic-1.8/poison/aura",
+      "observedIds": [
+        "super-magic-1.8/20a6c0720a9dd06479acbc0bfcb7dab9",
+        "super-magic-1.8/726d64f8e4f9a2e49a2ccc7429a1ead5",
+        "super-magic-1.8/e7a9c937f8049604296a66fd96af00ce"
+      ],
+      "image": "E:\\Art\\effect-library\\atlases\\super-magic-1.8__poison__aura--time-82438e4f5b02.png"
+    },
+    {
+      "id": "super-magic-1.8/water/slash",
+      "observedIds": [
+        "super-magic-1.8/061a4650030103946bdc0c6bf4dd7c0d",
+        "super-magic-1.8/57a628d35564f3b4ba9632f0fbbdc59f",
+        "super-magic-1.8/b9d82d2f578c5784dbe2f3cb706d9407"
+      ],
+      "image": "E:\\Art\\effect-library\\atlases\\super-magic-1.8__water__slash--time-e94984df405b.png"
+    }
+  ],
+  "findings": [
+    "水系月牙波、上移交叉双水刃与短水斩的形态区别仍成立。",
+    "青电球盾和暗紫薄球的对比度差异仍在。",
+    "毒盾消散变体可见完整紫色旋纹，并非仅有错误Shader纯品红；其颜色/材质仍不等于运行验收。"
+  ]
+}
