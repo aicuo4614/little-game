@@ -95,7 +95,7 @@ public sealed class TimelinePlayer
             clips.Add((clip, start, end, i));
             boundaries.Add(MapSampleTime(clip, start, true));
             boundaries.Add(MapSampleTime(clip, end, true));
-            duration = Math.Max(duration, end);
+            duration = Math.Max(duration, MapSampleTime(clip, end, true));
         }
 
         clips.Sort((left, right) =>
@@ -107,8 +107,14 @@ public sealed class TimelinePlayer
         instantClips = new bool[clips.Count];
         boundaries.Sort();
         Duration = string.IsNullOrEmpty(config.DurationBindClipKey)
-            ? duration : schedule.GetEnd(config.Clips.Find(clip => clip.ClipKey == config.DurationBindClipKey)
-                ?? throw new ArgumentException("Timeline duration binding does not exist."));
+            ? duration : BoundDuration(config, schedule);
+    }
+
+    private float BoundDuration(TimelineConfig config, TimelineSchedule schedule)
+    {
+        var clip = config.Clips.Find(item => item.ClipKey == config.DurationBindClipKey)
+            ?? throw new ArgumentException("Timeline duration binding does not exist.");
+        return MapSampleTime(clip, schedule.GetEnd(clip), true);
     }
 
     /// <summary>从头播放或从暂停位置继续。重新开始时处理 0 秒命中点。</summary>

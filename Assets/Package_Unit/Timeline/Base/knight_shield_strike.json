@@ -1,0 +1,159 @@
+{
+  "TimelineId": "knight_shield_strike",
+  "Description": "赤蔷骑士盾锋",
+  "PreviewCasterAddress": "Knight/Knight",
+  "DurationBindClipKey": "knight_shield_strike_anim",
+  "Clips": [
+    {
+      "PreviewTargets": [
+        "$enemy:0"
+      ],
+      "ClipKey": "knight_shield_strike_cast_targets",
+      "PreKey": "",
+      "Type": 31,
+      "StartTime": 0.0,
+      "DelayTime": 0.0,
+      "Duration": 0.0,
+      "EventConfigs": []
+    },
+    {
+      "PreviewSource": "$caster",
+      "PreviewTargets": [
+        "$enemy:0"
+      ],
+      "ClipKey": "knight_shield_strike_hit_targets",
+      "PreKey": "",
+      "Type": 32,
+      "StartTime": 0.0,
+      "DelayTime": 0.0,
+      "Duration": 0.0,
+      "EventConfigs": []
+    },
+    {
+      "PrefabPath": "Knight/Knight",
+      "ParamName": "ShieldStrike",
+      "AffectedByHitStop": true,
+      "AnimatorStateSpeed": 1.5,
+      "ClipKey": "knight_shield_strike_anim",
+      "PreKey": "",
+      "Type": 2,
+      "StartTime": 0.0,
+      "DelayTime": 0.0,
+      "Duration": 0.76111114,
+      "EventConfigs": [
+        {
+          "EventKey": "knight_shield_strike_evt_hit",
+          "TimelineEventType": 0,
+          "ValueType": 0,
+          "Time": 0.3,
+          "EventName": "hit"
+        }
+      ]
+    },
+    {
+      "EffectPath": "fx_shield_bash",
+      "Subject": 0,
+      "PointData": {
+        "OffsetNodeType": 43,
+        "OffsetPos": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.36
+        },
+        "OffsetEuler": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "OffsetScale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "NeedSetParent": false,
+        "DontFollow": true,
+        "UseOriginalRotation": true,
+        "OverlayCharacterFacing": true,
+        "UseOriginalScale": false
+      },
+      "AffectedByHitStop": false,
+      "ClipKey": "knight_shield_strike_cast_fx",
+      "PreKey": "knight_shield_strike_evt_hit",
+      "Type": 8,
+      "StartTime": 0.3,
+      "DelayTime": 0.0,
+      "Duration": 0.16,
+      "EventConfigs": []
+    },
+    {
+      "SpineAnimationDelay": 0.0,
+      "AnimatorParamName": "Hit",
+      "AnimatorDelayTime": 0.0,
+      "EffectPath": "fx_hit_heavy",
+      "UnitNodePointData": {
+        "OffsetNodeType": 43,
+        "OffsetPos": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "OffsetEuler": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "OffsetScale": {
+          "x": 0.65,
+          "y": 0.65,
+          "z": 0.65
+        },
+        "NeedSetParent": false,
+        "DontFollow": true,
+        "UseOriginalRotation": false,
+        "OverlayCharacterFacing": true,
+        "UseOriginalScale": false
+      },
+      "AffectedByHitStop": false,
+      "ClipKey": "knight_shield_strike_hit",
+      "PreKey": "knight_shield_strike_evt_hit",
+      "TargetBindingKey": "knight_shield_strike_hit_targets",
+      "Type": 10,
+      "StartTime": 0.3,
+      "DelayTime": 0.0,
+      "Duration": 0.6666667,
+      "EventConfigs": []
+    },
+    {
+      "PositionStrength": {
+        "x": 0.035,
+        "y": 0.021,
+        "z": 0.0
+      },
+      "RotationStrength": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "Vibrato": 3,
+      "Randomness": 35.0,
+      "EnvelopeType": 0,
+      "ClipKey": "knight_shield_strike_shake",
+      "PreKey": "knight_shield_strike_evt_hit",
+      "Type": 15,
+      "StartTime": 0.3,
+      "DelayTime": 0.0,
+      "Duration": 0.12,
+      "EventConfigs": []
+    },
+    {
+      "Subject": 0,
+      "ClipKey": "clip_69b26ab3707d4e8982bf7da2a00ae42c",
+      "PreKey": "knight_shield_strike_evt_hit",
+      "Type": 23,
+      "StartTime": 0.3,
+      "DelayTime": 0.0,
+      "Duration": 0.05,
+      "EventConfigs": []
+    }
+  ]
+}

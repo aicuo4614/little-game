@@ -1,0 +1,486 @@
+{
+  "schema": "kabu.extensions/v1",
+  "projectPath": "E:/Project/little-game/Assets",
+  "unityVersion": "2022.3.62f3c1",
+  "packageVersion": "0.2.0",
+  "extensions": [
+    {
+      "id": "little-game.combat",
+      "version": "3.4.1",
+      "description": "符阵军团英雄配表、羁绊、法力技能、NavMeshAgent战斗和第一关十波；所有操作调用玩家共用规则。",
+      "available": false,
+      "unavailableReason": "打开 Little Game/Combat/Open Combat 并进入Play",
+      "operations": [
+        {
+          "name": "get_state",
+          "description": "读取横向远征阶段、白色布阵框边界、归队状态、推进里程、存活军团、狂暴状态、人口上限与经验、招募次数/保底/十字中奖线、军团/敌人(含homeX/homeZ/facingYaw/turnSpeed/moveSpeed/canMerge)、技能实例(impactAt/timingMode/projectileSpeed)、每单位法力/星级技能/独立冷却/状态/属性、羁绊、出怪小波、伤害统计（按英雄归属、本波及整局实际扣血）、首领预警、胜负与事件",
+          "readOnly": true,
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "get_view",
+          "description": "读取rendering中的Canvas模式、场景Render Scale及拖拽覆盖层，artwork素材方案/来源/实测切片边界/文字与运行色彩空间、右侧圆形招募入口及展开/收回动画坐标/缩放、胜利倒计时、点击羁绊浮动提示状态、UI主题/缺失素材、招募底衬样式/透明度/位置与常驻底栏、全局悬浮Tip(红/金)、候补拖回热区、按钮坐标与宽高、单位/阵位坐标、固定朝向机位模式、实际基础偏航(cameraYaw)、相机X及前移边界、道路入口、单位模型、equipment手持装备、normalizationBodyHeight身体归一高度/跳过装备数与modelScale、动作/播放时间、技能时间轴统计与active.visualImpactAt、材质Shader支持及无限横向滚动场景状态；坐标左下原点0到1",
+          "readOnly": true,
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "set_hud_artwork",
+          "description": "视觉比较：AssetKit使用已授权素材，Generated使用生图独立九宫格部件；只重建表现，不改金币、卡排、随机数、布阵、阶段或存档，get_view.artwork返回来源和布局",
+          "readOnly": false,
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "AssetKit",
+                  "Generated"
+                ]
+              }
+            },
+            "required": [
+              "mode"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "overlay_probe",
+          "description": "仅编辑器：切换黑白半透明采样块、Gamma对照或临时场景Render Scale，退出Play自动恢复",
+          "readOnly": false,
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "swatches": {
+                "type": "boolean"
+              },
+              "gamma": {
+                "type": "boolean"
+              },
+              "scale": {
+                "type": "number",
+                "enum": [
+                  0.75,
+                  1
+                ]
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "set_hud_preview",
+          "description": "仅Unity编辑器布局验收：Portrait=540x960、HighResolution=1080x1920、Tall=540x1200；修改GameView尺寸，不改变玩法状态，验收后恢复Portrait",
+          "readOnly": false,
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "size": {
+                "type": "string",
+                "enum": [
+                  "Portrait",
+                  "HighResolution",
+                  "Tall"
+                ]
+              }
+            },
+            "required": [
+              "size"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "get_navigation",
+          "description": "只读查询原生NavMesh路径、阻挡原因、FSM目标、实际速度和导航适配层累计CPU耗时；unitId可选，不推进时间",
+          "readOnly": true,
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "unitId": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "get_events",
+          "description": "读取sequence之后的实际规则事件；重复轮询不推进时间。缓存保留最近600条，返回oldestSequence供识别缺口",
+          "readOnly": true,
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "after": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "get_definitions",
+          "description": "查看英雄、怪物、招募池、羁绊、波次表和规则版本；不改变状态",
+          "readOnly": true,
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "restart",
+          "description": "玩家重开同样调用，清空本局；seed为可复现随机种子，默认173",
+          "readOnly": false,
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "seed": {
+                "type": "integer"
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "refresh_recruitment",
+          "description": "远征进行中随时花金币刷新3张独立英雄卡；每格都有英雄、没有三同/空转。揭晓期间拒绝重复刷新和购买，援军令每波额外1次免费刷新",
+          "readOnly": false,
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "buy_recruit",
+          "description": "按slot(0..2)卡面价格购买，直接进入候补；场上和候补都空时首名自动上场。先跨场上/候补自动三合一，优先保留场上宿主，再检查候补容量；可连续升星，满人口不阻挡合成。拒绝售出、金币不足、无法合成的满候补和揭晓中",
+          "readOnly": false,
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "slot": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2
+              }
+            },
+            "required": [
+              "slot"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "buy_population_experience",
+          "description": "远征进行中随时花4金币买4人口经验（实际按配表）；自然经验与购买共用升级逻辑，圆环返回进度，本关封顶",
+          "readOnly": false,
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "set_recruitment_open",
+          "description": "右侧圆形入口展开/收回招募弹窗，动画从按钮位置出入；仅表现操作，开关不扣钱、不重抽、不推进波次；准备阶段自动首次弹出，遮罩和动画状态见get_view.recruitment",
+          "readOnly": false,
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "open": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "open"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "deploy",
+          "description": "在整体白色布阵框内自由部署或替换单位；传世界坐标 x/z 时超出白框自动夹紧到最近合法点 A；也支持参考 lane/row(0..2)；准备阶段限定，受配表人口上限和人口经验约束",
+          "readOnly": false,
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "unitId": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "lane": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2
+              },
+              "row": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2
+              },
+              "x": {
+                "type": "number"
+              },
+              "z": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "unitId"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "recall",
+          "description": "召回候补（玩家通过将场上单位拖入候补区触发）；至少保留一名上阵、候补容量6",
+          "readOnly": false,
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "unitId": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "unitId"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "recycle",
+          "description": "遣散候补，不能直接删除上阵兵；仅用于处理容量，无材料收益",
+          "readOnly": false,
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "unitId": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "unitId"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "merge",
+          "description": "兼容合成请求：场上与候补的三个存活同名同星英雄合成；优先保留场上宿主，自动连续合成，最高3星",
+          "readOnly": false,
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "unitId": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "otherId": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "thirdId": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "unitId",
+              "otherId",
+              "thirdId"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "start_wave",
+          "description": "正常开战，招募弹窗关闭后开战；暂存未处理会拒绝。双方以0法力开始，小波按表中时间入场。全军原生NavMeshAgent导航、攻击落点预占与阻挡等待，规则状态机驱动交锋",
+          "readOnly": false,
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "next_wave",
+          "description": "正常流程胜利展示后自动进入下一波；兼容请求仅计时结束可用，不能提前跳过展示：不回血、阵亡英雄离队不复活；清临时状态/增益/护盾、重置普攻和技能冷却、法力归零、准备本波独立英雄卡，不能跳过奖励或战斗",
+          "readOnly": false,
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "choose_reward",
+          "description": "第4/8波后选择尚未持有的局内强化；援军令不可叠加",
+          "readOnly": false,
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "reward": {
+                "type": "string",
+                "enum": [
+                  "Reinforcements",
+                  "WideStorm",
+                  "LongFreeze"
+                ]
+              }
+            },
+            "required": [
+              "reward"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "pause",
+          "description": "编辑器验收诊断：暂停/恢复实际战斗便于采帧；已移除玩家战斗底板。不是跳波或改伤害",
+          "readOnly": false,
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "paused": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "paused"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "set_speed",
+          "description": "验收诊断：实际战斗1/2倍推进；已移除玩家倍速按钮，不跳步或直接结算",
+          "readOnly": false,
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "speed": {
+                "type": "integer",
+                "enum": [
+                  1,
+                  2
+                ]
+              }
+            },
+            "required": [
+              "speed"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "pointer",
+          "description": "共用触屏/鼠标入口：begin/move/end/cancel；点击羁绊显示统一浮动tips，点击其他位置收起；用于验证tap即选中、点布阵框外空地取消选中、滑空地不改变机位、拖拽吸附最近点A、拖回候补召回、双击候补上场与取消；坐标左下0到1",
+          "readOnly": false,
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "phase": {
+                "type": "string",
+                "enum": [
+                  "begin",
+                  "move",
+                  "end",
+                  "cancel"
+                ]
+              },
+              "x": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "y": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            },
+            "required": [
+              "phase",
+              "x",
+              "y"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "capture_view",
+          "description": "保存实际GameView尺寸的场景和HUD合成渲染，默认540x960；编辑器截图不是手机截图",
+          "readOnly": true,
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "profile_capture",
+          "description": "编辑器诊断：start 解除限帧和垂直同步并记录逐帧 CPU/GC，stop 保存并恢复，status 只读状态；不修改战斗规则",
+          "readOnly": false,
+          "inputSchema": {
+            "type": "object",
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "start",
+                  "stop",
+                  "status"
+                ]
+              }
+            },
+            "required": [
+              "action"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "performance",
+          "description": "最近240帧的帧间隔、尺寸和平台；编辑器数据不得作为手机帧率",
+          "readOnly": true,
+          "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": false
+          }
+        }
+      ]
+    }
+  ],
+  "hosts": {
+    "skillEditor": true,
+    "gpuDebug": false
+  }
+}

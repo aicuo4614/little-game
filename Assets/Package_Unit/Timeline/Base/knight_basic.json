@@ -1,0 +1,137 @@
+{
+  "TimelineId": "knight_basic",
+  "Description": "赤蔷骑士普攻",
+  "PreviewCasterAddress": "Knight/Knight",
+  "DurationBindClipKey": "knight_basic_anim",
+  "Clips": [
+    {
+      "PreviewTargets": [
+        "$enemy:0"
+      ],
+      "ClipKey": "knight_basic_cast_targets",
+      "PreKey": "",
+      "Type": 31,
+      "StartTime": 0.0,
+      "DelayTime": 0.0,
+      "Duration": 0.0,
+      "EventConfigs": []
+    },
+    {
+      "PreviewSource": "$caster",
+      "PreviewTargets": [
+        "$enemy:0"
+      ],
+      "ClipKey": "knight_basic_hit_targets",
+      "PreKey": "",
+      "Type": 32,
+      "StartTime": 0.0,
+      "DelayTime": 0.0,
+      "Duration": 0.0,
+      "EventConfigs": []
+    },
+    {
+      "PrefabPath": "Knight/Knight",
+      "ParamName": "Attack",
+      "AffectedByHitStop": true,
+      "AnimatorStateSpeed": 1.5,
+      "ClipKey": "knight_basic_anim",
+      "PreKey": "",
+      "Type": 2,
+      "StartTime": 0.0,
+      "DelayTime": 0.0,
+      "Duration": 0.9461112,
+      "EventConfigs": [
+        {
+          "EventKey": "knight_basic_evt_hit",
+          "TimelineEventType": 0,
+          "ValueType": 0,
+          "Time": 0.18,
+          "EventName": "hit"
+        }
+      ]
+    },
+    {
+      "EffectPath": "fx_shield_slash",
+      "Subject": 0,
+      "PointData": {
+        "OffsetNodeType": 43,
+        "OffsetPos": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.36
+        },
+        "OffsetEuler": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "OffsetScale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "NeedSetParent": false,
+        "DontFollow": true,
+        "UseOriginalRotation": true,
+        "OverlayCharacterFacing": true,
+        "UseOriginalScale": false
+      },
+      "AffectedByHitStop": false,
+      "ClipKey": "knight_basic_cast_fx",
+      "PreKey": "knight_basic_evt_hit",
+      "Type": 8,
+      "StartTime": 0.18,
+      "DelayTime": 0.0,
+      "Duration": 0.16,
+      "EventConfigs": []
+    },
+    {
+      "SpineAnimationDelay": 0.0,
+      "AnimatorParamName": "Hit",
+      "AnimatorDelayTime": 0.0,
+      "EffectPath": "fx_hit_physical",
+      "UnitNodePointData": {
+        "OffsetNodeType": 43,
+        "OffsetPos": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "OffsetEuler": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "OffsetScale": {
+          "x": 0.65,
+          "y": 0.65,
+          "z": 0.65
+        },
+        "NeedSetParent": false,
+        "DontFollow": true,
+        "UseOriginalRotation": false,
+        "OverlayCharacterFacing": true,
+        "UseOriginalScale": false
+      },
+      "AffectedByHitStop": false,
+      "ClipKey": "knight_basic_hit",
+      "PreKey": "knight_basic_evt_hit",
+      "TargetBindingKey": "knight_basic_hit_targets",
+      "Type": 10,
+      "StartTime": 0.18,
+      "DelayTime": 0.0,
+      "Duration": 0.6666667,
+      "EventConfigs": []
+    },
+    {
+      "Subject": 0,
+      "ClipKey": "clip_e252636ce20a4c06b84f154c47e83a5c",
+      "PreKey": "knight_basic_evt_hit",
+      "Type": 23,
+      "StartTime": 0.18,
+      "DelayTime": 0.0,
+      "Duration": 0.035,
+      "EventConfigs": []
+    }
+  ]
+}

@@ -424,3 +424,7 @@ B07蜘蛛王建议野兽/刺客、U09角冠骨咒师建议亡灵/术士、O07斧
 沿用已授权AutoClash的Assets/Assets/Zelda，未新增外部来源，原模型/动画/武器/色板及提取副本均保持只读。20项实际使用资产的源/目标哈希核查见Reports/Design/20261201-zelda-candidates/source-validation.json；此前138份运行配表/绑点JSON/动画也未变。源五模型为Generic/NoAvatar，旧动作预览重复−90°轴向；仅派生ZeldaCandidateTrials撤去外层重复轴向并生成Generic Avatar，源Importer不改。
 
 原包Sword01/02、Shield01/02、Axe01、Wand01/02接动作控制节点；只在试样剔除UCX/UBX碰撞代理渲染，盾校准局部X90°。H08按Ally色板，其余按PolyArt；H05/H09可选FaceReadable仅拆面部三角形材质槽并从同源色板取暖棕格，源色板、顶点、UV、权重、bindpose、索引集合不改，原深棕版本保留。这是可读性提案，非作者原色修复或用户已选肤色。五人各有3类动作图，另Walk/Attack起始0.6s连续Animator.Update共70检查/40帧，非完整动作/技能/逐星级/实战验收。详见Docs/Design/2026-12-01-zelda-candidate-repair.md；未改运行商店或构建手机。
+
+## 2026-12-02 赤蔷骑士盾锋派生动作
+
+复用项目已授权KayKit Character Animations的UnitSources/KayKit/Animation/Rig_Medium_CombatMelee.fbx内Melee_Block_Attack，仅派生Knight_ShieldStrike.anim为非循环、清源事件；源FBX/Importer不改，没有新增外部下载或付费内容。现有Knight控制器及生成器增加ShieldStrike状态，沿用Roco/Character与既有剑盾装备。专用技能时间轴、运行验证和边界见Docs/Design/2026-12-02-knight-skill-calibration.md；不将此验证扩大为全部候选角色或逐星级通过。

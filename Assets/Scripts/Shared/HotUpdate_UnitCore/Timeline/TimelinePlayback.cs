@@ -296,7 +296,10 @@ public sealed class TimelinePlayback
 
         for (var i = 0; i < players.Count; i++)
         {
-            players[i].Sample(clip, LogicTime(clip, time, effectActors[clip][i]));
+            // TimelinePlayer has already mapped Animator time through MapAnimatorTime.
+            // Mapping it again would subtract the same HitStop twice.
+            players[i].Sample(clip, clip is TimelineClipPlayAnimatorConfig
+                ? time : LogicTime(clip, time, effectActors[clip][i]));
         }
     }
 

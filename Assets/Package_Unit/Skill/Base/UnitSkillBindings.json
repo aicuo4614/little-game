@@ -144,6 +144,22 @@
       "MinStar": 1,
       "TimelineId": "enemy_melee_basic",
       "Note": "刺客近身技能"
+    },
+    {
+      "UnitKind": "Knight",
+      "Trigger": "BasicAttack",
+      "Branch": "",
+      "MinStar": 1,
+      "TimelineId": "knight_basic",
+      "Note": "赤蔷骑士专用BasicAttack"
+    },
+    {
+      "UnitKind": "Knight",
+      "Trigger": "Skill",
+      "Branch": "",
+      "MinStar": 1,
+      "TimelineId": "knight_shield_strike",
+      "Note": "赤蔷骑士专用Skill"
     }
   ]
 }

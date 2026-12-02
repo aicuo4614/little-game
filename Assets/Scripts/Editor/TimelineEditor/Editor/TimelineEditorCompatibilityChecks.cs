@@ -30,8 +30,27 @@ public static class TimelineEditorCompatibilityChecks
         config.Clips.Add(effect);
         var missing = JObject.FromObject(TimelineEditorMcpValidation.Battle(config));
         Require((bool)missing["valid"] && !(bool)missing["resources"]["valid"], "missing asset is separate from configuration compatibility");
+        CheckMappedRecovery();
         Directory.CreateDirectory("Temp");
         File.WriteAllText("Temp/skill-editor-compatibility-checks.txt", "PASS: legacy guidance, hitstop semantics, single/multiple hits, missing resources, runtime verification boundary");
+    }
+
+    private static void CheckMappedRecovery()
+    {
+        foreach (bool bound in new[] { false, true })
+        {
+            var config = new TimelineConfig { TimelineId = "mapped_recovery", DurationBindClipKey = bound ? "anim" : null };
+            config.Clips.Add(new TimelineClipPlayAnimatorConfig { ClipKey = "anim", Duration = 0.91f });
+            float lastSample = 0f;
+            var player = new TimelinePlayer(config, (_, time) => lastSample = time, _ => { },
+                supportsClip: _ => true,
+                mapSampleTime: (_, time, toGlobal) => toGlobal
+                    ? time + (time >= 0.18f ? 0.035f : 0f)
+                    : time - Math.Min(0.035f, Math.Max(0f, time - 0.18f)));
+            Require(Math.Abs(player.Duration - 0.945f) < 0.0001f, "mapped recovery duration, bound=" + bound);
+            player.Play(); player.Tick(2f);
+            Require(Math.Abs(lastSample - 0.91f) < 0.0001f, "full final animation sample, bound=" + bound);
+        }
     }
 
     private static void Require(bool condition, string description)

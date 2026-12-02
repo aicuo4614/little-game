@@ -1,0 +1,345 @@
+{
+  "timelineId": "storm_basic",
+  "description": "雷法师普攻",
+  "previewCasterAddress": "Mage/Mage",
+  "effectiveCasterAddress": "Mage/Mage",
+  "durationBindClipKey": "storm_basic_hit",
+  "path": "E:/Project/little-game/Assets\\Package_Unit/Timeline/Base\\storm_basic.json",
+  "revision": "A0FB42894889410F8DD65B06D0ABD2DF88EF0EA0785E6539C3491773FEE088C3",
+  "hasUnsavedChanges": false,
+  "selectedClipKey": null,
+  "selectedEventKey": null,
+  "selectedNode": null,
+  "clips": [
+    {
+      "index": 0,
+      "row": 1,
+      "clipKey": "storm_basic_cast_targets",
+      "type": "SetCastTargets",
+      "label": "配置施法对象",
+      "config": {
+        "PreviewTargets": [
+          "$enemy:0"
+        ],
+        "ClipKey": "storm_basic_cast_targets",
+        "PreKey": "",
+        "Type": 31,
+        "StartTime": 0.0,
+        "DelayTime": 0.0,
+        "Duration": 0.0,
+        "EventConfigs": []
+      },
+      "contentStart": 0.0,
+      "contentEnd": 0.0,
+      "nodes": [
+        "head",
+        "tail"
+      ],
+      "events": []
+    },
+    {
+      "index": 1,
+      "row": 2,
+      "clipKey": "storm_basic_hit_targets",
+      "type": "SetHitTargets",
+      "label": "配置效果来源和目标",
+      "config": {
+        "PreviewSource": "$caster",
+        "PreviewTargets": [
+          "$enemy:0"
+        ],
+        "ClipKey": "storm_basic_hit_targets",
+        "PreKey": "",
+        "Type": 32,
+        "StartTime": 0.0,
+        "DelayTime": 0.0,
+        "Duration": 0.0,
+        "EventConfigs": []
+      },
+      "contentStart": 0.0,
+      "contentEnd": 0.0,
+      "nodes": [
+        "head",
+        "tail"
+      ],
+      "events": []
+    },
+    {
+      "index": 2,
+      "row": 3,
+      "clipKey": "storm_basic_anim",
+      "type": "PlayAnimator",
+      "label": "单位 播放动画",
+      "config": {
+        "PrefabPath": "Mage/Mage",
+        "ParamName": "Attack",
+        "AffectedByHitStop": true,
+        "AnimatorStateSpeed": 1.5,
+        "ClipKey": "storm_basic_anim",
+        "PreKey": "",
+        "Type": 2,
+        "StartTime": 0.0,
+        "DelayTime": 0.0,
+        "Duration": 0.622222245,
+        "EventConfigs": [
+          {
+            "EventKey": "storm_basic_evt_launch",
+            "TimelineEventType": 0,
+            "ValueType": 0,
+            "Time": 0.18,
+            "EventName": "launch"
+          }
+        ]
+      },
+      "contentStart": 0.0,
+      "contentEnd": 0.622222245,
+      "nodes": [
+        "head",
+        "tail"
+      ],
+      "events": [
+        {
+          "key": "storm_basic_evt_launch",
+          "name": "launch",
+          "type": "CustomEvent",
+          "valueType": "Normal",
+          "time": 0.18,
+          "timelineTime": 0.18
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "row": 4,
+      "clipKey": "storm_basic_cast_fx",
+      "type": "PlayEffect",
+      "label": "播放普通特效",
+      "config": {
+        "EffectPath": "fx_pierce_flash",
+        "Subject": 0,
+        "PointData": {
+          "OffsetNodeType": 40,
+          "OffsetPos": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "OffsetEuler": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "OffsetScale": {
+            "x": 0.25,
+            "y": 0.25,
+            "z": 0.25
+          },
+          "NeedSetParent": false,
+          "DontFollow": true,
+          "UseOriginalRotation": true,
+          "OverlayCharacterFacing": true,
+          "UseOriginalScale": false
+        },
+        "AffectedByHitStop": false,
+        "ClipKey": "storm_basic_cast_fx",
+        "PreKey": "storm_basic_evt_launch",
+        "Type": 8,
+        "StartTime": 0.18,
+        "DelayTime": 0.0,
+        "Duration": 0.16,
+        "EventConfigs": []
+      },
+      "contentStart": 0.18,
+      "contentEnd": 0.34,
+      "nodes": [
+        "head",
+        "tail"
+      ],
+      "events": []
+    },
+    {
+      "index": 4,
+      "row": 5,
+      "clipKey": "storm_basic_bullet",
+      "type": "PlayBullet",
+      "label": "播放子弹",
+      "config": {
+        "Path": "fx_lightning_orb",
+        "MoveSpeed": 15.0,
+        "FacingType": 0,
+        "BillboardAngleOffset": 0.0,
+        "MoveDelayTime": 0.0,
+        "DelayScaleKeys": [],
+        "TrajectoryType": 0,
+        "ArcHeightFactor": 0.32,
+        "StartData": {
+          "OffsetNodeType": 40,
+          "OffsetPos": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "OffsetEuler": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "OffsetScale": {
+            "x": 1.8,
+            "y": 1.8,
+            "z": 1.8
+          },
+          "NeedSetParent": false,
+          "DontFollow": false,
+          "UseOriginalRotation": false,
+          "OverlayCharacterFacing": true,
+          "UseOriginalScale": true
+        },
+        "EndData": {
+          "OffsetNodeType": 43,
+          "OffsetPos": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "OffsetEuler": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "OffsetScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          },
+          "NeedSetParent": false,
+          "DontFollow": false,
+          "UseOriginalRotation": false,
+          "OverlayCharacterFacing": true,
+          "UseOriginalScale": false
+        },
+        "ClipKey": "storm_basic_bullet",
+        "PreKey": "storm_basic_evt_launch",
+        "TargetBindingKey": "storm_basic_hit_targets",
+        "Type": 7,
+        "StartTime": 0.18,
+        "DelayTime": 0.0,
+        "Duration": 0.236291587,
+        "EventConfigs": []
+      },
+      "contentStart": 0.18,
+      "contentEnd": 0.4162916,
+      "nodes": [
+        "head",
+        "tail"
+      ],
+      "events": []
+    },
+    {
+      "index": 5,
+      "row": 6,
+      "clipKey": "storm_basic_hit",
+      "type": "PlayHit",
+      "label": "播放受击",
+      "config": {
+        "SpineAnimationDelay": 0.0,
+        "AnimatorParamName": "Hit",
+        "AnimatorDelayTime": 0.0,
+        "EffectPath": "fx_hit_lightning",
+        "UnitNodePointData": {
+          "OffsetNodeType": 43,
+          "OffsetPos": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "OffsetEuler": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "OffsetScale": {
+            "x": 0.6,
+            "y": 0.6,
+            "z": 0.6
+          },
+          "NeedSetParent": false,
+          "DontFollow": true,
+          "UseOriginalRotation": false,
+          "OverlayCharacterFacing": true,
+          "UseOriginalScale": false
+        },
+        "AffectedByHitStop": false,
+        "ClipKey": "storm_basic_hit",
+        "PreKey": "storm_basic_bullet",
+        "TargetBindingKey": "storm_basic_hit_targets",
+        "Type": 10,
+        "StartTime": 0.4162916,
+        "DelayTime": 0.0,
+        "Duration": 0.6666667,
+        "EventConfigs": []
+      },
+      "contentStart": 0.4162916,
+      "contentEnd": 1.08295822,
+      "nodes": [
+        "head",
+        "tail"
+      ],
+      "events": []
+    },
+    {
+      "index": 6,
+      "row": 7,
+      "clipKey": "storm_basic_shake",
+      "type": "CameraShake",
+      "label": "相机 震动",
+      "config": {
+        "PositionStrength": {
+          "x": 0.035,
+          "y": 0.021,
+          "z": 0.0
+        },
+        "RotationStrength": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "Vibrato": 3,
+        "Randomness": 35.0,
+        "EnvelopeType": 0,
+        "ClipKey": "storm_basic_shake",
+        "PreKey": "storm_basic_bullet",
+        "Type": 15,
+        "StartTime": 0.4162916,
+        "DelayTime": 0.0,
+        "Duration": 0.12,
+        "EventConfigs": []
+      },
+      "contentStart": 0.4162916,
+      "contentEnd": 0.5362916,
+      "nodes": [
+        "head",
+        "tail"
+      ],
+      "events": []
+    }
+  ],
+  "links": [
+    {
+      "from": "storm_basic_evt_launch",
+      "to": "storm_basic_cast_fx"
+    },
+    {
+      "from": "storm_basic_evt_launch",
+      "to": "storm_basic_bullet"
+    },
+    {
+      "from": "storm_basic_bullet",
+      "to": "storm_basic_hit"
+    },
+    {
+      "from": "storm_basic_bullet",
+      "to": "storm_basic_shake"
+    }
+  ]
+}

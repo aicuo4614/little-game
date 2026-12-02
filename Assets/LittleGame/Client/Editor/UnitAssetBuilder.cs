@@ -409,6 +409,8 @@ namespace LittleGame.Client.Editor
             var slamState = sm.AddState("Slam");
             slamState.motion = profile.Slam;
 
+            if (profile.name == "Knight") KnightSkillCalibration.EnsureShieldStrike(controller);
+
             EditorUtility.SetDirty(controller);
             return controller;
         }
