@@ -5,10 +5,9 @@ using System.Linq;
 namespace LittleGame.Combat
 {
     /// <summary>编辑器导出的纯规则数据；时序来自同一份时间轴，不依赖 Unity 动画回调。</summary>
-    public sealed class BattleSkillDefinition
+    public sealed class BattleSkillDefinition : BattleSkillSelector
     {
-        public string UnitKind, Trigger, Branch = "", TimelineId;
-        public int MinStar = 1;
+        public string TimelineId;
         public float LaunchAt, ImpactAt, RecoveryEnd;
         public float ProjectileSpeed, ProjectileDelay, ProjectileImpactLag, ProjectileMinFlight = .15f;
         public float ProjectileSourceX, ProjectileSourceY, ProjectileSourceZ;
@@ -79,11 +78,10 @@ namespace LittleGame.Combat
             // 已释放实例持有独立定义；热重载只影响下一次释放。
         }
 
-        private BattleSkillDefinition FindSkill(string kind, string trigger, int star)
+        private BattleSkillDefinition FindSkill(string kind, string trigger, int star, string unitId, string skillId)
         {
-            var found = skillDefinitions.Where(d => (d.UnitKind == kind || d.UnitKind == "*") && d.Trigger == trigger &&
-                string.IsNullOrEmpty(d.Branch) && star >= d.MinStar)
-                .OrderByDescending(d => (d.UnitKind == "*" ? 0 : 100) + d.MinStar).FirstOrDefault();
+            var found = skillDefinitions.Where(d => d.MatchScore(kind, trigger, star, unitId, skillId) >= 0)
+                .OrderByDescending(d => d.MatchScore(kind, trigger, star, unitId, skillId)).FirstOrDefault();
             return found ?? new BattleSkillDefinition { UnitKind = kind, Trigger = trigger, LaunchAt = .10f, ImpactAt = .25f, RecoveryEnd = .52f };
         }
 
@@ -101,7 +99,7 @@ namespace LittleGame.Combat
             else if (skill.Effect == SkillEffect.Heal) trigger = "Heal";
             else if (skill.Effect == SkillEffect.Slam) trigger = "BossSlam";
 
-            var timing = FindSkill(kind, trigger, unit.Star).Copy();
+            var timing = FindSkill(kind, trigger, unit.Star, unit.Definition.Id, skill?.Id).Copy();
             int lane = BattleDefinitions.NearestLane(target.Z);
             if (skill?.Effect == SkillEffect.Slam)
             {

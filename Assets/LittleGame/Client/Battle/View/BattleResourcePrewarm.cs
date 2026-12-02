@@ -28,10 +28,10 @@ namespace LittleGame.Client.Battle
                 roles.Add(unit.Role);
                 for (int star = 1; star <= 3; star++)
                 {
-                    AddTimeline(view, unit.BasicTiming, unit.Grade == UnitGrade.Hero ? "BasicAttack" : "EnemyAttack", star);
+                    AddTimeline(view, unit.BasicTiming, unit.Grade == UnitGrade.Hero ? "BasicAttack" : "EnemyAttack", star, unit.Id);
                     foreach (var skill in unit.Skills)
                         if (skill != null && !skill.Passive)
-                            AddTimeline(view, skill.Timing, skill.Effect == SkillEffect.Heal ? "Heal" : skill.Effect == SkillEffect.Slam ? "BossSlam" : "Skill", star);
+                            AddTimeline(view, skill.Timing, skill.Effect == SkillEffect.Heal ? "Heal" : skill.Effect == SkillEffect.Slam ? "BossSlam" : "Skill", star, unit.Id, skill.Id);
                     if (unit.Grade == UnitGrade.Boss) AddTimeline(view, unit.BasicTiming, "BossTelegraph", star);
                 }
             }
@@ -49,9 +49,9 @@ namespace LittleGame.Client.Battle
             ElapsedMs = clock.Elapsed.TotalMilliseconds;
         }
 
-        private void AddTimeline(BattleView view, string kind, string trigger, int star)
+        private void AddTimeline(BattleView view, string kind, string trigger, int star, string unitId = "", string skillId = "")
         {
-            string id = view.ActionControl.Library.ResolveTimelineId(kind, trigger, star: star);
+            string id = view.ActionControl.Library.ResolveTimelineId(kind, trigger, star: star, unitId: unitId, skillId: skillId);
             if (!string.IsNullOrEmpty(id)) timelines.Add(id);
         }
 

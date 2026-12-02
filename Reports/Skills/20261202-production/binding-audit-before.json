@@ -1,0 +1,610 @@
+[
+  {
+    "heroId": "Knight",
+    "slot": 0,
+    "skillId": "BasicAttack",
+    "timing": "Knight",
+    "runtimeAddress": "Knight/Knight",
+    "runtimeVerified": false,
+    "timelineId": "knight_basic",
+    "previewAddress": "Knight/Knight",
+    "previewMatchesRuntime": true,
+    "animations": [
+      {
+        "key": "knight_basic_anim",
+        "state": "Attack",
+        "speed": 1.5,
+        "configuredDuration": 0.9461112,
+        "actualRawDuration": 0.9111112,
+        "actualDisplayDuration": 0.9461112,
+        "animationExists": true,
+        "prefabMatchesRuntime": true
+      }
+    ]
+  },
+  {
+    "heroId": "Knight",
+    "slot": 1,
+    "skillId": "ShieldStrike",
+    "timing": "Knight",
+    "runtimeAddress": "Knight/Knight",
+    "runtimeVerified": false,
+    "timelineId": "knight_shield_strike",
+    "previewAddress": "Knight/Knight",
+    "previewMatchesRuntime": true,
+    "animations": [
+      {
+        "key": "knight_shield_strike_anim",
+        "state": "ShieldStrike",
+        "speed": 1.5,
+        "configuredDuration": 0.76111114,
+        "actualRawDuration": 0.7111111,
+        "actualDisplayDuration": 0.76111114,
+        "animationExists": true,
+        "prefabMatchesRuntime": true
+      }
+    ]
+  },
+  {
+    "heroId": "Knight",
+    "slot": 2,
+    "skillId": "Resolve",
+    "passive": true,
+    "runtimeVerified": false
+  },
+  {
+    "heroId": "Knight",
+    "slot": 3,
+    "skillId": "Rally",
+    "timing": "Shield",
+    "runtimeAddress": "Knight/Knight",
+    "runtimeVerified": false,
+    "timelineId": "shield_skill",
+    "previewAddress": "Shield/Shield",
+    "previewMatchesRuntime": false,
+    "animations": [
+      {
+        "key": "shield_skill_anim",
+        "state": "Attack",
+        "speed": 1.5,
+        "configuredDuration": 0.405555546,
+        "actualRawDuration": 0.9111112,
+        "actualDisplayDuration": 0.9611112,
+        "animationExists": true,
+        "prefabMatchesRuntime": false
+      }
+    ]
+  },
+  {
+    "heroId": "Ranger",
+    "slot": 0,
+    "skillId": "BasicAttack",
+    "timing": "Archer",
+    "runtimeAddress": "Ranger/Ranger",
+    "runtimeVerified": false,
+    "timelineId": "archer_basic",
+    "previewAddress": "Ranger/Ranger",
+    "previewMatchesRuntime": true,
+    "animations": [
+      {
+        "key": "archer_basic_anim",
+        "state": "Attack",
+        "speed": 1.5,
+        "configuredDuration": 0.8888889,
+        "actualRawDuration": 0.8888889,
+        "actualDisplayDuration": 0.8888889,
+        "animationExists": true,
+        "prefabMatchesRuntime": true
+      }
+    ]
+  },
+  {
+    "heroId": "Ranger",
+    "slot": 1,
+    "skillId": "PowerShot",
+    "timing": "Archer",
+    "runtimeAddress": "Ranger/Ranger",
+    "runtimeVerified": false,
+    "timelineId": "archer_skill",
+    "previewAddress": "Archer/Archer",
+    "previewMatchesRuntime": false,
+    "animations": [
+      {
+        "key": "archer_skill_anim",
+        "state": "Attack",
+        "speed": 1.5,
+        "configuredDuration": 0.444444448,
+        "actualRawDuration": 0.8888889,
+        "actualDisplayDuration": 0.8888889,
+        "animationExists": true,
+        "prefabMatchesRuntime": false
+      }
+    ]
+  },
+  {
+    "heroId": "Ranger",
+    "slot": 2,
+    "skillId": "QuickDraw",
+    "passive": true,
+    "runtimeVerified": false
+  },
+  {
+    "heroId": "Ranger",
+    "slot": 3,
+    "skillId": "Volley",
+    "timing": "Archer",
+    "runtimeAddress": "Ranger/Ranger",
+    "runtimeVerified": false,
+    "timelineId": "archer_skill",
+    "previewAddress": "Archer/Archer",
+    "previewMatchesRuntime": false,
+    "animations": [
+      {
+        "key": "archer_skill_anim",
+        "state": "Attack",
+        "speed": 1.5,
+        "configuredDuration": 0.444444448,
+        "actualRawDuration": 0.8888889,
+        "actualDisplayDuration": 0.8888889,
+        "animationExists": true,
+        "prefabMatchesRuntime": false
+      }
+    ]
+  },
+  {
+    "heroId": "Mage",
+    "slot": 0,
+    "skillId": "BasicAttack",
+    "timing": "Storm",
+    "runtimeAddress": "Mage/Mage",
+    "runtimeVerified": false,
+    "timelineId": "storm_basic",
+    "previewAddress": "Mage/Mage",
+    "previewMatchesRuntime": true,
+    "animations": [
+      {
+        "key": "storm_basic_anim",
+        "state": "Attack",
+        "speed": 1.5,
+        "configuredDuration": 0.622222245,
+        "actualRawDuration": 0.622222245,
+        "actualDisplayDuration": 0.622222245,
+        "animationExists": true,
+        "prefabMatchesRuntime": true
+      }
+    ]
+  },
+  {
+    "heroId": "Mage",
+    "slot": 1,
+    "skillId": "StormBolt",
+    "timing": "Storm",
+    "runtimeAddress": "Mage/Mage",
+    "runtimeVerified": false,
+    "timelineId": "storm_pool",
+    "previewAddress": "Storm/Storm",
+    "previewMatchesRuntime": false,
+    "animations": [
+      {
+        "key": "storm_pool_anim",
+        "state": "Attack",
+        "speed": 1.5,
+        "configuredDuration": 0.355555564,
+        "actualRawDuration": 0.622222245,
+        "actualDisplayDuration": 0.622222245,
+        "animationExists": true,
+        "prefabMatchesRuntime": false
+      }
+    ]
+  },
+  {
+    "heroId": "Mage",
+    "slot": 2,
+    "skillId": "FocusMind",
+    "passive": true,
+    "runtimeVerified": false
+  },
+  {
+    "heroId": "Mage",
+    "slot": 3,
+    "skillId": "StormBurst",
+    "timing": "Storm",
+    "runtimeAddress": "Mage/Mage",
+    "runtimeVerified": false,
+    "timelineId": "storm_pool",
+    "previewAddress": "Storm/Storm",
+    "previewMatchesRuntime": false,
+    "animations": [
+      {
+        "key": "storm_pool_anim",
+        "state": "Attack",
+        "speed": 1.5,
+        "configuredDuration": 0.355555564,
+        "actualRawDuration": 0.622222245,
+        "actualDisplayDuration": 0.622222245,
+        "animationExists": true,
+        "prefabMatchesRuntime": false
+      }
+    ]
+  },
+  {
+    "heroId": "Rogue",
+    "slot": 0,
+    "skillId": "BasicAttack",
+    "timing": "Rogue",
+    "runtimeAddress": "Rogue/Rogue",
+    "runtimeVerified": false,
+    "timelineId": "enemy_melee_basic",
+    "previewAddress": "Grunt/Grunt",
+    "previewMatchesRuntime": false,
+    "animations": [
+      {
+        "key": "enemy_melee_basic_anim",
+        "state": "Attack",
+        "speed": 1.5,
+        "configuredDuration": 0.355555564,
+        "actualRawDuration": 0.6666667,
+        "actualDisplayDuration": 0.6666667,
+        "animationExists": true,
+        "prefabMatchesRuntime": false
+      }
+    ]
+  },
+  {
+    "heroId": "Rogue",
+    "slot": 1,
+    "skillId": "Ambush",
+    "timing": "Rogue",
+    "runtimeAddress": "Rogue/Rogue",
+    "runtimeVerified": false,
+    "timelineId": "enemy_melee_basic",
+    "previewAddress": "Grunt/Grunt",
+    "previewMatchesRuntime": false,
+    "animations": [
+      {
+        "key": "enemy_melee_basic_anim",
+        "state": "Attack",
+        "speed": 1.5,
+        "configuredDuration": 0.355555564,
+        "actualRawDuration": 0.6666667,
+        "actualDisplayDuration": 0.6666667,
+        "animationExists": true,
+        "prefabMatchesRuntime": false
+      }
+    ]
+  },
+  {
+    "heroId": "Rogue",
+    "slot": 2,
+    "skillId": "QuickDraw",
+    "passive": true,
+    "runtimeVerified": false
+  },
+  {
+    "heroId": "Rogue",
+    "slot": 3,
+    "skillId": "Flurry",
+    "timing": "Rogue",
+    "runtimeAddress": "Rogue/Rogue",
+    "runtimeVerified": false,
+    "timelineId": "enemy_melee_basic",
+    "previewAddress": "Grunt/Grunt",
+    "previewMatchesRuntime": false,
+    "animations": [
+      {
+        "key": "enemy_melee_basic_anim",
+        "state": "Attack",
+        "speed": 1.5,
+        "configuredDuration": 0.355555564,
+        "actualRawDuration": 0.6666667,
+        "actualDisplayDuration": 0.6666667,
+        "animationExists": true,
+        "prefabMatchesRuntime": false
+      }
+    ]
+  },
+  {
+    "heroId": "Skeleton_Warrior",
+    "slot": 0,
+    "skillId": "BasicAttack",
+    "timing": "Shield",
+    "runtimeAddress": "Skeleton_Warrior/Skeleton_Warrior",
+    "runtimeVerified": false,
+    "timelineId": "shield_basic",
+    "previewAddress": "Shield/Shield",
+    "previewMatchesRuntime": false,
+    "animations": [
+      {
+        "key": "shield_basic_anim",
+        "state": "Attack",
+        "speed": 1.5,
+        "configuredDuration": 0.390555561,
+        "actualRawDuration": 0.9111112,
+        "actualDisplayDuration": 0.9461112,
+        "animationExists": true,
+        "prefabMatchesRuntime": false
+      }
+    ]
+  },
+  {
+    "heroId": "Skeleton_Warrior",
+    "slot": 1,
+    "skillId": "BoneStrike",
+    "timing": "Shield",
+    "runtimeAddress": "Skeleton_Warrior/Skeleton_Warrior",
+    "runtimeVerified": false,
+    "timelineId": "shield_skill",
+    "previewAddress": "Shield/Shield",
+    "previewMatchesRuntime": false,
+    "animations": [
+      {
+        "key": "shield_skill_anim",
+        "state": "Attack",
+        "speed": 1.5,
+        "configuredDuration": 0.405555546,
+        "actualRawDuration": 0.9111112,
+        "actualDisplayDuration": 0.9611112,
+        "animationExists": true,
+        "prefabMatchesRuntime": false
+      }
+    ]
+  },
+  {
+    "heroId": "Skeleton_Warrior",
+    "slot": 2,
+    "skillId": "Resolve",
+    "passive": true,
+    "runtimeVerified": false
+  },
+  {
+    "heroId": "Skeleton_Warrior",
+    "slot": 3,
+    "skillId": "BoneGuard",
+    "timing": "Shield",
+    "runtimeAddress": "Skeleton_Warrior/Skeleton_Warrior",
+    "runtimeVerified": false,
+    "timelineId": "shield_skill",
+    "previewAddress": "Shield/Shield",
+    "previewMatchesRuntime": false,
+    "animations": [
+      {
+        "key": "shield_skill_anim",
+        "state": "Attack",
+        "speed": 1.5,
+        "configuredDuration": 0.405555546,
+        "actualRawDuration": 0.9111112,
+        "actualDisplayDuration": 0.9611112,
+        "animationExists": true,
+        "prefabMatchesRuntime": false
+      }
+    ]
+  },
+  {
+    "heroId": "Skeleton_Minion",
+    "slot": 0,
+    "skillId": "BasicAttack",
+    "timing": "Archer",
+    "runtimeAddress": "Skeleton_Minion/Skeleton_Minion",
+    "runtimeVerified": false,
+    "timelineId": "archer_basic",
+    "previewAddress": "Ranger/Ranger",
+    "previewMatchesRuntime": false,
+    "animations": [
+      {
+        "key": "archer_basic_anim",
+        "state": "Attack",
+        "speed": 1.5,
+        "configuredDuration": 0.8888889,
+        "actualRawDuration": 0.7111111,
+        "actualDisplayDuration": 0.7111111,
+        "animationExists": true,
+        "prefabMatchesRuntime": false
+      }
+    ]
+  },
+  {
+    "heroId": "Skeleton_Minion",
+    "slot": 1,
+    "skillId": "Bolt",
+    "timing": "Archer",
+    "runtimeAddress": "Skeleton_Minion/Skeleton_Minion",
+    "runtimeVerified": false,
+    "timelineId": "archer_skill",
+    "previewAddress": "Archer/Archer",
+    "previewMatchesRuntime": false,
+    "animations": [
+      {
+        "key": "archer_skill_anim",
+        "state": "Attack",
+        "speed": 1.5,
+        "configuredDuration": 0.444444448,
+        "actualRawDuration": 0.7111111,
+        "actualDisplayDuration": 0.7111111,
+        "animationExists": true,
+        "prefabMatchesRuntime": false
+      }
+    ]
+  },
+  {
+    "heroId": "Skeleton_Minion",
+    "slot": 2,
+    "skillId": "QuickDraw",
+    "passive": true,
+    "runtimeVerified": false
+  },
+  {
+    "heroId": "Skeleton_Minion",
+    "slot": 3,
+    "skillId": "Volley",
+    "timing": "Archer",
+    "runtimeAddress": "Skeleton_Minion/Skeleton_Minion",
+    "runtimeVerified": false,
+    "timelineId": "archer_skill",
+    "previewAddress": "Archer/Archer",
+    "previewMatchesRuntime": false,
+    "animations": [
+      {
+        "key": "archer_skill_anim",
+        "state": "Attack",
+        "speed": 1.5,
+        "configuredDuration": 0.444444448,
+        "actualRawDuration": 0.7111111,
+        "actualDisplayDuration": 0.7111111,
+        "animationExists": true,
+        "prefabMatchesRuntime": false
+      }
+    ]
+  },
+  {
+    "heroId": "Skeleton_Mage",
+    "slot": 0,
+    "skillId": "BasicAttack",
+    "timing": "Frost",
+    "runtimeAddress": "Skeleton_Mage/Skeleton_Mage",
+    "runtimeVerified": false,
+    "timelineId": "frost_basic",
+    "previewAddress": "Skeleton_Mage/Skeleton_Mage",
+    "previewMatchesRuntime": true,
+    "animations": [
+      {
+        "key": "frost_basic_anim",
+        "state": "Attack",
+        "speed": 1.5,
+        "configuredDuration": 0.622222245,
+        "actualRawDuration": 0.622222245,
+        "actualDisplayDuration": 0.622222245,
+        "animationExists": true,
+        "prefabMatchesRuntime": true
+      }
+    ]
+  },
+  {
+    "heroId": "Skeleton_Mage",
+    "slot": 1,
+    "skillId": "FrostBolt",
+    "timing": "Frost",
+    "runtimeAddress": "Skeleton_Mage/Skeleton_Mage",
+    "runtimeVerified": false,
+    "timelineId": "frost_freeze",
+    "previewAddress": "Frost/Frost",
+    "previewMatchesRuntime": false,
+    "animations": [
+      {
+        "key": "frost_freeze_anim",
+        "state": "Attack",
+        "speed": 1.5,
+        "configuredDuration": 0.355555564,
+        "actualRawDuration": 0.622222245,
+        "actualDisplayDuration": 0.622222245,
+        "animationExists": true,
+        "prefabMatchesRuntime": false
+      }
+    ]
+  },
+  {
+    "heroId": "Skeleton_Mage",
+    "slot": 2,
+    "skillId": "FocusMind",
+    "passive": true,
+    "runtimeVerified": false
+  },
+  {
+    "heroId": "Skeleton_Mage",
+    "slot": 3,
+    "skillId": "FrostBurst",
+    "timing": "Frost",
+    "runtimeAddress": "Skeleton_Mage/Skeleton_Mage",
+    "runtimeVerified": false,
+    "timelineId": "frost_freeze",
+    "previewAddress": "Frost/Frost",
+    "previewMatchesRuntime": false,
+    "animations": [
+      {
+        "key": "frost_freeze_anim",
+        "state": "Attack",
+        "speed": 1.5,
+        "configuredDuration": 0.355555564,
+        "actualRawDuration": 0.622222245,
+        "actualDisplayDuration": 0.622222245,
+        "animationExists": true,
+        "prefabMatchesRuntime": false
+      }
+    ]
+  },
+  {
+    "heroId": "Skeleton_Rogue",
+    "slot": 0,
+    "skillId": "BasicAttack",
+    "timing": "Rogue",
+    "runtimeAddress": "Skeleton_Rogue/Skeleton_Rogue",
+    "runtimeVerified": false,
+    "timelineId": "enemy_melee_basic",
+    "previewAddress": "Grunt/Grunt",
+    "previewMatchesRuntime": false,
+    "animations": [
+      {
+        "key": "enemy_melee_basic_anim",
+        "state": "Attack",
+        "speed": 1.5,
+        "configuredDuration": 0.355555564,
+        "actualRawDuration": 0.6666667,
+        "actualDisplayDuration": 0.6666667,
+        "animationExists": true,
+        "prefabMatchesRuntime": false
+      }
+    ]
+  },
+  {
+    "heroId": "Skeleton_Rogue",
+    "slot": 1,
+    "skillId": "Ambush",
+    "timing": "Rogue",
+    "runtimeAddress": "Skeleton_Rogue/Skeleton_Rogue",
+    "runtimeVerified": false,
+    "timelineId": "enemy_melee_basic",
+    "previewAddress": "Grunt/Grunt",
+    "previewMatchesRuntime": false,
+    "animations": [
+      {
+        "key": "enemy_melee_basic_anim",
+        "state": "Attack",
+        "speed": 1.5,
+        "configuredDuration": 0.355555564,
+        "actualRawDuration": 0.6666667,
+        "actualDisplayDuration": 0.6666667,
+        "animationExists": true,
+        "prefabMatchesRuntime": false
+      }
+    ]
+  },
+  {
+    "heroId": "Skeleton_Rogue",
+    "slot": 2,
+    "skillId": "QuickDraw",
+    "passive": true,
+    "runtimeVerified": false
+  },
+  {
+    "heroId": "Skeleton_Rogue",
+    "slot": 3,
+    "skillId": "Flurry",
+    "timing": "Rogue",
+    "runtimeAddress": "Skeleton_Rogue/Skeleton_Rogue",
+    "runtimeVerified": false,
+    "timelineId": "enemy_melee_basic",
+    "previewAddress": "Grunt/Grunt",
+    "previewMatchesRuntime": false,
+    "animations": [
+      {
+        "key": "enemy_melee_basic_anim",
+        "state": "Attack",
+        "speed": 1.5,
+        "configuredDuration": 0.355555564,
+        "actualRawDuration": 0.6666667,
+        "actualDisplayDuration": 0.6666667,
+        "animationExists": true,
+        "prefabMatchesRuntime": false
+      }
+    ]
+  }
+]

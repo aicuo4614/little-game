@@ -160,6 +160,226 @@
       "MinStar": 1,
       "TimelineId": "knight_shield_strike",
       "Note": "赤蔷骑士专用Skill"
+    },
+    {
+      "TimelineId": "hero_knight_rally",
+      "Note": "独立角色技能；参数承接旧规则，待人工精调",
+      "UnitKind": "Shield",
+      "Trigger": "Skill",
+      "Branch": "",
+      "UnitId": "Knight",
+      "SkillId": "Rally",
+      "MinStar": 3
+    },
+    {
+      "TimelineId": "hero_ranger_basic",
+      "Note": "独立角色技能；参数承接旧规则，待人工精调",
+      "UnitKind": "Archer",
+      "Trigger": "BasicAttack",
+      "Branch": "",
+      "UnitId": "Ranger",
+      "SkillId": "",
+      "MinStar": 1
+    },
+    {
+      "TimelineId": "hero_ranger_powershot",
+      "Note": "独立角色技能；参数承接旧规则，待人工精调",
+      "UnitKind": "Archer",
+      "Trigger": "Skill",
+      "Branch": "",
+      "UnitId": "Ranger",
+      "SkillId": "PowerShot",
+      "MinStar": 1
+    },
+    {
+      "TimelineId": "hero_ranger_volley",
+      "Note": "独立角色技能；参数承接旧规则，待人工精调",
+      "UnitKind": "Archer",
+      "Trigger": "Skill",
+      "Branch": "",
+      "UnitId": "Ranger",
+      "SkillId": "Volley",
+      "MinStar": 3
+    },
+    {
+      "TimelineId": "hero_mage_basic",
+      "Note": "独立角色技能；参数承接旧规则，待人工精调",
+      "UnitKind": "Storm",
+      "Trigger": "BasicAttack",
+      "Branch": "",
+      "UnitId": "Mage",
+      "SkillId": "",
+      "MinStar": 1
+    },
+    {
+      "TimelineId": "hero_mage_stormbolt",
+      "Note": "独立角色技能；参数承接旧规则，待人工精调",
+      "UnitKind": "Storm",
+      "Trigger": "Skill",
+      "Branch": "",
+      "UnitId": "Mage",
+      "SkillId": "StormBolt",
+      "MinStar": 1
+    },
+    {
+      "TimelineId": "hero_mage_stormburst",
+      "Note": "独立角色技能；参数承接旧规则，待人工精调",
+      "UnitKind": "Storm",
+      "Trigger": "Skill",
+      "Branch": "",
+      "UnitId": "Mage",
+      "SkillId": "StormBurst",
+      "MinStar": 3
+    },
+    {
+      "TimelineId": "hero_rogue_basic",
+      "Note": "独立角色技能；参数承接旧规则，待人工精调",
+      "UnitKind": "Rogue",
+      "Trigger": "BasicAttack",
+      "Branch": "",
+      "UnitId": "Rogue",
+      "SkillId": "",
+      "MinStar": 1
+    },
+    {
+      "TimelineId": "hero_rogue_ambush",
+      "Note": "独立角色技能；参数承接旧规则，待人工精调",
+      "UnitKind": "Rogue",
+      "Trigger": "Skill",
+      "Branch": "",
+      "UnitId": "Rogue",
+      "SkillId": "Ambush",
+      "MinStar": 1
+    },
+    {
+      "TimelineId": "hero_rogue_flurry",
+      "Note": "独立角色技能；参数承接旧规则，待人工精调",
+      "UnitKind": "Rogue",
+      "Trigger": "Skill",
+      "Branch": "",
+      "UnitId": "Rogue",
+      "SkillId": "Flurry",
+      "MinStar": 3
+    },
+    {
+      "TimelineId": "hero_skeleton_warrior_basic",
+      "Note": "独立角色技能；参数承接旧规则，待人工精调",
+      "UnitKind": "Shield",
+      "Trigger": "BasicAttack",
+      "Branch": "",
+      "UnitId": "Skeleton_Warrior",
+      "SkillId": "",
+      "MinStar": 1
+    },
+    {
+      "TimelineId": "hero_skeleton_warrior_bonestrike",
+      "Note": "独立角色技能；参数承接旧规则，待人工精调",
+      "UnitKind": "Shield",
+      "Trigger": "Skill",
+      "Branch": "",
+      "UnitId": "Skeleton_Warrior",
+      "SkillId": "BoneStrike",
+      "MinStar": 1
+    },
+    {
+      "TimelineId": "hero_skeleton_warrior_boneguard",
+      "Note": "独立角色技能；参数承接旧规则，待人工精调",
+      "UnitKind": "Shield",
+      "Trigger": "Skill",
+      "Branch": "",
+      "UnitId": "Skeleton_Warrior",
+      "SkillId": "BoneGuard",
+      "MinStar": 3
+    },
+    {
+      "TimelineId": "hero_skeleton_minion_basic",
+      "Note": "独立角色技能；参数承接旧规则，待人工精调",
+      "UnitKind": "Archer",
+      "Trigger": "BasicAttack",
+      "Branch": "",
+      "UnitId": "Skeleton_Minion",
+      "SkillId": "",
+      "MinStar": 1
+    },
+    {
+      "TimelineId": "hero_skeleton_minion_bolt",
+      "Note": "独立角色技能；参数承接旧规则，待人工精调",
+      "UnitKind": "Archer",
+      "Trigger": "Skill",
+      "Branch": "",
+      "UnitId": "Skeleton_Minion",
+      "SkillId": "Bolt",
+      "MinStar": 1
+    },
+    {
+      "TimelineId": "hero_skeleton_minion_volley",
+      "Note": "独立角色技能；参数承接旧规则，待人工精调",
+      "UnitKind": "Archer",
+      "Trigger": "Skill",
+      "Branch": "",
+      "UnitId": "Skeleton_Minion",
+      "SkillId": "Volley",
+      "MinStar": 3
+    },
+    {
+      "TimelineId": "hero_skeleton_mage_basic",
+      "Note": "独立角色技能；参数承接旧规则，待人工精调",
+      "UnitKind": "Frost",
+      "Trigger": "BasicAttack",
+      "Branch": "",
+      "UnitId": "Skeleton_Mage",
+      "SkillId": "",
+      "MinStar": 1
+    },
+    {
+      "TimelineId": "hero_skeleton_mage_frostbolt",
+      "Note": "独立角色技能；参数承接旧规则，待人工精调",
+      "UnitKind": "Frost",
+      "Trigger": "Skill",
+      "Branch": "",
+      "UnitId": "Skeleton_Mage",
+      "SkillId": "FrostBolt",
+      "MinStar": 1
+    },
+    {
+      "TimelineId": "hero_skeleton_mage_frostburst",
+      "Note": "独立角色技能；参数承接旧规则，待人工精调",
+      "UnitKind": "Frost",
+      "Trigger": "Skill",
+      "Branch": "",
+      "UnitId": "Skeleton_Mage",
+      "SkillId": "FrostBurst",
+      "MinStar": 3
+    },
+    {
+      "TimelineId": "hero_skeleton_rogue_basic",
+      "Note": "独立角色技能；参数承接旧规则，待人工精调",
+      "UnitKind": "Rogue",
+      "Trigger": "BasicAttack",
+      "Branch": "",
+      "UnitId": "Skeleton_Rogue",
+      "SkillId": "",
+      "MinStar": 1
+    },
+    {
+      "TimelineId": "hero_skeleton_rogue_ambush",
+      "Note": "独立角色技能；参数承接旧规则，待人工精调",
+      "UnitKind": "Rogue",
+      "Trigger": "Skill",
+      "Branch": "",
+      "UnitId": "Skeleton_Rogue",
+      "SkillId": "Ambush",
+      "MinStar": 1
+    },
+    {
+      "TimelineId": "hero_skeleton_rogue_flurry",
+      "Note": "独立角色技能；参数承接旧规则，待人工精调",
+      "UnitKind": "Rogue",
+      "Trigger": "Skill",
+      "Branch": "",
+      "UnitId": "Skeleton_Rogue",
+      "SkillId": "Flurry",
+      "MinStar": 3
     }
   ]
 }

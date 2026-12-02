@@ -9,12 +9,8 @@ using UnityEngine;
 namespace LittleGame.Client.Battle
 {
     [Serializable]
-    public sealed class UnitSkillBindingItem
+    public sealed class UnitSkillBindingItem : BattleSkillSelector
     {
-        public string UnitKind = "*";
-        public string Trigger = "BasicAttack";
-        public string Branch = "";
-        public int MinStar = 1;
         public string TimelineId = "";
         public string Note = "";
     }
@@ -80,7 +76,7 @@ namespace LittleGame.Client.Battle
             return timelines.TryGetValue(timelineId, out var cfg) ? cfg : null;
         }
 
-        public string ResolveTimelineId(string unitKind, string trigger, string branch = "", int star = 1)
+        public string ResolveTimelineId(string unitKind, string trigger, string branch = "", int star = 1, string unitId = "", string skillId = "")
         {
             if (bindings?.Bindings == null || bindings.Bindings.Count == 0) return null;
             UnitSkillBindingItem best = null;
@@ -88,15 +84,7 @@ namespace LittleGame.Client.Battle
             foreach (var b in bindings.Bindings)
             {
                 if (b == null || string.IsNullOrWhiteSpace(b.TimelineId)) continue;
-                bool unitMatch = string.Equals(b.UnitKind, unitKind, StringComparison.OrdinalIgnoreCase) || b.UnitKind == "*";
-                bool triggerMatch = string.Equals(b.Trigger, trigger, StringComparison.OrdinalIgnoreCase);
-                if (!unitMatch || !triggerMatch) continue;
-
-                bool hasBranch = !string.IsNullOrWhiteSpace(b.Branch);
-                if (hasBranch && !string.Equals(b.Branch, branch, StringComparison.OrdinalIgnoreCase)) continue;
-                if (star < Math.Max(1, b.MinStar)) continue;
-
-                int score = (b.UnitKind == "*" ? 0 : 100) + (hasBranch ? 50 : 0) + Math.Max(1, b.MinStar) * 10;
+                int score = b.MatchScore(unitKind, trigger, star, unitId, skillId, branch);
                 if (score > bestScore)
                 {
                     bestScore = score;
@@ -182,6 +170,8 @@ namespace LittleGame.Client.Battle
             var definition = new BattleSkillDefinition
             {
                 UnitKind = binding.UnitKind,
+                UnitId = binding.UnitId,
+                SkillId = binding.SkillId,
                 Trigger = binding.Trigger,
                 Branch = binding.Branch ?? string.Empty,
                 MinStar = Math.Max(1, binding.MinStar),
